@@ -441,6 +441,7 @@ button.loop-row:hover { background: var(--hov); }
             <p class="page-sub">12 on the field, best 11 count, captain doubles. 5 on the bench.</p>
           </div>
           <div class="controls">
+            <button type="button" class="btn primary" id="sqImportBtn" title="Import your 17 players from a SuperCoach screenshot or pasted list">${ic("upload")}<span>Import squad</span></button>
             <button type="button" class="btn" id="sqSendPhoneBtn" title="Move this squad to your phone with a QR code">${ic("phone")}<span>Send to phone</span></button>
             <button type="button" class="btn" id="sqOptimiseBtn" title="Put the highest projected players on the field">Optimise field</button>
             ${players.length ? `<button type="button" class="btn danger" id="sqClearBtn">Clear</button>` : ""}
@@ -582,6 +583,8 @@ button.loop-row:hover { background: var(--hov); }
     root.querySelectorAll("[data-sq-remove]").forEach((btn) => {
       btn.addEventListener("click", (e) => { e.stopPropagation(); removePlayerFromSquad(Number(btn.dataset.sqRemove)); });
     });
+    const impBtn = document.getElementById("sqImportBtn");
+    if (impBtn) impBtn.addEventListener("click", () => { if (window.SCLabImporter) window.SCLabImporter.open(); });
     const shareBtn = document.getElementById("sqSendPhoneBtn");
     if (shareBtn) shareBtn.addEventListener("click", () => { if (window.SCLabShare) window.SCLabShare.open(); });
     const optBtn = document.getElementById("sqOptimiseBtn");
