@@ -156,7 +156,10 @@ R6 5-8 Jan · R7 9-11 Jan · R8 12-15 Jan · R9 16-17 Jan. Always derive from th
   "next_games": 2,                 // his team's matches that round (0 = bye)
   "next_lock": "2026-12-16T19:15:00+11:00",       // when he locks (his team's first start); null on a bye
   "be": { "round": 100, "perGame": 49.8, "G": 2, "prevPts": 0, "atFloor": false },
-  "proj": { "ppg": 55.3, "round": 110.7, "model": "v0-shrink" },
+  "proj": { "ppg": 56.5, "round": 113.0, "model": "v1-career",        // v1 fields, unchanged
+            "ppg_lo": 3.8, "ppg_hi": 118.2,       // optional (v1.1): middle 80% of ONE match
+            "round_lo": 36.5, "round_hi": 192.9,  // optional (v1.1): middle 80% of the round total
+            "role": "ar", "bbl_games": 95 },      // optional: bat | wk | ar | bowl; BBL matches behind it
   "locked": false, "active": true, "played_status": "pre",
   "injury": null, "injury_text": null,            // SuperCoach's injury/suspension fields (often empty)
   "feed_id": "601069", "notes": []
@@ -168,8 +171,14 @@ R6 5-8 Jan · R7 9-11 Jan · R8 12-15 Jan · R9 16-17 Jan. Always derive from th
 - `be` = breakeven for `next_round` (see §8): `round` = total score over all his matches that round
   to hold his price, `perGame` = the same per match. `null` values on a bye. **A breakeven can be negative**
   (his price lags his recent scores, so he rises even on a duck). `atFloor` = he's at $39,500 and can't drop.
-- `proj` is a **placeholder** (this season's average shrunk toward last season's, or price ÷ K for new players,
-  × his matches). Label it "SCLab v0"; a fitted model replaces it later with the same fields.
+- `proj` = SCLab projection. `model` is `"v1-career"` (fitted, §12) or `"v0-shrink"` (fallback if the model
+  files are missing). `ppg` = expected points per match **if he plays**; `round` = `ppg × next_games`.
+  Optional additive fields (may be absent on `v0-shrink`, so guard them): `ppg_lo`/`ppg_hi` = middle-80% range
+  for one match (1 in 10 matches below, 1 in 10 above), `round_lo`/`round_hi` = the same for his round total
+  (0 on a bye), `role` = `bat` / `wk` / `ar` / `bowl` (from batting position + overs bowled in his BBL career,
+  else his positions), `bbl_games` = BBL matches the projection rests on (0 = price + role only).
+  T20 ranges are wide and lopsided: a batter's `ppg_lo` is close to a duck. Show them as ranges, not as ±.
+- Top level `projection` (optional): `{ model, fitted, range, backtest_mae_bbl15: {v1, v0_shrink, price_over_K} }`.
 - Squad legality: 17 players fitting 2/7/7/1 with FLX taking any position, DPP players counted in one
   position at a time, total ≤ `rules.salary_cap`.
 
@@ -243,14 +252,35 @@ recompute every `be` in the data with the JS version.
     Player ids are ESPNcricinfo ids; match to SuperCoach players by name + team.
 - ESPNcricinfo's own API refuses scripts (403). Cricket Australia's old public endpoint is gone (404).
 - The SuperCoach feed itself updates during matches (`players-cf` round rows, `real_fixture` scores).
-- The bonus bands (strike rate, runs bonus, economy) aren't published in the feed. They can be fitted from
-  last season's per-match stat rows (SuperCoach's `player_match_stats`) before live scoring ships.
+- **Scoring formula: `scoring_bbl.js`** (`window.SCLAB_SCORING`, Node `require`; Python port `scoring_bbl.py`).
+  Fitted on BBL|14 + BBL|15 (`scripts/fit_scoring.py`): **1,710 of 1,719 SuperCoach match scores exact (99.48%)**,
+  mean miss 0.08 pts. Every category is 100% except run-outs with two named fielders and 3 data differences.
+  `score({ runs, balls, wickets, maidens, dots, wides, noballs, conceded, overs: "3.4" | bowlBalls,
+  catches, runouts, stumpings })` → `{ total, parts }`. Rules: runs 1; strike-rate bonus only with 20+ runs:
+  SR 120 / 130 / 140 / 150 / 160+ → 5 / 10 / 15 / 20 / 25; runs bonus 50 → 10, 100 → 20; wicket 20;
+  3+ wickets → +10 (flat); maiden 15; dot ball 1 (a legal ball with no runs of any kind: a leg-bye is not a dot);
+  each wide / no-ball −1; economy bonus only with 3+ overs: ≤4 / 5 / 6 / 7 / 8 → 25 / 20 / 15 / 10 / 5;
+  catch 10, run-out 20 (one fielder: `creditRunOut(fielders, bowler, keepers)`), stumping 15.
 
 ## 11. Known gaps (v1)
 
 - No SuperCoach projection or breakeven in the feed (we compute both). No injury data yet
   (SuperCoach's fields exist but are empty pre-season); team lists arrive about an hour before each match.
-- `proj` is a placeholder (§7).
+- `proj` doesn't model availability: it's points **if he plays** (team lists come ~1 h before a match).
 - K (2755.75) is an estimate until Round 1 prices move (§8).
 - `rounds[].status` / `final` go by the clock (last start + 3.5 h). SuperCoach prices the round a little later,
   so for a short window after a round a breakeven can use the old price. The next sync fixes it.
+
+## 12. Projection model v1 (`scripts/bbl_model.py`, settings in `model/bbl_params.json`)
+
+- Past BBL seasons are re-scored in SuperCoach points from Cricsheet ball by ball (every BBL match since
+  2011-12; cricsheet.org, CC BY 3.0), which gives each player a career line and a role.
+  `model/bbl_player_history.json` holds BBL|16 players' career matches (114 of 138 found).
+- `ppg` = shrunk average of his BBL matches toward a prior = ½ price ÷ K + ½ his role's average.
+- Honest test: settings fitted on BBL|14 only, then BBL|15 replayed round by round with only earlier data.
+  Mean miss per match on BBL|15: **v1 27.66, v0 28.61, price ÷ K 28.45** (Round 1: 27.19 vs 29.85).
+  The career average itself adds nothing measurable (−0.08 pts); the gain is the role prior. For scale,
+  knowing each player's true BBL|15 average in advance would still miss by 24.4 pts a match.
+- Ranges: 80.2% of BBL|15 matches landed inside `ppg_lo..ppg_hi`, 77.6% of 2-match round totals inside
+  `round_lo..round_hi` (keepers 72.9%: their range is a little narrow).
+- Refit: `python scripts/fetch_match_history.py 2024 2025 && python scripts/bbl_model.py` (rebuilds both model files).

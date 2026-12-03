@@ -153,6 +153,19 @@ def check(data):
             want = pricing.calc_breakeven(p["price"], p["next_games"], form)
             if p["be"] != want:
                 err(f"{tag}: be {p['be']} != recomputed {want}")
+        pj = p["proj"] or {}
+        for k in ("ppg", "round", "model"):
+            if k not in pj:
+                err(f"{tag}: proj missing {k!r}")
+        if pj.get("ppg") is not None and p["next_round"] is not None and abs(pj["ppg"] * p["next_games"] - pj["round"]) > 0.11:
+            err(f"{tag}: proj.round {pj['round']} != ppg x next_games")
+        if "ppg_lo" in pj:  # v1 ranges (optional fields): lo <= projection <= hi
+            if not (0 <= pj["ppg_lo"] <= pj["ppg"] <= pj["ppg_hi"]):
+                err(f"{tag}: per-match range {pj['ppg_lo']}..{pj['ppg_hi']} doesn't hold ppg {pj['ppg']}")
+            if not (0 <= pj["round_lo"] <= pj["round"] <= pj["round_hi"]) and p["next_games"]:
+                err(f"{tag}: round range {pj['round_lo']}..{pj['round_hi']} doesn't hold {pj['round']}")
+            if pj["ppg"] > 150 or pj["ppg_hi"] > 400:
+                err(f"{tag}: projection out of range {pj}")
     by_team = {}
     for p in players:
         by_team[p["team"]] = by_team.get(p["team"], 0) + 1

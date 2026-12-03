@@ -22,6 +22,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import pricing_bbl as pricing  # noqa: E402
+import projection_bbl  # noqa: E402
 
 SCHEMA = "sclab-bbl/v1"
 SEASON_PATH = "2026"  # SuperCoach URL year for the 2026-27 season (BBL|16)
@@ -262,8 +263,10 @@ def stat_row(raw_rounds, pid, r):
     return None
 
 
-def build_players(raw, rules, rounds, now):
+def build_players(raw, rules, rounds, now, model=None, player_hist=None):
     raw_rounds = raw["rounds"]
+    player_hist = player_hist or {}
+    season_now = int(SEASON_PATH)
     by_round = {int(r): {p["id"]: p for p in rows} for r, rows in raw_rounds.items()}
     latest_r = max(by_round)
     latest = by_round[latest_r]
@@ -333,7 +336,10 @@ def build_players(raw, rules, rounds, now):
             "next_games": games_next,
             "next_lock": team_lock.get(next_round, {}).get(team) if next_round else None,
             "be": be,
-            "proj": project(prev_avg, prev_games, tot_pts, tot_games, price, games_next),
+            "proj": (projection_bbl.project_player(model, player_hist.get(str(pid)), price, pricing.K, positions,
+                                                   games_next, [h for h in rows_done if next_round is None or h["round"] < next_round],
+                                                   season_now)
+                     if model else project(prev_avg, prev_games, tot_pts, tot_games, price, games_next)),
             "locked": bool(p.get("locked")),
             "active": bool(p.get("active", True)),
             "played_status": (p.get("played_status") or {}).get("status"),
@@ -354,8 +360,10 @@ def project(prev_avg, prev_games, pts, games, price, games_next):
     return {"ppg": round(ppg, 1), "round": round(ppg * games_next, 1), "model": "v0-shrink"}
 
 
-def build(raw, now=None):
+def build(raw, now=None, model="auto"):
+    """model: "auto" = model/bbl_params.json if fitted (else v0), None = force v0, or (params, history)."""
     now = (now or dt.datetime.now(AEDT)).replace(microsecond=0)
+    params, player_hist = projection_bbl.load() if model == "auto" else (model or (None, {}))
     settings = raw["settings"]
     rules = build_rules(settings)
     latest_r = max(int(k) for k in raw["rounds"])
@@ -366,7 +374,7 @@ def build(raw, now=None):
     rounds = build_rounds(fixtures, teams, rules["scoring_rounds"])
     for x in rounds:
         x["status"] = round_status(x, now)
-    players = build_players(raw, rules, rounds, now)
+    players = build_players(raw, rules, rounds, now, params, player_hist)
     st = settings.get("competition") or {}
     min_price = min((p["price"] for p in players if p["price"]), default=pricing.MIN_PRICE)
     return {
@@ -397,6 +405,11 @@ def build(raw, now=None):
             "calibrated_on": pricing.CALIBRATED_ON,
             "verified_this_season": False,
         },
+        "projection": ({"model": projection_bbl.MODEL_NAME, "fitted": params.get("fitted"),
+                        "range": "middle 80%: ppg_lo/ppg_hi one match, round_lo/round_hi the round total",
+                        "backtest_mae_bbl15": {k: params["backtest"]["test_bbl15"][k]["mae"]
+                                               for k in ("v1", "v0_shrink", "price_over_K")}}
+                       if params else {"model": "v0-shrink"}),
         "teams": teams,
         "rounds": rounds,
         "fixtures": fixtures,

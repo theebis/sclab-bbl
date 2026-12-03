@@ -16,6 +16,12 @@ Sister project of the NBA terminal. Brand: SCLab (`@sclabhq`).
   K = season magic 2755.75 estimated, per-round scale A, $39,500 floor). Exact on BBL|15 (729/729).
 - `scripts/fit_price.py`: re-checks the formula on real price moves (run after Round 1 prices move).
 - `scripts/fetch_price_history.py`: builds `tests/fixtures/bblNN_price_history.json` for a finished season.
+- `scoring_bbl.js` / `scoring_bbl.py`: SuperCoach BBL match scoring (bonus bands), 99.48% exact on BBL|14-15
+  (`scripts/fit_scoring.py` → `model/scoring_fit.json`).
+- `projection_bbl.py` (used by the scraper) + `scripts/bbl_model.py` (fit + honest backtest) → `model/bbl_params.json`,
+  `model/bbl_player_history.json`. Data: `scripts/fetch_match_history.py` (SuperCoach BBL|14/15 per-match rows →
+  `debug/hist/`, git-ignored), `scripts/cricsheet_bbl.py` (Cricsheet ball by ball), `scripts/bbl_history.py` (joins them).
+  Only SuperCoach URL years 2024 and 2025 exist (2023 = HTTP 500).
 
 ## Data facts
 - Feed: `https://www.supercoach.com.au/2026/api/bbl/classic/v1/` → `settings`, `players-cf?embed=notes,odds,player_stats,positions&round=N`,

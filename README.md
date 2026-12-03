@@ -12,3 +12,5 @@ python update_bbl.py            # refresh bbl_data.json
 python scripts/check_data.py    # sanity checks (run before publishing data)
 npm test                        # node --test + pytest
 ```
+
+Historical ball-by-ball data for the projection model and scoring checks: [Cricsheet](https://cricsheet.org) (CC BY 3.0).

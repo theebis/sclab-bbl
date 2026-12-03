@@ -1,0 +1,73 @@
+{
+ "fitted": "2026-12-03",
+ "source": "SuperCoach per-match rows vs Cricsheet ball-by-ball",
+ "seasons": {
+  "2024/25": {
+   "rows": 838,
+   "exact": 838,
+   "exact_pct": 100.0,
+   "within_5_pct": 100.0,
+   "mean_abs_error": 0.0,
+   "category_exact_pct": {
+    "runs": 100.0,
+    "sr_bonus": 100.0,
+    "runs_bonus": 100.0,
+    "wickets": 100.0,
+    "wickets_bonus": 100.0,
+    "maidens": 100.0,
+    "dots": 100.0,
+    "extras": 100.0,
+    "economy_bonus": 100.0,
+    "catches": 100.0,
+    "runouts": 100.0,
+    "stumpings": 100.0
+   },
+   "sc_rows": 860,
+   "joined_pct": 97.4
+  },
+  "2025/26": {
+   "rows": 881,
+   "exact": 872,
+   "exact_pct": 98.98,
+   "within_5_pct": 99.09,
+   "mean_abs_error": 0.16,
+   "category_exact_pct": {
+    "runs": 99.89,
+    "sr_bonus": 100.0,
+    "runs_bonus": 100.0,
+    "wickets": 100.0,
+    "wickets_bonus": 100.0,
+    "maidens": 100.0,
+    "dots": 100.0,
+    "extras": 100.0,
+    "economy_bonus": 100.0,
+    "catches": 99.77,
+    "runouts": 99.32,
+    "stumpings": 100.0
+   },
+   "sc_rows": 881,
+   "joined_pct": 100.0
+  }
+ },
+ "all": {
+  "rows": 1719,
+  "exact": 1710,
+  "exact_pct": 99.48,
+  "within_5_pct": 99.53,
+  "mean_abs_error": 0.082,
+  "category_exact_pct": {
+   "runs": 99.94,
+   "sr_bonus": 100.0,
+   "runs_bonus": 100.0,
+   "wickets": 100.0,
+   "wickets_bonus": 100.0,
+   "maidens": 100.0,
+   "dots": 100.0,
+   "extras": 100.0,
+   "economy_bonus": 100.0,
+   "catches": 99.88,
+   "runouts": 99.65,
+   "stumpings": 100.0
+  }
+ }
+}
