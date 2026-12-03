@@ -121,12 +121,70 @@
     el.style.backgroundImage = `url(${arc(scene, w, h)})`;
   }
 
-  /** Keep page surfaces crisp and matte (no repeating pixel static). */
-  function applyGrain() {
+  let panelGrainCache = {};
+  function makePanelGrain(light) {
+    const key = light ? "light" : "dark";
+    if (panelGrainCache[key]) return panelGrainCache[key];
+    const c = document.createElement("canvas");
+    c.width = 180; c.height = 180;
+    const ctx = c.getContext("2d");
+    const img = ctx.createImageData(180, 180), d = img.data;
+    let seed = light ? 3031 : 2026;
+    const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+    const base = light ? [246, 245, 241] : [17, 18, 22];
+    const amp = light ? 4.2 : 7.0;
+    for (let i = 0; i < d.length; i += 4) {
+      const n = (rnd() + rnd() + rnd() - 1.5) * amp;
+      d[i] = Math.max(0, Math.min(255, base[0] + n));
+      d[i + 1] = Math.max(0, Math.min(255, base[1] + n));
+      d[i + 2] = Math.max(0, Math.min(255, base[2] + n));
+      d[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    panelGrainCache[key] = c.toDataURL("image/png");
+    return panelGrainCache[key];
+  }
+
+  /** Solid matte outer ground (--grain: none) + fine micro-grain strictly on elevated islands (--panel-grain). */
+  function applyGrain(light) {
     if (typeof document === "undefined") return;
     try {
       document.documentElement.style.setProperty("--grain", "none");
+      document.documentElement.style.setProperty("--panel-grain", `url(${makePanelGrain(!!light)})`);
     } catch (e) { /* ignore */ }
+  }
+
+  /** Paint the elevated Captain plate with a cohesive charcoal-to-cobalt wash + gentle fine grain. */
+  function paintPlate(el) {
+    if (!el || typeof document === "undefined") return;
+    const r = el.getBoundingClientRect();
+    const w = Math.max(160, Math.round(r.width / 16) * 8);
+    const h = Math.max(64, Math.round(r.height / 16) * 8);
+    const sig = `plate:${w}x${h}`;
+    if (el.dataset.arc === sig) return;
+    el.dataset.arc = sig;
+    try {
+      const pc = document.createElement("canvas");
+      pc.width = w; pc.height = h;
+      const pctx = pc.getContext("2d");
+      const grad = pctx.createLinearGradient(0, 0, w, h * 0.55);
+      grad.addColorStop(0, "#111216");
+      grad.addColorStop(0.55, "#151924");
+      grad.addColorStop(1, "#1C2E57");
+      pctx.fillStyle = grad;
+      pctx.fillRect(0, 0, w, h);
+      const pimg = pctx.getImageData(0, 0, w, h), pd = pimg.data;
+      let s2 = 8888;
+      const r2 = () => { s2 = (s2 * 1664525 + 1013904223) >>> 0; return s2 / 4294967296; };
+      for (let i = 0; i < pd.length; i += 4) {
+        const n = (r2() + r2() - 1) * 5.6;
+        pd[i] = Math.max(0, Math.min(255, pd[i] + n));
+        pd[i + 1] = Math.max(0, Math.min(255, pd[i + 1] + n));
+        pd[i + 2] = Math.max(0, Math.min(255, pd[i + 2] + n));
+      }
+      pctx.putImageData(pimg, 0, 0);
+      el.style.backgroundImage = `url(${pc.toDataURL("image/png")})`;
+    } catch (e) { /* CSS gradient fallback */ }
   }
 
   // ---------------------------------------------------------------- Last 10 (sparklines)
@@ -165,8 +223,9 @@
     const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
     const last = vals[vals.length - 1];
     const label = `Last ${vals.length} BBL matches: ${vals.join(", ")} SuperCoach points (average ${Math.round(avg)})`;
-    return `<svg class="spark${o.cls ? ` ${o.cls}` : ""}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${label}"><title>${label}</title><line x1="0" x2="${W}" y1="${y(avg).toFixed(1)}" y2="${y(avg).toFixed(1)}"/><polyline points="${pts}"/><circle cx="${xs[xs.length - 1].toFixed(1)}" cy="${y(last).toFixed(1)}" r="2.2"/></svg>`;
+    const tip = `<div class="tip-h">Last ${vals.length} BBL matches</div><div class="tip-row"><span>Average</span><b>${Math.round(avg)}</b></div><div class="tip-dim">${vals.join(", ")}</div>`.replace(/"/g, "&quot;");
+    return `<svg class="spark${o.cls ? ` ${o.cls}` : ""}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${label}" data-tip="${tip}"><line x1="0" x2="${W}" y1="${y(avg).toFixed(1)}" y2="${y(avg).toFixed(1)}"/><polyline points="${pts}"/><circle cx="${xs[xs.length - 1].toFixed(1)}" cy="${y(last).toFixed(1)}" r="2.2"/></svg>`;
   }
 
-  root.SCLabGrain = { paintEl, applyGrain, loadHistory, last10, histReady, spark, hexToLab, labToRgb, SPARK_MAX };
+  root.SCLabGrain = { paintEl, paintPlate, applyGrain, loadHistory, last10, histReady, spark, hexToLab, labToRgb, SPARK_MAX };
 })(typeof window !== "undefined" ? window : globalThis);

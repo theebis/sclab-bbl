@@ -68,7 +68,11 @@
 .pl-matrix td.n3.hot { color: var(--ink); }
 .pl-matrix tfoot td { font: 400 13px/1.3 var(--num); color: var(--ink-2); border-bottom: 0; padding-top: 14px; cursor: default; }
 .pl-matrix tfoot td.l { font: 500 13px/1.3 var(--ui); color: var(--ink-3); }
-.pl-split { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+#scheduleViewRoot section {
+  background: var(--surface) var(--panel-grain) repeat; border: 1px solid var(--line); border-radius: 10px;
+  padding: 18px 22px 16px; box-shadow: var(--island-shadow);
+}
+.pl-split { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 .pl-rounds { display: flex; flex-wrap: wrap; }
 .pl-rbtn { position: relative; padding: 6px 10px 9px; font: 400 14px/1 var(--num); color: var(--ink-3); transition: color 120ms ease; }
 .pl-rbtn:hover { color: var(--ink); }
@@ -96,8 +100,9 @@
 .pl-lock .hint.mid { color: var(--ink-3); }
 .pl-games { font: 400 13px/1 var(--num); color: var(--ink-3); margin-left: 8px; }
 .pl-games.dgr { color: var(--hi); }
-@media (max-width: 1120px) { .pl-split { grid-template-columns: 1fr; gap: 36px; } }
+@media (max-width: 1120px) { .pl-split { grid-template-columns: 1fr; gap: 16px; } }
 @media (max-width: 760px) {
+  #scheduleViewRoot section { padding: 14px 14px 12px; border-radius: 8px; }
   .pl-fx { grid-template-columns: 96px minmax(0, 1fr) auto; }
   .pl-fx .i { display: none; }
   .pl-team .nm { display: none; }

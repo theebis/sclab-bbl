@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>SC Lab BBL|16</title>
   <meta name="description" content="SC Lab for SuperCoach BBL|16: exact breakevens, captain odds, a doubles and bye planner, a 17-player squad builder and live ball-by-ball scores." />
-  <meta name="theme-color" content="#0C1018" />
+  <meta name="theme-color" content="#060708" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B0E1C'/%3E%3Cg fill='none' stroke='%23EEEDF0' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' transform='translate(9 6) scale(.82)'%3E%3Cpath d='M37 14H63'/%3E%3Cpath d='M42 14V27C42 31 40 33.5 36.5 35.5C29 40 31 49.5 39 52.5L67.5 63C72 64.7 75 68 77 72.5L81.5 83C83.5 88 80.5 92 75 92H25C19.5 92 16.5 87.5 19.5 83L30 67'/%3E%3Cpath d='M58 14V27C58 30 59.5 32.5 62 34.5L65 37'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="manifest" href="manifest.webmanifest" />
   <script>
@@ -27,18 +27,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Hedvig+Letters+Sans&family=Hedvig+Letters+Serif:opsz@12..24&display=swap" rel="stylesheet" />
   <style>
-    /* ------------------------------------------------------------------ tokens: Night (default, matte slate) */
+    /* ------------------------------------------------------------------ tokens: Night (default, obsidian ground + charcoal islands) */
     :root {
-      --ground: #0C1018;
-      --deep: #121722;
-      --raise: #182030;
-      --line: rgba(232, 237, 245, 0.09);
-      --line-2: rgba(232, 237, 245, 0.17);
-      --ink: #EEEDF0;
-      --ink-2: #A6AEC2;
-      --ink-3: #7A839E;
-      --dimline: #69728C;
-      --hov: rgba(166, 174, 194, 0.045);
+      --ground: #060708;
+      --deep: #111216;
+      --raise: #181A20;
+      --line: rgba(255, 255, 255, 0.085);
+      --line-2: rgba(255, 255, 255, 0.16);
+      --ink: #F2F3F5;
+      --ink-2: #A8ADB8;
+      --ink-3: #787D89;
+      --dimline: #5E636E;
+      --hov: rgba(255, 255, 255, 0.032);
       --sel: rgba(91, 134, 240, 0.09);
       --mine: rgba(91, 134, 240, 0.09);
       --mine-2: rgba(91, 134, 240, 0.14);
@@ -47,11 +47,13 @@
       --hi: #95E4EC;
       --up: #5FC39A;
       --down: #E8735A;
-      --field: rgba(18, 23, 34, 0.85);
-      --surface: #121722;
-      --scrim: rgba(5, 7, 15, 0.62);
-      --shadow: 0 24px 64px rgba(3, 5, 12, 0.55);
+      --field: #0B0C0F;
+      --surface: #111216;
+      --island-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045), 0 10px 28px rgba(0, 0, 0, 0.44);
+      --scrim: rgba(4, 5, 8, 0.7);
+      --shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
       --grain: none;
+      --panel-grain: none;
 
       /* the plate is Night in both themes */
       --pl-ink: #EEEDF0;
@@ -70,9 +72,9 @@
 
     /* ------------------------------------------------------------------ tokens: Warm Paper */
     :root[data-theme="light"] {
-      --ground: #EFEEEA;
-      --deep: #E7E5DF;
-      --raise: #E2E0D9;
+      --ground: #E7E5DF;
+      --deep: #F6F5F1;
+      --raise: #ECEAE3;
       --line: #D6D4CD;
       --line-2: #BCBAB2;
       --ink: #141519;
@@ -88,8 +90,9 @@
       --hi: #2F5BEA;
       --up: #1E7A56;
       --down: #B94A35;
-      --field: #F6F5F1;
+      --field: #EFEEEA;
       --surface: #F6F5F1;
+      --island-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 6px 20px rgba(20, 21, 25, 0.06);
       --scrim: rgba(20, 21, 25, 0.28);
       --shadow: 0 24px 60px rgba(20, 21, 25, 0.16);
       color-scheme: light;
@@ -118,20 +121,17 @@
     svg.flask { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
     .live-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--down); flex-shrink: 0; }
 
-    /* ------------------------------------------------------------------ live horizon (Live only) */
-    .horizon {
-      display: none; position: absolute; left: 0; top: 0; width: 100%; height: 440px; z-index: 0; pointer-events: none;
-      background: var(--ground) center top / 100% 100% no-repeat;
-      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 38%, transparent 100%);
-      mask-image: linear-gradient(to bottom, #000 0%, #000 38%, transparent 100%);
-    }
-    body[data-nav="live"] .horizon { display: block; }
+    /* ------------------------------------------------------------------ live horizon (disabled: solid matte ground + elevated islands) */
+    .horizon { display: none !important; }
     .mast, .main { position: relative; z-index: 1; }
 
-    /* ------------------------------------------------------------------ masthead */
+    /* ------------------------------------------------------------------ masthead (floating island) */
+    .mast { padding: 12px var(--gutter) 0; }
     .mast-in {
-      max-width: 1520px; margin: 0 auto; height: 76px; padding: 0 var(--gutter);
-      display: flex; align-items: stretch; border-bottom: 1px solid var(--line);
+      max-width: 1520px; margin: 0 auto; height: 58px; padding: 0 22px;
+      display: flex; align-items: stretch;
+      background: var(--surface) var(--panel-grain) repeat;
+      border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--island-shadow);
     }
     .lockup { display: flex; align-items: center; gap: 10px; color: var(--ink); white-space: nowrap; margin-right: 56px; text-decoration: none; }
     .lockup .wm { font: 400 25px/1 var(--serif); letter-spacing: -0.03em; }
@@ -157,8 +157,8 @@
     .icon-btn:hover { color: var(--ink); background: var(--hov); }
 
     /* ------------------------------------------------------------------ page frame */
-    .main { max-width: 1520px; margin: 0 auto; padding: 0 var(--gutter) 96px; }
-    .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding: 24px 0 16px; flex-wrap: wrap; }
+    .main { max-width: 1520px; margin: 0 auto; padding: 8px var(--gutter) 96px; }
+    .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding: 16px 2px 14px; flex-wrap: wrap; }
     .page-title-row { display: flex; align-items: baseline; gap: 14px; min-width: 0; }
     .h1 { font: 400 38px/1 var(--serif); letter-spacing: -0.032em; color: var(--ink); }
     .h1-cnt { font: 400 15px/1 var(--num); color: var(--ink-3); white-space: nowrap; }
@@ -199,11 +199,12 @@
     .search-box input::placeholder { color: var(--ink-3); }
     .kbd { font: 400 12px/1 var(--num); color: var(--ink-2); padding: 4px 7px; border: 1px solid var(--line); flex-shrink: 0; }
 
-    /* ------------------------------------------------------------------ captain plate (matte Night everywhere) */
+    /* ------------------------------------------------------------------ captain plate (charcoal-to-cobalt island with fine grain) */
     .plate {
-      position: relative; display: grid; grid-template-columns: 1.12fr 1fr 1fr 1fr; min-height: 0; margin: 0 0 10px;
-      border-radius: 4px; overflow: hidden; color: var(--pl-ink); border: 1px solid rgba(232, 237, 245, 0.11);
-      background: linear-gradient(118deg, #0E1420 0%, #131F36 52%, #1B3468 100%);
+      position: relative; display: grid; grid-template-columns: 1.12fr 1fr 1fr 1fr; min-height: 0; margin: 0 0 14px;
+      border-radius: 10px; overflow: hidden; color: var(--pl-ink); border: 1px solid rgba(255, 255, 255, 0.11);
+      background: linear-gradient(118deg, #111216 0%, #151924 55%, #1C2E57 100%) center / 100% 100% no-repeat;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px rgba(0, 0, 0, 0.48);
     }
     .plate-col { position: relative; padding: 18px 24px 18px; display: flex; flex-direction: column; justify-content: flex-start; min-width: 0; }
     .plate-col + .plate-col { border-left: 1px solid rgba(238, 237, 240, 0.11); }
@@ -267,11 +268,16 @@
     .club-opt .cnt { font: 400 12.5px/1 var(--num); color: var(--ink-3); }
     .club-opt svg.ic { width: 15px; height: 15px; color: var(--brand-ink); }
 
-    /* ------------------------------------------------------------------ market table */
+    /* ------------------------------------------------------------------ market island + table */
+    .mkt-island {
+      background: var(--surface) var(--panel-grain) repeat;
+      border: 1px solid var(--line); border-radius: 10px;
+      padding: 2px 22px 10px; box-shadow: var(--island-shadow);
+    }
     .table-wrap { overflow-x: auto; }
     .mkt-table { width: 100%; border-collapse: collapse; }
     .mkt-table thead th {
-      position: sticky; top: 0; z-index: 5; background: var(--ground) var(--grain) repeat fixed;
+      position: sticky; top: 0; z-index: 5; background: var(--surface) var(--panel-grain) repeat;
       font: 500 13px/1 var(--ui); color: var(--ink-3); text-align: right; white-space: nowrap; user-select: none;
       padding: 15px 12px 13px; border-bottom: 1px solid var(--line);
     }
@@ -329,9 +335,13 @@
     .spark-none { color: var(--ink-3); font-family: var(--num); }
 
     /* ------------------------------------------------------------------ shared inner pages */
-    .bbl-page { display: flex; flex-direction: column; gap: 28px; padding: 40px 0 0; }
-    .hero-bar { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-    .score-strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .bbl-page { display: flex; flex-direction: column; gap: 16px; padding: 18px 0 0; }
+    .hero-bar { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 0 2px; }
+    .score-strip {
+      display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+      background: var(--surface) var(--panel-grain) repeat;
+      border: 1px solid var(--line); border-radius: 10px; padding: 0 22px; box-shadow: var(--island-shadow);
+    }
     .score-strip > div { padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
     .score-strip > div:first-child { padding-left: 0; }
     .score-strip > div + div { border-left: 1px solid var(--line); }
@@ -423,8 +433,12 @@
     }
     @media (max-width: 760px) {
       :root { --gutter: 16px; }
-      .mast-in { height: 56px; }
+      .mast { padding: 8px 12px 0; }
+      .mast-in { height: 52px; padding: 0 14px; border-radius: 8px; }
       .mast-nav { display: none; }
+      .mkt-island { padding: 0 14px 6px; border-radius: 8px; }
+      .plate { border-radius: 8px; }
+      .score-strip { padding: 0 14px; border-radius: 8px; }
       .lockup .wm { font-size: 22px; }
       .lock-read { gap: 8px; font-size: 12.5px; }
       .lock-read svg.ic { display: none; }
@@ -575,40 +589,42 @@
 
       <div id="captainsStripHost"></div>
 
-      <div class="views-bar">
-        <div class="views" role="group" aria-label="Views">
-          <button type="button" class="view-btn" data-view="dgr"><span>Doubles this round</span><span class="cnt" id="cntDgr">&ndash;</span></button>
-          <button type="button" class="view-btn" data-view="cows"><span>Cash cows</span><span class="cnt" id="cntCows">&ndash;</span></button>
-          <button type="button" class="view-btn" data-view="dpp"><span>Dual position</span><span class="cnt" id="cntDpp">&ndash;</span></button>
-          <button type="button" class="view-btn" data-view="unavail"><span>Unavailable</span><span class="cnt" id="cntUnavail">&ndash;</span></button>
-          <button type="button" class="view-btn" data-view="squad"><span>My players</span><span class="cnt" id="cntMine">0</span></button>
-          <button type="button" class="view-btn" data-view="watch"><span>Watchlist</span><span class="cnt" id="cntWatch">0</span></button>
+      <div class="mkt-island">
+        <div class="views-bar">
+          <div class="views" role="group" aria-label="Views">
+            <button type="button" class="view-btn" data-view="dgr"><span>Doubles this round</span><span class="cnt" id="cntDgr">&ndash;</span></button>
+            <button type="button" class="view-btn" data-view="cows"><span>Cash cows</span><span class="cnt" id="cntCows">&ndash;</span></button>
+            <button type="button" class="view-btn" data-view="dpp"><span>Dual position</span><span class="cnt" id="cntDpp">&ndash;</span></button>
+            <button type="button" class="view-btn" data-view="unavail"><span>Unavailable</span><span class="cnt" id="cntUnavail">&ndash;</span></button>
+            <button type="button" class="view-btn" data-view="squad"><span>My players</span><span class="cnt" id="cntMine">0</span></button>
+            <button type="button" class="view-btn" data-view="watch"><span>Watchlist</span><span class="cnt" id="cntWatch">0</span></button>
+          </div>
+          <div class="club-pick" id="clubPick">
+            <button type="button" class="club-btn" id="clubBtn" aria-haspopup="listbox" aria-expanded="false"><span id="clubBtnLabel">All clubs</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            <div class="club-menu" id="clubMenu" role="listbox" aria-label="Club"></div>
+          </div>
         </div>
-        <div class="club-pick" id="clubPick">
-          <button type="button" class="club-btn" id="clubBtn" aria-haspopup="listbox" aria-expanded="false"><span id="clubBtnLabel">All clubs</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
-          <div class="club-menu" id="clubMenu" role="listbox" aria-label="Club"></div>
-        </div>
-      </div>
 
-      <div class="table-wrap">
-        <table class="mkt-table">
-          <thead>
-            <tr>
-              <th data-sort="name">Player</th>
-              <th data-sort="price">Price</th>
-              <th data-sort="owned">Owned</th>
-              <th data-sort="lastAvg">BBL|15 avg</th>
-              <th class="center" data-sort="nextGames" title="Matches in each of the next 5 rounds: 2 = double, B = bye">Next 5</th>
-              <th data-sort="beRound" id="thBe">R1 BE</th>
-              <th data-sort="projRound" id="thProj">R1 proj</th>
-              <th data-sort="projChange">Proj cash</th>
-              <th title="Last 10 BBL matches in SuperCoach points, scored ball by ball. The faint line is their average.">Last 10</th>
-            </tr>
-          </thead>
-          <tbody id="mktBody"></tbody>
-        </table>
+        <div class="table-wrap">
+          <table class="mkt-table">
+            <thead>
+              <tr>
+                <th data-sort="name">Player</th>
+                <th data-sort="price">Price</th>
+                <th data-sort="owned">Owned</th>
+                <th data-sort="lastAvg">BBL|15 avg</th>
+                <th class="center" data-sort="nextGames" title="Matches in each of the next 5 rounds: 2 = double, B = bye">Next 5</th>
+                <th data-sort="beRound" id="thBe">R1 BE</th>
+                <th data-sort="projRound" id="thProj">R1 proj</th>
+                <th data-sort="projChange">Proj cash</th>
+                <th title="Last 10 BBL matches in SuperCoach points, scored ball by ball. The faint line is their average.">Last 10</th>
+              </tr>
+            </thead>
+            <tbody id="mktBody"></tbody>
+          </table>
+        </div>
+        <div class="mob-cards" id="mobMarketCards"></div>
       </div>
-      <div class="mob-cards" id="mobMarketCards"></div>
     </section>
 
     <section id="scheduleViewRoot" style="display:none;"></section>
@@ -663,14 +679,14 @@
 
   <script src="pricing_bbl.js?v=1"></script>
   <script src="scoring_bbl.js?v=1"></script>
-  <script src="grain_bbl.js?v=2"></script>
-  <script src="schedule_bbl.js?v=3"></script>
-  <script src="squad_bbl.js?v=5"></script>
-  <script src="captains_bbl.js?v=2"></script>
+  <script src="grain_bbl.js?v=3"></script>
+  <script src="schedule_bbl.js?v=4"></script>
+  <script src="squad_bbl.js?v=6"></script>
+  <script src="captains_bbl.js?v=3"></script>
   <script src="share_bbl.js?v=2"></script>
   <script src="importmatch_bbl.js?v=1"></script>
   <script src="importer_bbl.js?v=1"></script>
-  <script src="live_bbl.js?v=3"></script>
+  <script src="live_bbl.js?v=4"></script>
   <script>
   (function () {
     "use strict";
@@ -758,7 +774,7 @@
       if (light) document.documentElement.dataset.theme = "light";
       else delete document.documentElement.dataset.theme;
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", light ? "#EFEEEA" : "#0C1018");
+      if (meta) meta.setAttribute("content", light ? "#E7E5DF" : "#060708");
       document.querySelectorAll("[data-theme-pick]").forEach((b) => b.classList.toggle("active", b.dataset.themePick === state.theme));
       if (G) G.applyGrain(light);
       paintSurfaces();
@@ -769,16 +785,11 @@
       if (mq.addEventListener) mq.addEventListener("change", onChange); else if (mq.addListener) mq.addListener(onChange);
     }
 
-    /** Matte surfaces: keep the captain plate and Live top wash smooth with zero noise. */
+    /** Subtle grain strictly on the elevated Captain plate (ground stays solid matte black). */
     function paintSurfaces() {
-      const hz = document.getElementById("horizon");
-      if (hz) {
-        hz.style.backgroundImage = state.nav === "live"
-          ? (isLight()
-            ? "linear-gradient(180deg, rgba(91, 134, 240, 0.09) 0%, rgba(239, 238, 234, 0) 100%)"
-            : "linear-gradient(180deg, rgba(27, 52, 104, 0.22) 0%, rgba(12, 16, 24, 0) 100%)")
-          : "none";
-      }
+      if (!G || !G.paintPlate) return;
+      const plate = document.querySelector("#captainsStripHost .plate");
+      if (plate && plate.offsetParent) G.paintPlate(plate);
     }
     let resizeT = null;
     window.addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(paintSurfaces, 180); });
@@ -1181,20 +1192,38 @@
       paintSurfaces();
     }
 
-    // tooltips (mouse only)
+    // custom SC Lab tooltips everywhere (automatically upgrades any native title attribute so OS tooltips never appear)
     const tipPop = document.getElementById("tipPop");
-    document.addEventListener("mouseover", (e) => {
-      const t = e.target.closest && e.target.closest("[data-tip]");
+    function showTipFor(t) {
       if (!t) { tipPop.style.display = "none"; return; }
+      if (!t.dataset.tip && t.hasAttribute("title")) {
+        const raw = t.getAttribute("title");
+        t.removeAttribute("title");
+        if (raw && raw.trim()) t.dataset.tip = `<div class="tip-dim" style="margin-top:0;color:var(--ink)">${esc(raw.trim())}</div>`;
+      }
+      if (!t.dataset.tip) { tipPop.style.display = "none"; return; }
       tipPop.innerHTML = t.dataset.tip;
       tipPop.style.display = "block";
       const r = t.getBoundingClientRect();
-      tipPop.style.left = `${Math.min(window.innerWidth - 290, Math.max(8, r.left))}px`;
-      tipPop.style.top = `${Math.min(window.innerHeight - 130, r.bottom + 6)}px`;
+      const pw = tipPop.offsetWidth || 260;
+      const ph = tipPop.offsetHeight || 64;
+      const left = Math.min(window.innerWidth - pw - 10, Math.max(8, r.left));
+      const top = (r.bottom + 8 + ph > window.innerHeight - 8 && r.top - ph - 8 > 8)
+        ? (r.top - ph - 8)
+        : (r.bottom + 8);
+      tipPop.style.left = `${left}px`;
+      tipPop.style.top = `${top}px`;
+    }
+    document.addEventListener("mouseover", (e) => {
+      const t = e.target && e.target.closest && e.target.closest("[data-tip], [title]");
+      showTipFor(t);
     });
     document.addEventListener("mouseout", (e) => {
-      if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest("[data-tip]")) tipPop.style.display = "none";
+      if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest("[data-tip], [title]")) {
+        tipPop.style.display = "none";
+      }
     });
+    document.addEventListener("scroll", () => { tipPop.style.display = "none"; }, true);
 
     // navigation
     // tabs and the lockup only: <body> also carries data-nav (for the Live horizon) and must not get this handler

@@ -552,23 +552,34 @@
     const st = document.createElement("style");
     st.id = "sclabLiveCss";
     st.textContent = `
-.slv { gap: 26px; }
-.slv-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.slv { gap: 16px; }
+.slv-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 0 2px; }
 .slv-status { display: inline-flex; align-items: center; gap: 9px; font: 500 14px/1 var(--ui); color: var(--ink-2); white-space: nowrap; padding-bottom: 4px; }
 .slv-status b { color: var(--down); font-weight: 600; }
 .slv-status b.idle { color: var(--ink); font-weight: 500; }
 .slv-status .num { color: var(--ink); }
-.slv-demo { display: flex; align-items: center; gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font: 400 14px/1.4 var(--ui); color: var(--ink-2); }
+.slv-demo {
+  display: flex; align-items: center; gap: 16px; padding: 11px 18px;
+  background: var(--surface) var(--panel-grain) repeat; border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: var(--island-shadow); font: 400 14px/1.4 var(--ui); color: var(--ink-2);
+}
 .slv-demo b { font: 600 11px/1 var(--ui); letter-spacing: 0.07em; text-transform: uppercase; color: var(--brand-ink); white-space: nowrap; }
 .slv-demo .btn { margin-left: auto; }
-.slv-ticker { display: flex; overflow-x: auto; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); scrollbar-width: none; scroll-snap-type: x proximity; }
+.slv-ticker {
+  display: flex; gap: 8px; overflow-x: auto; padding: 8px;
+  background: var(--surface) var(--panel-grain) repeat; border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: var(--island-shadow); scrollbar-width: none; scroll-snap-type: x proximity;
+}
 .slv-ticker::-webkit-scrollbar { display: none; }
-.slv-fx { flex: 1 1 0; min-width: 172px; scroll-snap-align: start; text-align: left; padding: 15px 18px 16px; display: flex; flex-direction: column; gap: 9px; position: relative; transition: background-color 120ms ease; }
-.slv-fx:first-child { padding-left: 4px; }
-.slv-fx + .slv-fx { border-left: 1px solid var(--line); }
-.slv-fx:hover { background: var(--hov); }
-.slv-fx.sel { background: var(--sel); }
-.slv-fx.sel::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1.5px; background: var(--brand-ink); }
+.slv-fx {
+  flex: 1 1 0; min-width: 172px; scroll-snap-align: start; text-align: left; padding: 13px 15px 14px;
+  display: flex; flex-direction: column; gap: 9px; position: relative;
+  background: var(--field); border: 1px solid var(--line); border-radius: 7px;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.slv-fx:hover { background: var(--hov); border-color: var(--line-2); }
+.slv-fx.sel { background: var(--raise); border-color: var(--line-2); }
+.slv-fx.sel::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 1.5px; background: var(--brand-ink); }
 .slv-fx-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font: 400 12.5px/1 var(--ui); color: var(--ink-3); white-space: nowrap; }
 .slv-state { display: inline-flex; align-items: center; gap: 6px; font: 400 12.5px/1 var(--ui); color: var(--ink-2); white-space: nowrap; }
 .slv-state.live { font: 600 11px/1 var(--ui); letter-spacing: 0.07em; text-transform: uppercase; color: var(--down); }
@@ -583,8 +594,11 @@
 .slv-logo { width: 18px; height: 18px; object-fit: contain; flex-shrink: 0; }
 .slv-tname { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
 .slv-livebat { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--up); margin-left: 2px; flex-shrink: 0; }
-.slv-grid { display: grid; grid-template-columns: 392px minmax(0, 1fr); gap: 56px; align-items: start; }
-.slv-card { min-width: 0; }
+.slv-grid { display: grid; grid-template-columns: 408px minmax(0, 1fr); gap: 16px; align-items: start; }
+.slv-card {
+  min-width: 0; background: var(--surface) var(--panel-grain) repeat;
+  border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; box-shadow: var(--island-shadow);
+}
 .slv-card-head { padding: 0 0 14px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
 .slv-card-title { font: 400 24px/1.1 var(--serif); letter-spacing: -0.022em; color: var(--ink); }
 .slv-card-note { font: 400 13.5px/1.3 var(--ui); color: var(--ink-3); margin-top: 7px; }
@@ -659,9 +673,12 @@
 .slv-mini .slv-row { cursor: pointer; }
 .slv-err { padding: 12px 0; font: 400 13.5px/1.4 var(--ui); color: var(--down); border-bottom: 1px solid var(--line); }
 .slv-row:focus-visible, .slv-fx:focus-visible, .slv-tab:focus-visible { outline: 1.5px solid var(--brand-ink); outline-offset: -1.5px; }
-@media (max-width: 1100px) { .slv-grid { grid-template-columns: 1fr; gap: 44px; } }
+@media (max-width: 1100px) { .slv-grid { grid-template-columns: 1fr; gap: 16px; } }
 @media (max-width: 760px) {
-  .slv-fx { min-width: 178px; padding: 12px 14px; }
+  .slv-card { padding: 14px 14px; border-radius: 8px; }
+  .slv-ticker { padding: 6px; border-radius: 8px; }
+  .slv-demo { padding: 10px 14px; border-radius: 8px; flex-wrap: wrap; gap: 8px 14px; }
+  .slv-fx { min-width: 178px; padding: 11px 13px; }
   .slv-total .v { font-size: 32px; }
   .slv-total .v.sm { font-size: 22px; padding-top: 10px; }
   .slv-total > div + div { padding-left: 12px; }

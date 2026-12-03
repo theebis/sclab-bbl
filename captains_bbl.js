@@ -110,14 +110,17 @@
             <div class="lg-row"><span class="lg-k">Cap left</span><span class="lg-v ${capLeft >= 0 ? "up" : ""}">${fmtPrice(capLeft)}</span></div>
           </div>
         </div>
-        ${top3.map((it, i) => `
-          <div class="plate-col spec" data-cap-pid="${it.p.id}" role="button" tabindex="0" title="${esc(reasonTitle(it.p, earlyVc && earlyVc.id === it.p.id))}">
+        ${top3.map((it, i) => {
+          const capTip = `<div class="tip-h">${esc(it.p.name)}</div><div class="tip-row"><span>Top-score chance</span><b>${it.pct}%</b></div><div class="tip-row"><span>Round ${activeRound} proj</span><b>${Math.round(it.p.projRound)}</b></div><div class="tip-dim">${esc(reasonTitle(it.p, earlyVc && earlyVc.id === it.p.id))}</div>`;
+          return `
+          <div class="plate-col spec" data-cap-pid="${it.p.id}" role="button" tabindex="0" data-tip="${esc(capTip)}">
             <div class="plate-k">${roles[i]}</div>
             <div class="spec-who">${esc(it.p.name)}</div>
             <div class="spec-meta">${meta(it.p)}</div>
             <div class="spec-fig">${it.pct}<small>%</small></div>
             <div class="spec-sub"><span class="spec-sub-long">Chance of the top score. </span>Projected <span class="num">${Math.round(it.p.projRound)}</span>.</div>
-          </div>`).join("")}
+          </div>`;
+        }).join("")}
       </section>`;
     }
 
