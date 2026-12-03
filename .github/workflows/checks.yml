@@ -40,7 +40,7 @@ jobs:
         run: python -m pytest -q tests
 
       - name: JS tests
-        run: node --test tests/
+        run: node --test tests/*.test.js
         env:
           PYTHON: python
 
