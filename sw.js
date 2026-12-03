@@ -1,6 +1,6 @@
-/* SCLab BBL offline service worker */
-const VERSION = "sclab-bbl-v2";
-const SHELL = ["./", "manifest.webmanifest"];
+/* SC Lab BBL offline service worker */
+const VERSION = "sclab-bbl-v3";
+const SHELL = ["./", "manifest.webmanifest", "grain_bbl.js?v=1", "model/bbl_player_history.json"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -13,7 +13,7 @@ self.addEventListener("activate", (e) => {
   );
 });
 
-const isData = (u) => /bbl_data\.json$/.test(u.pathname);
+const isData = (u) => /(bbl_data|bbl_player_history)\.json$/.test(u.pathname);
 const isVersioned = (u) => u.origin === self.location.origin && u.searchParams.has("v");
 const isPage = (req, u) => req.mode === "navigate" || (u.origin === self.location.origin && /\/$|index\.html$/.test(u.pathname));
 const keyFor = (u) => (isData(u) ? u.origin + u.pathname : u.href);

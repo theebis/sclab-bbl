@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SCLab · BBL|16 SuperCoach Analytics</title>
-  <meta name="description" content="SCLab BBL|16 SuperCoach terminal: exact breakevens, Double-Game Round & Bye planner, 17-player squad builder and rolling lockout VC loophole helper." />
-  <meta name="theme-color" content="#0A0A0B" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23059669'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='14' fill='white'%3ESC%3C/text%3E%3C/svg%3E" />
+  <title>SC Lab BBL|16</title>
+  <meta name="description" content="SC Lab for SuperCoach BBL|16: exact breakevens, captain odds, a doubles and bye planner, a 17-player squad builder and live ball-by-ball scores." />
+  <meta name="theme-color" content="#0B0E1C" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B0E1C'/%3E%3Cg fill='none' stroke='%23EEEDF0' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' transform='translate(9 6) scale(.82)'%3E%3Cpath d='M37 14H63'/%3E%3Cpath d='M42 14V27C42 31 40 33.5 36.5 35.5C29 40 31 49.5 39 52.5L67.5 63C72 64.7 75 68 77 72.5L81.5 83C83.5 88 80.5 92 75 92H25C19.5 92 16.5 87.5 19.5 83L30 67'/%3E%3Cpath d='M58 14V27C58 30 59.5 32.5 62 34.5L65 37'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="manifest" href="manifest.webmanifest" />
   <script>
+    // Theme before first paint (no flash): Night is the default, Paper when chosen or matched.
     (function () {
       try {
         var raw = JSON.parse(localStorage.getItem("sclab_bbl_v1") || "{}");
@@ -17,755 +18,674 @@
         if (light) {
           document.documentElement.dataset.theme = "light";
           var m = document.querySelector('meta[name="theme-color"]');
-          if (m) m.setAttribute("content", "#F7F8FA");
+          if (m) m.setAttribute("content", "#EFEEEA");
         }
       } catch (e) {}
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Hedvig+Letters+Sans&family=Hedvig+Letters+Serif:opsz@12..24&display=swap" rel="stylesheet" />
   <style>
+    /* ------------------------------------------------------------------ tokens: Night (default) */
     :root {
-      --bg-shell: #0A0A0B;
-      --bg-sidebar: #0F0F12;
-      --bg-surface: #131317;
-      --bg-card: #16161B;
-      --bg-elev: #1C1C23;
-      --bg-hover: rgba(255, 255, 255, 0.04);
-      --bg-active: rgba(255, 255, 255, 0.075);
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.14);
-      --text-primary: #F2F2F5;
-      --text-secondary: #9CA3B2;
-      --text-tertiary: #6B7280;
-      --accent: #6366F1;
-      --accent-soft: rgba(99, 102, 241, 0.16);
-      --accent-ink: #A5B4FC;
-      --pos: #34D399;
-      --pos-bg: rgba(52, 211, 153, 0.13);
-      --pos-border: rgba(52, 211, 153, 0.30);
-      --neg: #F87171;
-      --neg-bg: rgba(248, 113, 113, 0.13);
-      --neg-border: rgba(248, 113, 113, 0.30);
-      --warn: #FBBF24;
-      --warn-bg: rgba(251, 191, 36, 0.13);
-      --warn-border: rgba(251, 191, 36, 0.32);
-      --pitch-bg: radial-gradient(ellipse at 50% 45%, rgba(52, 211, 153, 0.065), rgba(16, 185, 129, 0.015) 62%, transparent 78%);
-      --pitch-line: rgba(255, 255, 255, 0.07);
-      --shadow: 0 18px 48px rgba(0, 0, 0, 0.48);
-      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-      --radius: 10px;
-      --sidebar-w: 242px;
+      --ground: #0B0E1C;
+      --deep: #141A2E;
+      --raise: #1B2240;
+      --line: #263049;
+      --line-2: #34405E;
+      --ink: #EEEDF0;
+      --ink-2: #A6AEC2;
+      --ink-3: #7A839E;
+      --dimline: #69728C;
+      --hov: rgba(166, 174, 194, 0.045);
+      --sel: rgba(91, 134, 240, 0.09);
+      --mine: rgba(91, 134, 240, 0.09);
+      --mine-2: rgba(91, 134, 240, 0.14);
+      --brand: #2F5BEA;
+      --brand-ink: #5B86F0;
+      --hi: #95E4EC;
+      --up: #5FC39A;
+      --down: #E8735A;
+      --field: rgba(20, 26, 46, 0.7);
+      --surface: #141A2E;
+      --scrim: rgba(5, 7, 15, 0.62);
+      --shadow: 0 24px 64px rgba(3, 5, 12, 0.55);
+      --grain: none;
+
+      /* the plate is Night in both themes */
+      --pl-ink: #EEEDF0;
+      --pl-ink-2: #A6AEC2;
+      --pl-ink-3: #8E96AE;
+      --pl-rule: rgba(238, 237, 240, 0.13);
+      --pl-up: #5FC39A;
+
+      --serif: "Hedvig Letters Serif", Georgia, serif;
+      --ui: "Figtree", "Helvetica Neue", Arial, sans-serif;
+      --num: "Hedvig Letters Sans", "Figtree", "Helvetica Neue", Arial, sans-serif;
+      --gutter: 40px;
+      font-synthesis: none;
+      color-scheme: dark;
     }
 
+    /* ------------------------------------------------------------------ tokens: Warm Paper */
     :root[data-theme="light"] {
-      --bg-shell: #F7F8FA;
-      --bg-sidebar: #EFEFF3;
-      --bg-surface: #FFFFFF;
-      --bg-card: #FFFFFF;
-      --bg-elev: #F3F4F7;
-      --bg-hover: rgba(15, 18, 28, 0.035);
-      --bg-active: rgba(15, 18, 28, 0.07);
-      --border: rgba(15, 18, 28, 0.085);
-      --border-strong: rgba(15, 18, 28, 0.16);
-      --text-primary: #111318;
-      --text-secondary: #525866;
-      --text-tertiary: #7E8594;
-      --accent: #4F46E5;
-      --accent-soft: rgba(79, 70, 229, 0.11);
-      --accent-ink: #4338CA;
-      --pos: #059669;
-      --pos-bg: rgba(5, 150, 105, 0.10);
-      --pos-border: rgba(5, 150, 105, 0.28);
-      --neg: #DC2626;
-      --neg-bg: rgba(220, 38, 38, 0.09);
-      --neg-border: rgba(220, 38, 38, 0.25);
-      --warn: #B45309;
-      --warn-bg: rgba(217, 119, 6, 0.11);
-      --warn-border: rgba(217, 119, 6, 0.28);
-      --pitch-bg: radial-gradient(ellipse at 50% 45%, rgba(5, 150, 105, 0.06), rgba(5, 150, 105, 0.015) 62%, transparent 78%);
-      --pitch-line: rgba(15, 18, 28, 0.085);
-      --shadow: 0 18px 42px rgba(15, 18, 28, 0.14);
+      --ground: #EFEEEA;
+      --deep: #E7E5DF;
+      --raise: #E2E0D9;
+      --line: #D6D4CD;
+      --line-2: #BCBAB2;
+      --ink: #141519;
+      --ink-2: #55565E;
+      --ink-3: #6E6F76;
+      --dimline: #9A9BA1;
+      --hov: rgba(20, 21, 25, 0.03);
+      --sel: rgba(47, 91, 234, 0.06);
+      --mine: rgba(47, 91, 234, 0.055);
+      --mine-2: rgba(47, 91, 234, 0.09);
+      --brand: #2F5BEA;
+      --brand-ink: #2F5BEA;
+      --hi: #2F5BEA;
+      --up: #1E7A56;
+      --down: #B94A35;
+      --field: #F6F5F1;
+      --surface: #F6F5F1;
+      --scrim: rgba(20, 21, 25, 0.28);
+      --shadow: 0 24px 60px rgba(20, 21, 25, 0.16);
+      color-scheme: light;
     }
 
+    /* ------------------------------------------------------------------ base */
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; background: var(--bg-shell); color: var(--text-primary); font-family: var(--sans); font-size: 13px; -webkit-font-smoothing: antialiased; }
-    button { font-family: inherit; color: inherit; cursor: pointer; background: none; border: none; }
-    input { font-family: inherit; color: inherit; }
-    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-    .pos-text { color: var(--pos) !important; }
-    .neg-text { color: var(--neg) !important; }
-    .warn-text { color: var(--warn) !important; }
-    .muted-text { color: var(--text-secondary) !important; }
-    .dim-text { color: var(--text-tertiary) !important; }
+    html { background-color: var(--ground); }
+    body {
+      min-height: 100vh; background: var(--ground) var(--grain) repeat fixed; color: var(--ink);
+      font: 400 14px/1.45 var(--ui); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility; overflow-x: hidden;
+    }
+    button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+    input, select { font: inherit; color: inherit; }
+    a { color: inherit; }
+    :focus-visible { outline: 1.5px solid var(--brand-ink); outline-offset: 2px; }
+    .num { font-family: var(--num); font-variant-numeric: tabular-nums; font-weight: 400; }
+    .up { color: var(--up) !important; }
+    .down { color: var(--down) !important; }
+    .dim { color: var(--ink-2) !important; }
+    .dim-3 { color: var(--ink-3) !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-    /* App Shell */
-    .app-shell { display: flex; min-height: 100vh; }
-    .sidebar {
-      width: var(--sidebar-w); flex-shrink: 0;
-      background: var(--bg-sidebar); border-right: 1px solid var(--border);
-      display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; overflow-y: auto;
-      padding: 14px 10px 12px;
-    }
-    .brand-row { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px 14px; }
-    .brand-left { display: flex; align-items: center; gap: 8px; }
-    .brand-mark {
-      width: 24px; height: 24px; border-radius: 6px;
-      background: linear-gradient(135deg, #10B981, #059669);
-      color: #fff; font-weight: 800; font-size: 12px; display: grid; place-items: center; letter-spacing: -0.04em;
-    }
-    .brand-name { font-weight: 700; font-size: 14.5px; letter-spacing: -0.02em; }
-    .brand-pill {
-      font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 5px;
-      background: var(--accent-soft); color: var(--accent-ink); letter-spacing: 0.03em;
-    }
-    .icon-btn {
-      width: 28px; height: 28px; border-radius: 7px; display: grid; place-items: center;
-      color: var(--text-secondary); border: 1px solid transparent;
-    }
-    .icon-btn:hover { background: var(--bg-hover); color: var(--text-primary); border-color: var(--border); }
+    svg.ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: butt; stroke-linejoin: miter; flex-shrink: 0; overflow: visible; }
+    svg.flask { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .live-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--down); flex-shrink: 0; }
 
-    .nav-group { display: flex; flex-direction: column; gap: 2px; margin-bottom: 14px; }
-    .nav-label { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-tertiary); padding: 6px 10px 4px; }
-    .nav-item {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 7px 10px; border-radius: 7px; font-size: 13px; font-weight: 500;
-      color: var(--text-secondary); transition: background 110ms, color 110ms;
+    /* ------------------------------------------------------------------ live horizon (Live only) */
+    .horizon {
+      display: none; position: absolute; left: 0; top: 0; width: 100%; height: 440px; z-index: 0; pointer-events: none;
+      background: var(--ground) center top / 100% 100% no-repeat;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 38%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 38%, transparent 100%);
     }
-    .nav-item:hover { background: var(--bg-hover); color: var(--text-primary); }
-    .nav-item.active { background: var(--bg-active); color: var(--text-primary); font-weight: 600; }
-    .nav-item-l { display: flex; align-items: center; gap: 8px; }
-    .nav-cnt { font-family: var(--mono); font-size: 11px; color: var(--text-tertiary); }
-    .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
-    .dot.pos { background: var(--pos); }
-    .dot.acc { background: var(--accent); }
-    .dot.warn { background: var(--warn); }
-    .dot.neg { background: var(--neg); }
+    body[data-nav="live"] .horizon { display: block; }
+    .mast, .main { position: relative; z-index: 1; }
 
-    .sb-club-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 2px 6px; }
-    .sb-club-btn {
-      font-family: var(--mono); font-size: 10.5px; font-weight: 600; padding: 5px 0;
-      border-radius: 6px; border: 1px solid var(--border); background: var(--bg-card);
-      color: var(--text-secondary); text-align: center;
+    /* ------------------------------------------------------------------ masthead */
+    .mast-in {
+      max-width: 1520px; margin: 0 auto; height: 76px; padding: 0 var(--gutter);
+      display: flex; align-items: stretch; border-bottom: 1px solid var(--line);
     }
-    .sb-club-btn:hover { border-color: var(--border-strong); color: var(--text-primary); }
-    .sb-club-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
+    .lockup { display: flex; align-items: center; gap: 10px; color: var(--ink); white-space: nowrap; margin-right: 56px; text-decoration: none; }
+    .lockup .wm { font: 400 25px/1 var(--serif); letter-spacing: -0.03em; }
+    .lockup .ed { font: 500 12px/1 var(--ui); color: var(--ink-3); margin-left: 4px; position: relative; top: 2px; }
+    .mast-nav { display: flex; align-items: stretch; gap: 2px; }
+    .mast-tab {
+      position: relative; display: flex; align-items: center; gap: 10px; padding: 0 15px;
+      font: 500 14px/1 var(--ui); color: var(--ink-2); white-space: nowrap; transition: color 120ms ease;
+    }
+    .mast-tab svg.ic { color: var(--ink-3); transition: color 120ms ease; }
+    .mast-tab:hover { color: var(--ink); }
+    .mast-tab:hover svg.ic { color: var(--ink-2); }
+    .mast-tab.active { color: var(--ink); font-weight: 600; }
+    .mast-tab.active svg.ic { color: var(--ink); }
+    .mast-tab.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1.5px; background: var(--ink); }
+    .mast-tab .cnt { font: 400 13px/1 var(--num); color: var(--ink-3); }
+    .mast-tab .live-dot { margin-left: -4px; }
+    .mast-r { margin-left: auto; display: flex; align-items: center; gap: 18px; }
+    .lock-read { display: flex; align-items: center; gap: 12px; font: 400 13.5px/1 var(--ui); color: var(--ink-2); white-space: nowrap; }
+    .lock-read svg.ic { color: var(--ink-3); }
+    .lock-read b { font: 400 21px/1 var(--num); color: var(--ink); letter-spacing: -0.01em; }
+    .icon-btn { width: 34px; height: 34px; display: grid; place-items: center; color: var(--ink-2); transition: color 120ms ease, background-color 120ms ease; }
+    .icon-btn:hover { color: var(--ink); background: var(--hov); }
 
-    .sb-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
-    .lock-pill {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 7px 9px; border-radius: 8px; background: var(--bg-card); border: 1px solid var(--border);
-      font-size: 11.5px;
-    }
-    .sb-legal { font-size: 10.5px; color: var(--text-tertiary); line-height: 1.45; padding: 0 6px; }
+    /* ------------------------------------------------------------------ page frame */
+    .main { max-width: 1520px; margin: 0 auto; padding: 0 var(--gutter) 96px; }
+    .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 40px 0 26px; flex-wrap: wrap; }
+    .page-title-row { display: flex; align-items: baseline; gap: 14px; min-width: 0; }
+    .h1 { font: 400 44px/1 var(--serif); letter-spacing: -0.032em; color: var(--ink); }
+    .h1-cnt { font: 400 15px/1 var(--num); color: var(--ink-3); white-space: nowrap; }
+    .page-sub { font: 400 14.5px/1.4 var(--ui); color: var(--ink-3); margin-top: 12px; }
+    .h2 { font: 400 24px/1.1 var(--serif); letter-spacing: -0.022em; color: var(--ink); }
+    .note { font: 400 13.5px/1.4 var(--ui); color: var(--ink-3); margin-top: 7px; }
+    .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-    /* Main Content */
-    .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-    .topbar {
-      position: sticky; top: 0; z-index: 20;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 10px 20px; background: var(--bg-shell); border-bottom: 1px solid var(--border);
+    /* controls: square-cornered, hairline */
+    .seg { display: inline-flex; border: 1px solid var(--line); overflow: hidden; }
+    .seg-btn { padding: 9px 15px; font: 500 13px/1 var(--ui); color: var(--ink-2); transition: color 120ms ease, background-color 120ms ease; white-space: nowrap; }
+    .seg-btn + .seg-btn { border-left: 1px solid var(--line); }
+    .seg-btn:hover { color: var(--ink); }
+    .seg-btn.active { background: var(--raise); color: var(--ink); font-weight: 600; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 14px;
+      border: 1px solid var(--line); font: 500 13px/1 var(--ui); color: var(--ink-2); white-space: nowrap;
+      transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
     }
-    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .topbar-title { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; }
-    .topbar-cnt { font-family: var(--mono); font-size: 12px; color: var(--text-tertiary); }
-    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn:hover { color: var(--ink); border-color: var(--line-2); }
+    .btn:active { transform: translateY(0.5px); }
+    .btn.on { background: var(--raise); color: var(--ink); }
+    .btn.sm { padding: 7px 11px; font-size: 12.5px; }
+    .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .btn.primary:hover { background: #2A52D6; border-color: #2A52D6; color: #fff; }
+    .btn.danger { color: var(--down); }
+    .btn.danger:hover { border-color: var(--down); color: var(--down); }
+    .btn svg.ic { width: 16px; height: 16px; }
+    .txt-btn { font: 500 13px/1 var(--ui); color: var(--ink-2); padding: 4px 0; transition: color 120ms ease; }
+    .txt-btn:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
-    .search-box {
-      display: flex; align-items: center; gap: 6px;
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 0 10px; height: 32px;
-      width: 220px;
-    }
-    .search-box:focus-within { border-color: var(--accent); }
-    .search-box input { border: none; outline: none; background: transparent; width: 100%; font-size: 12.5px; }
-    .seg { display: inline-flex; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 2px; gap: 2px; }
-    .seg-btn { padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 500; color: var(--text-secondary); }
-    .seg-btn.active { background: var(--bg-active); color: var(--text-primary); font-weight: 600; }
+    .search-box { display: flex; align-items: center; gap: 9px; width: 300px; height: 38px; padding: 0 8px 0 11px; border: 1px solid var(--line); background: var(--field); transition: border-color 120ms ease; }
+    .search-box:focus-within { border-color: var(--brand-ink); }
+    .search-box svg.ic { color: var(--ink-2); width: 16px; height: 16px; }
+    .search-box input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 400 14px var(--ui); color: var(--ink); }
+    .search-box input::placeholder { color: var(--ink-3); }
+    .kbd { font: 400 12px/1 var(--num); color: var(--ink-2); padding: 4px 7px; border: 1px solid var(--line); flex-shrink: 0; }
 
-    .ghost-btn {
-      padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--bg-card); font-size: 12px; font-weight: 500; color: var(--text-primary);
+    /* ------------------------------------------------------------------ captain plate (Night everywhere) */
+    .plate {
+      position: relative; display: grid; grid-template-columns: 1.15fr 1fr 1fr 1fr; min-height: 330px; margin: 0 0 14px;
+      border-radius: 4px; overflow: hidden; color: var(--pl-ink); border: 1px solid rgba(238, 237, 240, 0.09);
+      background: #0B0E1C center / 100% 100% no-repeat;
     }
-    .ghost-btn:hover { border-color: var(--border-strong); background: var(--bg-elev); }
-    .ghost-btn.sm { padding: 4px 8px; font-size: 11px; }
-    .ghost-btn.danger-btn { color: var(--neg); }
-    .primary-btn {
-      padding: 6px 12px; border-radius: 8px; background: var(--accent); color: #fff;
-      font-size: 12px; font-weight: 600;
-    }
-    .primary-btn:hover { filter: brightness(1.08); }
-    .primary-btn.sm { padding: 4px 9px; font-size: 11.5px; }
+    .plate-col { position: relative; padding: 34px 34px 36px; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
+    .plate-col + .plate-col { border-left: 1px solid rgba(238, 237, 240, 0.12); }
+    .plate-top { position: absolute; left: 34px; right: 26px; top: 22px; display: flex; align-items: center; justify-content: flex-end; gap: 16px; }
+    .plate-k { font: 500 13.5px/1 var(--ui); color: var(--pl-ink-2); }
+    .plate-title { font: 400 42px/1.02 var(--serif); letter-spacing: -0.03em; color: var(--pl-ink); margin-top: 14px; max-width: 12ch; }
+    .plate .txt-btn { color: var(--pl-ink-2); font-size: 12.5px; }
+    .plate .txt-btn:hover { color: var(--pl-ink); }
+    .plate .txt-btn.on { color: var(--pl-ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    .plate-scope { display: inline-flex; gap: 12px; }
+    .ledger { margin-top: 28px; border-top: 1px solid var(--pl-rule); }
+    .lg-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0 12px; border-bottom: 1px solid var(--pl-rule); }
+    .lg-k { font: 400 13.5px/1.2 var(--ui); color: var(--pl-ink-2); white-space: nowrap; }
+    .lg-v { font: 400 17px/1 var(--num); color: var(--pl-ink); white-space: nowrap; }
+    .lg-codes { font: 500 13.5px/1 var(--ui); color: var(--pl-ink); letter-spacing: 0.01em; word-spacing: 0.35em; white-space: nowrap; }
+    .lg-v.up { color: var(--pl-up) !important; }
+    .spec { cursor: pointer; transition: background-color 160ms ease; }
+    .spec:hover { background: rgba(238, 237, 240, 0.03); }
+    .spec:hover .spec-who { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+    .spec-who { font: 400 32px/1.04 var(--serif); letter-spacing: -0.028em; color: var(--pl-ink); margin-top: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .spec-meta { display: flex; align-items: center; gap: 8px; font: 500 13.5px/1 var(--ui); color: #C2C8D6; margin-top: 14px; white-space: nowrap; }
+    .spec-meta img { width: 20px; height: 20px; object-fit: contain; }
+    .spec-meta .gap { width: 6px; }
+    .spec-fig { font: 400 92px/0.86 var(--num); letter-spacing: -0.04em; color: var(--pl-ink); margin-top: 26px; }
+    .spec-fig small { font-size: 0.42em; letter-spacing: 0; margin-left: 0.06em; vertical-align: 0.95em; }
+    .spec-sub { font: 400 14px/1.45 var(--ui); color: #D3D7E2; margin-top: 12px; }
+    .plate.is-collapsed { display: flex; min-height: 0; align-items: center; gap: 34px; padding: 18px 26px 18px 34px; }
+    .plate.is-collapsed .pc-title { font: 400 22px/1 var(--serif); letter-spacing: -0.02em; color: var(--pl-ink); white-space: nowrap; }
+    .plate.is-collapsed .pc-picks { display: flex; gap: 28px; flex: 1; min-width: 0; overflow: hidden; }
+    .pc-pick { display: flex; align-items: baseline; gap: 10px; font: 500 14px/1 var(--ui); color: var(--pl-ink); white-space: nowrap; cursor: pointer; }
+    .pc-pick .num { font-size: 18px; }
+    .pc-pick .r { color: var(--pl-ink-3); font-weight: 400; }
 
-    /* Summary strip above Market */
-    .summary-strip {
-      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-      padding: 10px 20px; border-bottom: 1px solid var(--border); background: var(--bg-surface);
+    /* ------------------------------------------------------------------ views bar + club picker */
+    .views-bar { display: flex; align-items: stretch; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); }
+    .views { display: flex; align-items: stretch; gap: 4px; min-width: 0; }
+    .view-btn { position: relative; display: inline-flex; align-items: center; gap: 9px; padding: 14px 14px 15px; font: 500 14px/1 var(--ui); color: var(--ink-2); white-space: nowrap; transition: color 120ms ease; }
+    .view-btn:first-child { padding-left: 0; }
+    .view-btn:hover { color: var(--ink); }
+    .view-btn .cnt { font: 400 13px/1 var(--num); color: var(--ink-3); }
+    .view-btn.active { color: var(--ink); font-weight: 600; }
+    .view-btn.active::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: -1px; height: 1.5px; background: var(--ink); }
+    .view-btn.active:first-child::after { left: 0; }
+    .club-pick { position: relative; display: flex; align-items: center; }
+    .club-btn { display: inline-flex; align-items: center; gap: 9px; padding: 8px 10px 8px 12px; border: 1px solid var(--line); font: 500 13px/1 var(--ui); color: var(--ink-2); white-space: nowrap; transition: color 120ms ease, border-color 120ms ease; }
+    .club-btn:hover, .club-btn[aria-expanded="true"] { color: var(--ink); border-color: var(--line-2); }
+    .club-btn.on { color: var(--ink); }
+    .club-btn img { width: 18px; height: 18px; object-fit: contain; }
+    .club-btn svg.ic { width: 14px; height: 14px; color: var(--ink-3); }
+    .club-menu {
+      position: absolute; right: 0; top: calc(100% + 6px); z-index: 40; width: 280px; padding: 6px 0;
+      background: var(--surface); border: 1px solid var(--line-2); box-shadow: var(--shadow);
+      opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity 140ms ease, transform 140ms ease;
     }
-    .sum-chip {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 5px 10px; border-radius: 8px; background: var(--bg-card); border: 1px solid var(--border);
-      font-size: 12px; color: var(--text-secondary);
-    }
-    .sum-chip b { color: var(--text-primary); font-family: var(--mono); font-weight: 600; }
-    .v0-pill {
-      font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 4px;
-      background: var(--accent-soft); color: var(--accent-ink); font-family: var(--sans); vertical-align: middle;
-    }
+    .club-menu.open { opacity: 1; transform: none; pointer-events: auto; }
+    .club-opt { width: 100%; display: grid; grid-template-columns: 22px 44px 1fr auto; align-items: center; gap: 8px; padding: 9px 14px; text-align: left; font: 500 13.5px/1.2 var(--ui); color: var(--ink-2); }
+    .club-opt:hover, .club-opt:focus-visible { background: var(--hov); color: var(--ink); outline: 0; }
+    .club-opt.on { color: var(--ink); }
+    .club-opt img { width: 20px; height: 20px; object-fit: contain; }
+    .club-opt .nm { font-weight: 400; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .club-opt .cnt { font: 400 12.5px/1 var(--num); color: var(--ink-3); }
+    .club-opt svg.ic { width: 15px; height: 15px; color: var(--brand-ink); }
 
-    /* Market Table */
-    .table-wrap { flex: 1; overflow-x: auto; }
+    /* ------------------------------------------------------------------ market table */
+    .table-wrap { overflow-x: auto; }
     .mkt-table { width: 100%; border-collapse: collapse; }
     .mkt-table thead th {
-      position: sticky; top: 0; z-index: 5;
-      background: var(--bg-surface); border-bottom: 1px solid var(--border);
-      padding: 9px 10px; font-size: 11px; font-weight: 600; color: var(--text-tertiary);
-      text-align: right; white-space: nowrap; user-select: none; cursor: pointer;
+      position: sticky; top: 0; z-index: 5; background: var(--ground) var(--grain) repeat fixed;
+      font: 500 13px/1 var(--ui); color: var(--ink-3); text-align: right; white-space: nowrap; user-select: none;
+      padding: 15px 12px 13px; border-bottom: 1px solid var(--line);
     }
-    .mkt-table thead th:first-child { text-align: left; padding-left: 16px; }
+    .mkt-table thead th[data-sort] { cursor: pointer; }
+    .mkt-table thead th[data-sort]:hover { color: var(--ink-2); }
+    .mkt-table thead th:first-child { text-align: left; padding-left: 0; }
     .mkt-table thead th.center { text-align: center; }
-    .mkt-table thead th.sort-on { color: var(--text-primary); }
-    .mkt-table tbody tr { border-bottom: 1px solid var(--border); transition: background 90ms; cursor: pointer; }
-    .mkt-table tbody tr:hover { background: var(--bg-hover); }
-    .mkt-table tbody tr.in-sq { background: rgba(52, 211, 153, 0.045); }
-    .mkt-table tbody tr.row-sel { background: var(--accent-soft); }
-    .mkt-table tbody td { padding: 8px 10px; text-align: right; white-space: nowrap; vertical-align: middle; }
-    .mkt-table tbody td:first-child { text-align: left; padding-left: 14px; }
+    .mkt-table thead th.sort-on { color: var(--ink); }
+    .mkt-table thead th.sort-on::after { content: ""; display: inline-block; width: 5px; height: 5px; border-right: 1.25px solid currentColor; border-bottom: 1.25px solid currentColor; transform: translateY(-3px) rotate(45deg); margin-left: 8px; }
+    .mkt-table thead th.sort-on.asc::after { transform: translateY(1px) rotate(225deg); }
+    .mkt-table tbody tr { border-bottom: 1px solid var(--line); cursor: pointer; transition: background-color 90ms ease; }
+    .mkt-table tbody tr:hover { background: var(--hov); }
+    .mkt-table tbody tr.in-sq { background: var(--sel); }
+    .mkt-table tbody tr.row-sel { background: var(--mine-2); }
+    .mkt-table tbody td { padding: 12px 12px; text-align: right; white-space: nowrap; vertical-align: middle; font-size: 14px; }
+    .mkt-table tbody td:first-child { text-align: left; padding-left: 0; }
+    .mkt-table tbody td.num { font: 400 15.5px/1.2 var(--num); color: var(--ink); }
+    .mkt-table tbody td.num.dim { color: var(--ink-2); }
+    .mkt-table tbody td.c-proj { font-size: 19px; letter-spacing: -0.01em; }
+    .mkt-table tbody td.c-sp { padding-right: 6px; }
     .mkt-table tbody td.center { text-align: center; }
+    .mkt-table .g { color: var(--ink-3); }
+    .mkt-table tbody tr.row-unavail td, .mkt-table tbody tr.row-unavail .pl-name { color: var(--ink-3); }
+    .mkt-table tbody tr.row-unavail td.num { color: var(--ink-3); }
+    .mkt-empty td { text-align: center !important; padding: 44px 0 !important; color: var(--ink-3); cursor: default; }
 
-    .pl-cell { display: flex; align-items: center; gap: 8px; }
-    .star-btn, .add-btn {
-      width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border);
-      background: var(--bg-card); color: var(--text-tertiary); font-size: 12px; font-weight: 700;
-      display: grid; place-items: center; flex-shrink: 0;
-    }
-    .star-btn:hover, .add-btn:hover { border-color: var(--border-strong); color: var(--text-primary); }
-    .star-btn.on { color: var(--warn); border-color: var(--warn-border); background: var(--warn-bg); }
-    .add-btn.on { background: var(--text-primary); color: var(--bg-surface); border-color: var(--text-primary); font-size: 10px; }
+    .pl-cell { display: flex; align-items: center; gap: 12px; }
+    .row-btn { width: 22px; height: 22px; display: grid; place-items: center; color: var(--ink-3); flex-shrink: 0; transition: color 120ms ease, background-color 120ms ease; }
+    .row-btn:hover { color: var(--ink); background: var(--hov); }
+    .row-btn svg.ic { width: 16px; height: 16px; }
+    .row-btn.on { color: var(--brand-ink); }
+    .star-btn.on svg.ic { fill: currentColor; }
+    .t-badge { display: inline-flex; align-items: center; gap: 8px; font: 500 12.5px/1 var(--ui); color: var(--ink-2); min-width: 56px; white-space: nowrap; }
+    .t-logo { width: 20px; height: 20px; object-fit: contain; flex-shrink: 0; }
+    .t-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .pl-txt { min-width: 0; }
+    .pl-name { font: 500 15px/1.25 var(--ui); color: var(--ink); display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+    .pl-sub { font: 400 12.5px/1.2 var(--ui); color: var(--ink-3); margin-top: 4px; }
+    .avail-tag { font: 600 11px/1 var(--ui); letter-spacing: 0.07em; text-transform: uppercase; color: var(--down); white-space: nowrap; }
+    .avail-tag.soft { opacity: 0.85; }
+    .be-gap { font: 400 12.5px var(--num); margin-left: 7px; }
+    .proj-rng { display: block; font: 400 12px/1.2 var(--num); color: var(--ink-3); margin-top: 4px; letter-spacing: 0; }
 
-    .t-badge {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 2px 6px; border-radius: 5px; font-family: var(--mono); font-size: 10.5px; font-weight: 700;
-      border: 1px solid var(--border); background: var(--bg-elev);
-    }
-    .t-badge.compact { padding: 2px 5px; font-size: 10px; }
-    .t-logo { width: 16px; height: 16px; object-fit: contain; flex-shrink: 0; }
-    .t-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .n5 { display: inline-flex; justify-content: center; gap: 0; }
+    .n5 span { display: inline-grid; place-items: center; min-width: 20px; height: 22px; font: 400 15px/1 var(--num); }
+    .n5 .sgl { color: var(--ink-3); }
+    .n5 .dgr { color: var(--hi); text-decoration: underline; text-decoration-thickness: 1.25px; text-underline-offset: 5px; }
+    .n5 .bye { color: var(--down); }
 
-    .pl-name { font-weight: 600; font-size: 13px; color: var(--text-primary); }
-    .pl-sub { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-tertiary); margin-top: 1px; }
-    .dpp-tag {
-      font-size: 9.5px; font-weight: 700; padding: 1px 4px; border-radius: 4px;
-      background: var(--accent-soft); color: var(--accent-ink); font-family: var(--mono);
-    }
-    .mini-dgr {
-      font-size: 9.5px; font-weight: 700; padding: 1px 4px; border-radius: 4px;
-      background: var(--pos-bg); color: var(--pos); border: 1px solid var(--pos-border); font-family: var(--mono);
-    }
-    .mini-bye {
-      font-size: 9.5px; font-weight: 700; padding: 1px 4px; border-radius: 4px;
-      background: var(--neg-bg); color: var(--neg); border: 1px solid var(--neg-border); font-family: var(--mono);
-    }
-    .avail-tag {
-      font-size: 9.5px; font-weight: 700; padding: 1px 5px; border-radius: 4px; font-family: var(--mono); letter-spacing: 0.02em;
-    }
-    .avail-tag.out { background: var(--neg-bg); color: var(--neg); border: 1px solid var(--neg-border); }
-    .avail-tag.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
-    .mkt-table tbody tr.row-unavail { opacity: 0.64; }
-    .mkt-table tbody tr.row-unavail:hover { opacity: 1; }
-    .insp-avail-banner {
-      padding: 9px 11px; border-radius: 8px; font-size: 12px; line-height: 1.4;
-      display: flex; align-items: flex-start; gap: 8px;
-    }
-    .insp-avail-banner.out { background: var(--neg-bg); border: 1px solid var(--neg-border); color: var(--text-primary); }
-    .insp-avail-banner.warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--text-primary); }
-    .toggle-pill {
-      padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--bg-card); font-size: 11.5px; font-weight: 600; color: var(--text-secondary);
-    }
-    .toggle-pill:hover { border-color: var(--border-strong); color: var(--text-primary); }
-    .toggle-pill.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
+    svg.spark { width: 100px; height: 26px; display: block; margin-left: auto; overflow: visible; }
+    svg.spark polyline { fill: none; stroke: var(--ink-2); stroke-width: 1.25; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    svg.spark line { stroke: var(--line-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
+    svg.spark circle { fill: var(--ink); }
+    .spark-none { color: var(--ink-3); font-family: var(--num); }
 
-    /* Captain & VC Picks Strip */
-    .cap-strip {
-      padding: 10px 20px 12px; border-bottom: 1px solid var(--border); background: var(--bg-surface);
-      display: flex; flex-direction: column; gap: 8px;
-    }
-    .cap-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .cap-head-l { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-    .cap-title { font-size: 12.5px; font-weight: 700; color: var(--text-primary); }
-    .cap-sub { font-size: 11px; color: var(--text-tertiary); }
-    .cap-head-r { display: flex; align-items: center; gap: 6px; }
-    .cap-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .cap-card {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
-      padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      cursor: pointer; transition: border-color 110ms, background 110ms;
-    }
-    .cap-card:hover { border-color: var(--border-strong); background: var(--bg-elev); }
-    .cap-card-l { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .cap-badge {
-      font-family: var(--mono); font-size: 10.5px; font-weight: 800; width: 26px; height: 22px;
-      border-radius: 6px; display: grid; place-items: center; flex-shrink: 0;
-    }
-    .cap-badge.c { background: var(--warn); color: #111; }
-    .cap-badge.vc { background: var(--accent); color: #fff; }
-    .cap-badge.rd { background: var(--bg-elev); color: var(--text-secondary); border: 1px solid var(--border); }
-    .cap-info { min-width: 0; }
-    .cap-name { font-weight: 600; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .cap-why { font-size: 11px; color: var(--text-tertiary); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .cap-card-r { text-align: right; flex-shrink: 0; }
-    .cap-pct { font-size: 13.5px; font-weight: 700; color: var(--accent-ink); }
-    .cap-proj { font-size: 10.5px; }
-    @media (max-width: 960px) { .cap-cards { grid-template-columns: 1fr; } }
-    @media (max-width: 760px) { .cap-strip { padding: 8px 12px 10px; } .cap-sub { display: none; } }
+    /* ------------------------------------------------------------------ shared inner pages */
+    .bbl-page { display: flex; flex-direction: column; gap: 28px; padding: 40px 0 0; }
+    .hero-bar { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .score-strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .score-strip > div { padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .score-strip > div:first-child { padding-left: 0; }
+    .score-strip > div + div { border-left: 1px solid var(--line); }
+    .score-strip .k { font: 500 13px/1 var(--ui); color: var(--ink-3); white-space: nowrap; }
+    .score-strip .v { font: 400 40px/1 var(--num); letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; }
+    .score-strip .v .codes { font: 500 22px/1 var(--ui); letter-spacing: 0.01em; word-spacing: 0.3em; }
+    .score-strip .v .txt { font: 500 22px/1 var(--ui); letter-spacing: 0; }
+    .score-strip .s { font: 400 13px/1.3 var(--ui); color: var(--ink-3); }
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+    .rule-list > * { border-bottom: 1px solid var(--line); }
+    .empty-msg { padding: 22px 0; color: var(--ink-3); }
 
-    .sched-strip { display: inline-flex; gap: 4px; }
-    .sched-pill {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-width: 24px; height: 20px; padding: 0 5px; border-radius: 5px;
-      font-family: var(--mono); font-size: 10.5px; font-weight: 700;
-    }
-    .sched-pill.dgr { background: var(--pos-bg); color: var(--pos); border: 1px solid var(--pos-border); }
-    .sched-pill.sgl { background: var(--bg-elev); color: var(--text-secondary); border: 1px solid var(--border); font-weight: 500; }
-    .sched-pill.bye { background: var(--neg-bg); color: var(--neg); border: 1px solid var(--neg-border); }
-    .sched-pill.warn-ring { box-shadow: 0 0 0 2px var(--neg); }
-
-    .be-gap { font-size: 11px; margin-left: 4px; }
-    .proj-rng { display: block; font-size: 10px; color: var(--text-tertiary); font-weight: 400; }
-
-    /* Shared Inner Pages (Schedule & Squad) */
-    .bbl-page { max-width: 1460px; width: 100%; margin: 0 auto; padding: 18px 22px 44px; display: flex; flex-direction: column; gap: 16px; }
-    .bbl-hero-bar { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-    .bbl-h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.025em; }
-    .bbl-sub { font-size: 12.5px; color: var(--text-secondary); margin-top: 3px; }
-    .bbl-kpi-strip { display: flex; gap: 10px; flex-wrap: wrap; }
-    .bbl-kpi {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 9px;
-      padding: 8px 12px; display: flex; flex-direction: column; gap: 2px;
-    }
-    .bbl-kpi-l { font-size: 10.5px; color: var(--text-tertiary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-    .bbl-kpi-v { font-family: var(--mono); font-size: 13px; font-weight: 700; }
-
-    .bbl-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-    .bbl-card-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      padding: 13px 16px; border-bottom: 1px solid var(--border);
-    }
-    .bbl-card-title { font-weight: 700; font-size: 13.5px; }
-    .bbl-card-note { font-size: 11.5px; color: var(--text-tertiary); margin-top: 2px; }
-    .bbl-legend { display: flex; gap: 6px; }
-
-    /* Schedule Matrix */
-    .matrix-wrap { overflow-x: auto; }
-    .matrix-table { width: 100%; border-collapse: collapse; }
-    .matrix-table th, .matrix-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: center; }
-    .matrix-table th.m-team-col, .matrix-table td.m-team-cell { text-align: left; padding-left: 16px; }
-    .matrix-table th.m-rd { cursor: pointer; min-width: 68px; }
-    .matrix-table th.m-rd:hover { background: var(--bg-hover); }
-    .matrix-table th.m-rd.sel, .matrix-table td.m-cell.sel { background: var(--accent-soft); }
-    .m-rd-n { font-family: var(--mono); font-weight: 700; font-size: 12px; }
-    .m-rd-d { font-size: 10px; color: var(--text-tertiary); margin-top: 1px; white-space: nowrap; }
-    .m-row { cursor: pointer; }
-    .m-row:hover { background: var(--bg-hover); }
-    .m-team-cell { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
-    .m-team-dot { width: 4px; height: 26px; border-radius: 4px; flex-shrink: 0; }
-    .m-team-logo { width: 22px; height: 22px; object-fit: contain; }
-    .m-team-code { font-family: var(--mono); font-weight: 700; font-size: 12.5px; }
-    .m-team-name { font-size: 11px; color: var(--text-tertiary); }
-    .sq-count-pill { display: inline-grid; place-items: center; min-width: 22px; height: 20px; border-radius: 5px; background: var(--accent-soft); color: var(--accent-ink); font-weight: 700; font-size: 11px; }
-    .m-foot td { background: var(--bg-surface); font-size: 11px; font-weight: 600; }
-    .m-foot-l { text-align: left !important; padding-left: 16px !important; color: var(--text-secondary); }
-    .m-foot-dgr, .m-foot-bye, .m-foot-tot { font-family: var(--mono); font-size: 10.5px; }
-
-    .bbl-split-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
-    .rd-pills { display: flex; gap: 4px; flex-wrap: wrap; }
-    .rd-pill { font-family: var(--mono); font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border); color: var(--text-secondary); }
-    .rd-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .fx-list, .lock-list { display: flex; flex-direction: column; }
-    .fx-row, .lock-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 10px 16px; border-bottom: 1px solid var(--border);
-    }
-    .fx-row:last-child, .lock-row:last-child { border-bottom: none; }
-    .fx-idx { width: 22px; font-size: 11px; }
-    .fx-when { width: 92px; flex-shrink: 0; }
-    .fx-day { font-weight: 600; font-size: 12px; }
-    .fx-time { font-size: 11px; color: var(--text-tertiary); }
-    .fx-match { flex: 1; min-width: 0; }
-    .fx-teams { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .fx-t { display: inline-flex; align-items: center; gap: 4px; }
-    .fx-vs { font-size: 11px; color: var(--text-tertiary); }
-    .fx-venue { font-size: 11px; color: var(--text-tertiary); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .fx-cd { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: var(--bg-elev); border: 1px solid var(--border); flex-shrink: 0; }
-    .fx-cd.locked { background: var(--neg-bg); color: var(--neg); border-color: var(--neg-border); }
-
-    .lock-row { cursor: pointer; }
-    .lock-row:hover { background: var(--bg-hover); }
-    .lock-left { display: flex; align-items: center; gap: 8px; }
-    .lock-mid { font-size: 11.5px; color: var(--text-secondary); }
-    .lock-tag { font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
-    .lock-tag.early { background: var(--pos-bg); color: var(--pos); }
-    .lock-tag.late { background: var(--accent-soft); color: var(--accent-ink); }
-    .lock-tag.bye { background: var(--warn-bg); color: var(--warn); }
-    .lock-tag.mid { background: var(--bg-elev); color: var(--text-secondary); }
-
-    /* Squad Builder */
-    .sq-head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .sq-summary-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    .sq-stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 11px; padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; }
-    .sq-stat-l { font-size: 11px; font-weight: 600; color: var(--text-tertiary); }
-    .sq-stat-v { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
-    .sq-stat-s { font-size: 11px; color: var(--text-tertiary); }
-
-    .sq-layout { display: grid; grid-template-columns: 1fr 340px; gap: 16px; align-items: start; }
-    .sq-pitch-board {
-      background: var(--bg-card); background-image: var(--pitch-bg);
-      border: 1px solid var(--border); border-radius: 14px; padding: 16px;
-      display: flex; flex-direction: column; gap: 16px;
-    }
-    .sq-swap-banner {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 9px 12px; border-radius: 9px; background: var(--accent-soft); border: 1px solid var(--accent);
-      font-size: 12px; color: var(--accent-ink);
-    }
-    .sq-line-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-    .sq-line-title { font-weight: 700; font-size: 12.5px; }
-    .sq-line-cnt { font-size: 11px; }
-    .sq-pos-tag {
-      font-family: var(--mono); font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 5px;
-      background: var(--bg-elev); border: 1px solid var(--border);
-    }
-    .sq-pos-tag.wkp { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
-    .sq-pos-tag.bat { background: var(--accent-soft); color: var(--accent-ink); border-color: var(--accent); }
-    .sq-pos-tag.bwl { background: var(--pos-bg); color: var(--pos); border-color: var(--pos-border); }
-    .sq-pos-tag.flx { background: rgba(217, 70, 239, 0.14); color: #e879f9; border-color: rgba(217, 70, 239, 0.35); }
-    :root[data-theme="light"] .sq-pos-tag.flx { color: #a21caf; }
-
-    .sq-grid { display: grid; gap: 10px; }
-    .sq-grid.cols-1 { grid-template-columns: minmax(250px, 340px); justify-content: center; }
-    .sq-grid.cols-5 { grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); }
-    .sq-bench-list { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
-
-    .sq-card {
-      position: relative; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px;
-      padding: 9px 10px; display: flex; flex-direction: column; gap: 7px; cursor: pointer; transition: border-color 110ms, transform 110ms;
-    }
-    .sq-card:hover { border-color: var(--border-strong); }
-    .sq-card.empty { min-height: 76px; border-style: dashed; justify-content: center; align-items: center; background: transparent; }
-    .sq-empty-top { display: flex; flex-direction: column; align-items: center; gap: 5px; }
-    .sq-empty-hint { font-size: 11.5px; color: var(--text-tertiary); font-weight: 500; }
-    .sq-card.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
-    .sq-card.swappable { border-color: var(--pos); background: var(--pos-bg); }
-    .sq-card.is-cap { border-color: var(--warn-border); }
-    .sq-card.is-drop { opacity: 0.72; border-style: dashed; }
-    .sq-drop-ribbon {
-      font-size: 9.5px; font-weight: 700; color: var(--warn); background: var(--warn-bg);
-      padding: 2px 6px; border-radius: 4px; align-self: flex-start;
-    }
-    .sq-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
-    .sq-card-left { display: flex; align-items: flex-start; gap: 7px; min-width: 0; }
-    .sq-name-wrap { min-width: 0; }
-    .sq-name { font-weight: 600; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .sq-name:hover { text-decoration: underline; }
-    .sq-meta { display: flex; align-items: center; gap: 4px; font-size: 10.5px; color: var(--text-tertiary); margin-top: 2px; flex-wrap: wrap; }
-    .sq-card-right { text-align: right; flex-shrink: 0; }
-    .sq-proj { font-weight: 700; font-size: 15px; }
-    .sq-proj.cap-num { color: var(--warn); }
-    .sq-be { font-size: 10.5px; }
-    .sq-card-actions { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 6px; }
-    .sq-badges { display: flex; align-items: center; gap: 4px; }
-    .sq-role-btn {
-      font-family: var(--mono); font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 5px;
-      border: 1px solid var(--border); color: var(--text-tertiary);
-    }
-    .sq-role-btn.on-c { background: var(--warn); color: #111; border-color: var(--warn); }
-    .sq-role-btn.on-vc { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .sq-role-btn.on-e { background: var(--pos); color: #052e16; border-color: var(--pos); }
-    .sq-mini-btn { font-size: 10.5px; padding: 2px 6px; border-radius: 5px; color: var(--text-secondary); border: 1px solid var(--border); }
-    .sq-mini-btn:hover { color: var(--text-primary); border-color: var(--border-strong); }
-    .sq-rm-btn { font-size: 14px; color: var(--text-tertiary); padding: 0 4px; line-height: 1; }
-    .sq-rm-btn:hover { color: var(--neg); }
-
-    .sq-side-col { display: flex; flex-direction: column; gap: 14px; }
-    .loop-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
-    .loop-status { font-size: 12px; line-height: 1.45; padding: 10px 11px; border-radius: 8px; }
-    .loop-status.good { background: var(--pos-bg); border: 1px solid var(--pos-border); color: var(--text-primary); }
-    .loop-status.warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--text-primary); }
-    .loop-sub-h { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-tertiary); }
-    .loop-chips { display: flex; flex-direction: column; gap: 5px; }
-    .loop-chip {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 6px 9px; border-radius: 7px; border: 1px solid var(--border); background: var(--bg-surface);
-      font-size: 11.5px; text-align: left;
-    }
-    .loop-chip:not(.static):hover { border-color: var(--accent); background: var(--accent-soft); }
-
-    /* Picker & Settings Modals */
-    .sq-modal-back, .modal-back {
-      position: fixed; inset: 0; z-index: 80; background: rgba(0, 0, 0, 0.56);
-      display: flex; align-items: center; justify-content: center; padding: 16px;
-    }
-    .sq-modal, .modal-card {
-      width: 100%; max-width: 520px; max-height: 82vh; overflow: hidden;
-      background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: 14px;
-      box-shadow: var(--shadow); display: flex; flex-direction: column;
-    }
-    .sq-modal-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--border); }
-    .sq-modal-title { font-weight: 700; font-size: 14.5px; }
-    .sq-modal-sub { font-size: 11.5px; color: var(--text-secondary); margin-top: 2px; }
-    .sq-picker-inp {
-      margin: 12px 16px 8px; padding: 9px 11px; border-radius: 8px;
-      border: 1px solid var(--border-strong); background: var(--bg-surface); font-size: 13px; outline: none;
-    }
-    .sq-picker-inp:focus { border-color: var(--accent); }
-    .sq-picker-list { overflow-y: auto; padding: 4px 12px 12px; display: flex; flex-direction: column; gap: 4px; }
-    .sq-pick-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 8px 10px; border-radius: 8px; border: 1px solid transparent;
-    }
-    .sq-pick-row:hover { background: var(--bg-hover); border-color: var(--border); }
-    .sq-pick-row.over { opacity: 0.55; }
-    .sq-pick-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .sq-pick-name { font-weight: 600; font-size: 12.5px; }
-    .sq-pick-sub { font-size: 11px; color: var(--text-tertiary); margin-top: 1px; }
-    .sq-pick-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-
-    /* Player Inspector Drawer */
+    /* ------------------------------------------------------------------ inspector */
     .inspector {
-      position: fixed; top: 0; right: 0; bottom: 0; width: 380px; max-width: 94vw; z-index: 60;
-      background: var(--bg-card); border-left: 1px solid var(--border-strong); box-shadow: var(--shadow);
-      transform: translateX(102%); transition: transform 180ms ease; display: flex; flex-direction: column; overflow-y: auto;
+      position: fixed; top: 0; right: 0; bottom: 0; width: 420px; max-width: 100vw; z-index: 60;
+      background: var(--surface); border-left: 1px solid var(--line-2); box-shadow: var(--shadow);
+      transform: translateX(102%); transition: transform 220ms cubic-bezier(0.32, 0.72, 0, 1); display: flex; flex-direction: column; overflow-y: auto;
     }
     .inspector.open { transform: translateX(0); }
-    .insp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 16px; border-bottom: 1px solid var(--border); }
-    .insp-body { padding: 14px 16px 24px; display: flex; flex-direction: column; gap: 14px; }
-    .insp-prop-list { display: flex; flex-direction: column; }
-    .insp-prop { display: flex; align-items: center; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 12.5px; }
-    .insp-prop:last-child { border-bottom: none; }
-    .insp-k { color: var(--text-secondary); }
-    .insp-v { font-weight: 600; }
+    .insp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 26px 26px 22px; border-bottom: 1px solid var(--line); }
+    .insp-meta { display: flex; align-items: center; gap: 12px; font: 500 13px/1 var(--ui); color: var(--ink-2); }
+    .insp-name { font: 400 32px/1.05 var(--serif); letter-spacing: -0.028em; color: var(--ink); margin-top: 14px; }
+    .insp-line { font: 400 13.5px/1.4 var(--ui); color: var(--ink-3); margin-top: 8px; }
+    .insp-body { padding: 18px 26px 32px; display: flex; flex-direction: column; gap: 22px; }
+    .insp-avail { font: 400 13.5px/1.45 var(--ui); color: var(--ink-2); display: flex; gap: 10px; align-items: baseline; }
     .insp-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .insp-props { border-top: 1px solid var(--line); }
+    .insp-prop { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+    .insp-k { color: var(--ink-3); white-space: nowrap; }
+    .insp-v { color: var(--ink); text-align: right; }
+    .insp-v.num { font-size: 15.5px; }
+    .insp-sec-k { font: 500 13px/1 var(--ui); color: var(--ink-3); margin-bottom: 12px; display: flex; justify-content: space-between; }
+    .insp-spark svg.spark { width: 100%; height: 64px; }
+    .insp-spark .vals { display: flex; justify-content: space-between; font: 400 12px/1 var(--num); color: var(--ink-3); margin-top: 8px; }
+    .insp-sched { display: grid; grid-template-columns: repeat(9, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .insp-sched > div { text-align: center; padding: 10px 0 9px; }
+    .insp-sched > div + div { border-left: 1px solid var(--line); }
+    .insp-sched .r { font: 500 11.5px/1 var(--ui); color: var(--ink-3); }
+    .insp-sched .n5 span { margin-top: 6px; }
 
-    /* Tooltip */
+    /* ------------------------------------------------------------------ modals, tooltip, toast */
+    .modal-back, .sq-modal-back {
+      position: fixed; inset: 0; z-index: 80; background: var(--scrim);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-card, .sq-modal {
+      width: 100%; max-width: 520px; max-height: 84vh; overflow: hidden; display: flex; flex-direction: column;
+      background: var(--surface); border: 1px solid var(--line-2); border-radius: 6px; box-shadow: var(--shadow);
+    }
+    .modal-head, .sq-modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 22px 24px 18px; border-bottom: 1px solid var(--line); }
+    .modal-title, .sq-modal-title { font: 400 26px/1.08 var(--serif); letter-spacing: -0.024em; color: var(--ink); }
+    .modal-sub, .sq-modal-sub { font: 400 13px/1.4 var(--ui); color: var(--ink-3); margin-top: 6px; }
+    .modal-body { padding: 8px 24px 22px; display: flex; flex-direction: column; }
+    .set-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .set-row:last-child { border-bottom: 0; }
+    .set-k { font: 500 14px/1.3 var(--ui); color: var(--ink); }
+    .set-s { font: 400 12.5px/1.4 var(--ui); color: var(--ink-3); margin-top: 3px; }
+    .set-legal { font: 400 12px/1.55 var(--ui); color: var(--ink-3); padding-top: 16px; }
+    .set-legal b { font-weight: 500; color: var(--ink-2); }
+
     .tip-pop {
-      position: fixed; z-index: 120; pointer-events: none; max-width: 260px;
-      background: var(--bg-elev); color: var(--text-primary); border: 1px solid var(--border-strong);
-      border-radius: 9px; padding: 8px 10px; box-shadow: var(--shadow); font-size: 11.5px; display: none;
+      position: fixed; z-index: 120; pointer-events: none; max-width: 280px; display: none;
+      background: var(--surface); color: var(--ink); border: 1px solid var(--line-2); border-radius: 4px;
+      padding: 10px 12px; box-shadow: var(--shadow); font: 400 12.5px/1.4 var(--ui);
     }
-    .tip-h { font-weight: 700; margin-bottom: 4px; }
-    .tip-row { display: flex; justify-content: space-between; gap: 12px; margin-top: 2px; }
-    .tip-dim { color: var(--text-secondary); margin-top: 3px; line-height: 1.35; }
+    .tip-h { font-weight: 600; margin-bottom: 5px; }
+    .tip-row { display: flex; justify-content: space-between; gap: 14px; margin-top: 3px; }
+    .tip-row b { font: 400 13px var(--num); }
+    .tip-dim { color: var(--ink-3); margin-top: 4px; }
 
-    /* Toast */
     .toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 130;
-      background: var(--text-primary); color: var(--bg-surface); padding: 8px 14px;
-      border-radius: 9px; font-size: 12.5px; font-weight: 600; box-shadow: var(--shadow); display: none;
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 130; display: none;
+      background: var(--ink); color: var(--ground); padding: 10px 16px; border-radius: 4px;
+      font: 500 13px/1.3 var(--ui); box-shadow: var(--shadow);
     }
 
-    /* Mobile Layer (<= 760px) */
+    /* ------------------------------------------------------------------ phone (<= 760px) */
     .mobile-bar { display: none; }
     .mob-cards { display: none; }
-    @media (max-width: 1120px) {
-      .sq-layout { grid-template-columns: 1fr; }
-      .bbl-split-grid { grid-template-columns: 1fr; }
+    @media (max-width: 1180px) {
+      .plate { grid-template-columns: 1fr 1fr; }
+      .plate-col:nth-child(3) { border-left: 0; }
+      .plate-col:nth-child(n+3) { border-top: 1px solid rgba(238, 237, 240, 0.12); }
+      .mast-tab .cnt { display: none; }
+    }
+    @media (max-width: 960px) {
+      .lock-read span { display: none; }
+      .lockup { margin-right: 24px; }
     }
     @media (max-width: 760px) {
-      .sidebar { display: none; }
-      .topbar { padding: 10px 12px; flex-direction: column; align-items: stretch; gap: 8px; }
-      .topbar-right { justify-content: space-between; }
-      .search-box { flex: 1; min-width: 120px; width: auto; }
-      .summary-strip { padding: 8px 12px; gap: 6px; }
-      .sum-chip { font-size: 11px; padding: 4px 8px; }
+      :root { --gutter: 16px; }
+      .mast-in { height: 56px; }
+      .mast-nav { display: none; }
+      .lockup .wm { font-size: 22px; }
+      .lock-read { gap: 8px; font-size: 12.5px; }
+      .lock-read svg.ic { display: none; }
+      .lock-read span { display: inline; }
+      .lock-read b { font-size: 17px; }
+      .mast-r { gap: 6px; }
+      .main { padding-bottom: 104px; }
+      .page-head { padding: 14px 0 12px; gap: 10px; }
+      .h1 { font-size: 28px; }
+      .controls { width: 100%; gap: 8px; }
+      .search-box { order: -1; width: 100%; height: 34px; }
+      .controls .btn { padding: 7px 10px; font-size: 12px; }
+      .controls .seg { flex: 1; }
+      .controls .seg .seg-btn { flex: 1; padding: 7px 0; font-size: 12px; }
+
+      .plate { grid-template-columns: repeat(3, minmax(0, 1fr)); min-height: 0; margin-bottom: 8px; }
+      .plate-lead { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px 9px; }
+      .plate-lead .plate-k, .plate-lead .ledger { display: none; }
+      .plate-top { position: static; order: 2; gap: 10px; margin-left: auto; flex-shrink: 0; }
+      .plate .txt-btn { font-size: 11.5px; }
+      .plate-title { font-size: 19px; margin-top: 0; max-width: none; white-space: nowrap; }
+      .plate-col.spec { display: flex; flex-direction: column; justify-content: flex-start; padding: 9px 10px 10px; border-top: 1px solid rgba(238, 237, 240, 0.12); border-left: 0; }
+      .plate-col.spec + .plate-col.spec { border-left: 1px solid rgba(238, 237, 240, 0.12); }
+      .spec > .plate-k { font-size: 10.5px; }
+      .spec-who { font-size: 14px; margin-top: 4px; }
+      .spec-meta { display: none; }
+      .spec-fig { font-size: 32px; line-height: 0.94; margin-top: 6px; }
+      .spec-sub { font-size: 11px; line-height: 1.25; margin-top: 4px; color: var(--pl-ink-2); }
+      .spec-sub-long { display: none; }
+      .plate.is-collapsed { flex-wrap: wrap; gap: 8px 14px; padding: 11px 14px; }
+      .plate.is-collapsed .pc-title { font-size: 17px; }
+      .plate.is-collapsed .pc-picks { order: 3; flex-basis: 100%; gap: 14px; overflow-x: auto; }
+
+      .views-bar { flex-direction: column; gap: 0; border-bottom: 0; }
+      .views { overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
+      .views::-webkit-scrollbar { display: none; }
+      .club-pick { padding: 12px 0 4px; }
+      .club-menu { left: 0; right: auto; width: min(320px, calc(100vw - 32px)); }
+
       .table-wrap { display: none; }
-      .mob-cards { display: flex; flex-direction: column; padding: 8px 12px 76px; gap: 8px; }
-      .mob-card {
-        background: var(--bg-card); border: 1px solid var(--border); border-radius: 11px;
-        padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      }
-      .mob-card.in-sq { border-color: var(--pos-border); }
-      .mob-card-l { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
-      .mob-card-l .pl-sub { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .mob-cards { display: flex; flex-direction: column; }
+      .mob-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+      .mob-card.in-sq { background: var(--sel); }
+      .mob-card-l { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+      .mob-card-l .pl-txt { min-width: 0; }
+      .mob-card-l .pl-name { font-size: 14.5px; }
+      .mob-card-l .pl-name > span:first-child { overflow: hidden; text-overflow: ellipsis; }
+      .mob-card-l .pl-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .mob-card-r { text-align: right; flex-shrink: 0; }
-      .bbl-page { padding: 14px 12px 84px; }
-      .sq-summary-bar { grid-template-columns: repeat(2, 1fr); }
+      .mob-card-r .a { font: 400 16px/1.2 var(--num); }
+      .mob-card-r .b { font: 400 12px/1.2 var(--num); color: var(--ink-3); margin-top: 4px; }
+
+      .bbl-page { padding-top: 24px; gap: 22px; }
+      .score-strip { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+      .score-strip > div { padding: 14px 14px 16px; }
+      .score-strip > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+      .score-strip > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .score-strip .v { font-size: 28px; }
+      .score-strip .v:has(.codes) { white-space: normal; }
+      .score-strip .v .codes, .score-strip .v .txt { font-size: 17px; line-height: 1.35; word-spacing: 0.15em; }
+
+      .inspector { width: 100vw; }
+      .insp-head { padding: 20px 18px 18px; }
+      .insp-body { padding: 16px 18px 40px; }
+
       .mobile-bar {
         display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-        background: var(--bg-sidebar); border-top: 1px solid var(--border); padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+        background: var(--ground) var(--grain) repeat fixed; border-top: 1px solid var(--line); padding: 0 4px env(safe-area-inset-bottom);
       }
-      .mob-tab { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; font-weight: 600; color: var(--text-tertiary); padding: 4px 0; }
-      .mob-tab.active { color: var(--accent-ink); }
+      .mob-tab { position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px 0 11px; font: 500 11.5px/1 var(--ui); color: var(--ink-3); }
+      .mob-tab svg.ic { width: 20px; height: 20px; }
+      .mob-tab.active { color: var(--ink); }
+      .mob-tab.active::before { content: ""; position: absolute; top: -1px; left: 28%; right: 28%; height: 1.5px; background: var(--ink); }
+      .mob-tab .live-dot { position: absolute; top: 9px; left: calc(50% + 9px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0ms !important; }
     }
   </style>
 </head>
-<body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <div class="brand-row">
-        <div class="brand-left">
-          <div class="brand-mark">SC</div>
-          <span class="brand-name">SCLab</span>
-          <span class="brand-pill">BBL|16</span>
+<body data-nav="market">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+    <symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></symbol>
+    <symbol id="i-clock-3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></symbol>
+    <symbol id="i-list-ordered" viewBox="0 0 24 24"><path d="M11 5h10"/><path d="M11 12h10"/><path d="M11 19h10"/><path d="M4 4h1v5"/><path d="M4 9h2"/><path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+    <symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
+    <symbol id="flask" viewBox="0 0 100 100"><path d="M37 14H63"/><path d="M42 14V27C42 31 40 33.5 36.5 35.5C29 40 31 49.5 39 52.5L67.5 63C72 64.7 75 68 77 72.5L81.5 83C83.5 88 80.5 92 75 92H25C19.5 92 16.5 87.5 19.5 83L30 67"/><path d="M58 14V27C58 30 59.5 32.5 62 34.5L65 37"/></symbol>
+  </svg>
+
+  <div class="horizon" id="horizon" aria-hidden="true"></div>
+
+  <header class="mast">
+    <div class="mast-in">
+      <a class="lockup" href="#" data-nav="market" aria-label="SC Lab BBL|16, Market">
+        <svg class="flask" viewBox="0 0 100 100" aria-hidden="true"><use href="#flask"/></svg>
+        <span class="wm">SC Lab</span><span class="ed">BBL|16</span>
+      </a>
+      <nav class="mast-nav" aria-label="Main">
+        <button type="button" class="mast-tab active" data-nav="market"><svg class="ic" aria-hidden="true"><use href="#i-list-ordered"/></svg><span>Market</span><span class="cnt" id="cntAll">&ndash;</span></button>
+        <button type="button" class="mast-tab" data-nav="schedule"><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"/></svg><span>Planner</span><span class="cnt" id="cntRounds">9R</span></button>
+        <button type="button" class="mast-tab" data-nav="squad"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span>My squad</span><span class="cnt" id="cntSquad">0/17</span></button>
+        <button type="button" class="mast-tab" data-nav="live"><svg class="ic" aria-hidden="true"><use href="#i-activity"/></svg><span>Live</span><span class="live-dot" id="navLiveDot" style="display:none" title="A match is live"></span><span class="cnt" id="cntLive">R1</span></button>
+      </nav>
+      <div class="mast-r">
+        <div class="lock-read" id="lockRead"><svg class="ic" aria-hidden="true"><use href="#i-clock-3"/></svg><span id="lockLabel">Round 1 locks in</span><b id="lockCountdown">&ndash;</b></div>
+        <button type="button" class="icon-btn" id="openSettingsBtn" title="Settings" aria-label="Settings"><svg class="ic" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- MARKET -->
+    <section id="marketView">
+      <header class="page-head">
+        <div class="page-title-row">
+          <h1 class="h1" id="mktTitle">Market</h1>
+          <span class="h1-cnt" id="mktShowing"></span>
         </div>
-        <button type="button" class="icon-btn" id="openSettingsBtn" title="Settings &amp; Appearance">⚙</button>
-      </div>
-
-      <div class="nav-group">
-        <button type="button" class="nav-item active" data-nav="market"><span class="nav-item-l">≡ Market</span><span class="nav-cnt" id="cntAll">—</span></button>
-        <button type="button" class="nav-item" data-nav="schedule"><span class="nav-item-l">▦ DGR &amp; Bye Planner</span><span class="nav-cnt">9R</span></button>
-        <button type="button" class="nav-item" data-nav="squad"><span class="nav-item-l">◎ My Squad</span><span class="nav-cnt" id="cntSquad">0/17</span></button>
-        <button type="button" class="nav-item" data-nav="live"><span class="nav-item-l"><span class="dot neg" id="sbLiveDot" style="display:none;"></span>⚡ Live Matches</span><span class="nav-cnt" id="cntLive">R1</span></button>
-      </div>
-
-      <div class="nav-label">Market Views</div>
-      <div class="nav-group">
-        <button type="button" class="nav-item" data-view="dgr"><span class="nav-item-l"><span class="dot pos"></span>R1 Doubles (DGR)</span><span class="nav-cnt" id="cntDgr">—</span></button>
-        <button type="button" class="nav-item" data-view="cows"><span class="nav-item-l"><span class="dot warn"></span>Cash Cows</span><span class="nav-cnt" id="cntCows">—</span></button>
-        <button type="button" class="nav-item" data-view="dpp"><span class="nav-item-l"><span class="dot acc"></span>Dual-Position (DPP)</span><span class="nav-cnt" id="cntDpp">—</span></button>
-        <button type="button" class="nav-item" data-view="unavail"><span class="nav-item-l"><span class="dot neg"></span>Test / Out / Watch</span><span class="nav-cnt" id="cntUnavail">—</span></button>
-        <button type="button" class="nav-item" data-view="squad"><span class="nav-item-l"><span class="dot pos"></span>My Players</span><span class="nav-cnt" id="cntMine">0</span></button>
-        <button type="button" class="nav-item" data-view="watch"><span class="nav-item-l"><span class="dot warn"></span>Watchlist</span><span class="nav-cnt" id="cntWatch">0</span></button>
-      </div>
-
-      <div class="nav-label">Filter Club</div>
-      <div class="sb-club-grid" id="sbClubGrid"></div>
-
-      <div class="sb-footer">
-        <div class="lock-pill">
-          <span class="muted-text" id="sbRoundLabel">R1 Lockout</span>
-          <b class="mono pos-text" id="sbLockCountdown">—</b>
-        </div>
-        <div class="sb-legal">
-          <b>SCLab · @sclabhq</b><br />
-          Independent fan analytics. Not affiliated with SuperCoach, BBL or News Corp.
-        </div>
-      </div>
-    </aside>
-
-    <main class="main">
-      <!-- MARKET VIEW -->
-      <section id="marketView" style="display:flex;flex-direction:column;flex:1;">
-        <header class="topbar">
-          <div class="topbar-left">
-            <span class="topbar-title" id="mktTitle">BBL|16 Market</span>
-            <span class="topbar-cnt" id="mktShowing"></span>
+        <div class="controls">
+          <button type="button" class="btn" id="hideUnavailBtn" aria-pressed="false" title="Hide players on Test duty or out for this round">Hide Test/Out</button>
+          <div class="seg" id="posFilterSeg" role="group" aria-label="Position">
+            <button type="button" class="seg-btn active" data-pos="ALL">All</button>
+            <button type="button" class="seg-btn" data-pos="WKP">WKP</button>
+            <button type="button" class="seg-btn" data-pos="BAT">BAT</button>
+            <button type="button" class="seg-btn" data-pos="BWL">BWL</button>
           </div>
-          <div class="topbar-right">
-            <button type="button" class="toggle-pill" id="hideUnavailBtn" title="Hide players confirmed Out or on Test duty">Hide Test/Out</button>
-            <div class="seg" id="posFilterSeg">
-              <button type="button" class="seg-btn active" data-pos="ALL">All</button>
-              <button type="button" class="seg-btn" data-pos="WKP">WKP</button>
-              <button type="button" class="seg-btn" data-pos="BAT">BAT</button>
-              <button type="button" class="seg-btn" data-pos="BWL">BWL</button>
-            </div>
-            <div class="search-box">
-              <span class="dim-text">⌕</span>
-              <input type="text" id="mktSearch" placeholder="Search player or club..." />
-            </div>
-            <button type="button" class="icon-btn" id="mobTopSettingsBtn" title="Settings &amp; Appearance">⚙</button>
-          </div>
-        </header>
-
-        <div class="summary-strip" id="mktSummaryStrip"></div>
-        <div id="captainsStripHost"></div>
-
-        <div class="table-wrap">
-          <table class="mkt-table">
-            <thead>
-              <tr>
-                <th data-sort="name">Player</th>
-                <th data-sort="price">Price</th>
-                <th data-sort="owned">Own %</th>
-                <th data-sort="lastAvg">BBL|15 Avg</th>
-                <th class="center" data-sort="nextGames">R1–R5 Sched</th>
-                <th data-sort="beRound">R1 BE</th>
-                <th data-sort="projRound">R1 Proj <span class="v0-pill" id="modelBadge">SCLab v0</span></th>
-                <th data-sort="projChange">Proj Cash</th>
-                <th data-sort="estPrice">Est. Price</th>
-              </tr>
-            </thead>
-            <tbody id="mktBody"></tbody>
-          </table>
+          <label class="search-box">
+            <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+            <span class="sr-only">Find a player</span>
+            <input type="text" id="mktSearch" placeholder="Find a player" autocomplete="off" spellcheck="false" />
+            <span class="kbd" aria-hidden="true">/</span>
+          </label>
         </div>
-        <div class="mob-cards" id="mobMarketCards"></div>
-      </section>
+      </header>
 
-      <!-- SCHEDULE VIEW -->
-      <section id="scheduleViewRoot" style="display:none;flex:1;"></section>
+      <div id="captainsStripHost"></div>
 
-      <!-- SQUAD VIEW -->
-      <section id="squadViewRoot" style="display:none;flex:1;"></section>
+      <div class="views-bar">
+        <div class="views" role="group" aria-label="Views">
+          <button type="button" class="view-btn" data-view="dgr"><span>Doubles this round</span><span class="cnt" id="cntDgr">&ndash;</span></button>
+          <button type="button" class="view-btn" data-view="cows"><span>Cash cows</span><span class="cnt" id="cntCows">&ndash;</span></button>
+          <button type="button" class="view-btn" data-view="dpp"><span>Dual position</span><span class="cnt" id="cntDpp">&ndash;</span></button>
+          <button type="button" class="view-btn" data-view="unavail"><span>Unavailable</span><span class="cnt" id="cntUnavail">&ndash;</span></button>
+          <button type="button" class="view-btn" data-view="squad"><span>My players</span><span class="cnt" id="cntMine">0</span></button>
+          <button type="button" class="view-btn" data-view="watch"><span>Watchlist</span><span class="cnt" id="cntWatch">0</span></button>
+        </div>
+        <div class="club-pick" id="clubPick">
+          <button type="button" class="club-btn" id="clubBtn" aria-haspopup="listbox" aria-expanded="false"><span id="clubBtnLabel">All clubs</span><svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+          <div class="club-menu" id="clubMenu" role="listbox" aria-label="Club"></div>
+        </div>
+      </div>
 
-      <!-- LIVE VIEW -->
-      <section id="liveViewRoot" style="display:none;flex:1;"></section>
-    </main>
-  </div>
+      <div class="table-wrap">
+        <table class="mkt-table">
+          <thead>
+            <tr>
+              <th data-sort="name">Player</th>
+              <th data-sort="price">Price</th>
+              <th data-sort="owned">Owned</th>
+              <th data-sort="lastAvg">BBL|15 avg</th>
+              <th title="Last 10 BBL matches in SuperCoach points, scored ball by ball. The faint line is their average.">Last 10</th>
+              <th class="center" data-sort="nextGames" title="Matches in each of the next 5 rounds: 2 = double, B = bye">Next 5</th>
+              <th data-sort="beRound" id="thBe">R1 BE</th>
+              <th data-sort="projRound" id="thProj">R1 proj</th>
+              <th data-sort="projChange">Proj cash</th>
+              <th data-sort="estPrice">Est. price</th>
+            </tr>
+          </thead>
+          <tbody id="mktBody"></tbody>
+        </table>
+      </div>
+      <div class="mob-cards" id="mobMarketCards"></div>
+    </section>
 
-  <!-- Mobile Bottom Tab Bar -->
-  <nav class="mobile-bar">
-    <button type="button" class="mob-tab active" data-nav="market"><span>≡</span><span>Market</span></button>
-    <button type="button" class="mob-tab" data-nav="schedule"><span>▦</span><span>Planner</span></button>
-    <button type="button" class="mob-tab" data-nav="squad"><span>◎</span><span>Squad</span></button>
-    <button type="button" class="mob-tab" data-nav="live"><span>⚡</span><span>Live</span></button>
+    <section id="scheduleViewRoot" style="display:none;"></section>
+    <section id="squadViewRoot" style="display:none;"></section>
+    <section id="liveViewRoot" style="display:none;"></section>
+  </main>
+
+  <nav class="mobile-bar" aria-label="Main">
+    <button type="button" class="mob-tab active" data-nav="market"><svg class="ic" aria-hidden="true"><use href="#i-list-ordered"/></svg><span>Market</span></button>
+    <button type="button" class="mob-tab" data-nav="schedule"><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"/></svg><span>Planner</span></button>
+    <button type="button" class="mob-tab" data-nav="squad"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span>My squad</span></button>
+    <button type="button" class="mob-tab" data-nav="live"><svg class="ic" aria-hidden="true"><use href="#i-activity"/></svg><span>Live</span><span class="live-dot" id="mobLiveDot" style="display:none"></span></button>
   </nav>
 
-  <!-- Player Profile Inspector -->
-  <aside class="inspector" id="inspectorDrawer"></aside>
+  <aside class="inspector" id="inspectorDrawer" aria-label="Player"></aside>
 
-  <!-- Settings Modal -->
-  <div class="modal-back" id="settingsModal" style="display:none;">
-    <div class="modal-card" style="max-width:420px;">
-      <div class="sq-modal-head">
+  <div class="modal-back" id="settingsModal" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card" style="max-width:460px;">
+      <div class="modal-head">
         <div>
-          <div class="sq-modal-title">SCLab Settings</div>
-          <div class="sq-modal-sub">BBL|16 · @sclabhq</div>
+          <div class="modal-title" id="settingsTitle">Settings</div>
+          <div class="modal-sub">SC Lab for SuperCoach BBL|16</div>
         </div>
-        <button type="button" class="ghost-btn" id="closeSettingsBtn">Close</button>
+        <button type="button" class="icon-btn" id="closeSettingsBtn" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
       </div>
-      <div style="padding:16px;display:flex;flex-direction:column;gap:16px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+      <div class="modal-body">
+        <div class="set-row">
           <div>
-            <div style="font-weight:600;">Appearance</div>
-            <div class="dim-text" style="font-size:11.5px;">Dark default, crisp daylight Light Mode, or match device</div>
+            <div class="set-k">Appearance</div>
+            <div class="set-s">Night, Paper, or follow this device</div>
           </div>
           <div class="seg" id="themeSeg">
-            <button type="button" class="seg-btn" data-theme-pick="dark">Dark</button>
-            <button type="button" class="seg-btn" data-theme-pick="light">Light</button>
-            <button type="button" class="seg-btn" data-theme-pick="system">Match</button>
+            <button type="button" class="seg-btn" data-theme-pick="dark">Night</button>
+            <button type="button" class="seg-btn" data-theme-pick="light">Paper</button>
+            <button type="button" class="seg-btn" data-theme-pick="system">Match device</button>
           </div>
         </div>
-        <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;align-items:center;justify-content:space-between;">
+        <div class="set-row">
           <div>
-            <div style="font-weight:600;">Pricing Model</div>
-            <div class="dim-text" style="font-size:11.5px;" id="settingsPricingNote">Exact BBL|15 fit (729/729)</div>
+            <div class="set-k">Projections</div>
+            <div class="set-s" id="settingsModelNote">Career and role prior with likely ranges</div>
           </div>
-          <span class="mono muted-text" id="settingsMagicK">K 2755.75</span>
+          <span class="num dim" id="settingsModel">SCLab v1</span>
         </div>
-        <div style="border-top:1px solid var(--border);padding-top:12px;">
-          <button type="button" class="ghost-btn danger-btn" id="resetAllBtn" style="width:100%;">Reset Saved Squad &amp; Watchlist</button>
+        <div class="set-row">
+          <div>
+            <div class="set-k">Price model</div>
+            <div class="set-s" id="settingsPricingNote">Exact on BBL|15 (729 of 729)</div>
+          </div>
+          <span class="num dim" id="settingsMagicK">K 2755.75</span>
         </div>
+        <div class="set-row">
+          <div>
+            <div class="set-k">Saved squad and watchlist</div>
+            <div class="set-s">Kept on this device only</div>
+          </div>
+          <button type="button" class="btn sm danger" id="resetAllBtn">Reset</button>
+        </div>
+        <div class="set-legal"><b>SC Lab</b>&ensp;@sclabhq<br />Independent fan analytics. Not affiliated with SuperCoach, the BBL or News Corp.</div>
       </div>
     </div>
   </div>
 
-  <div class="tip-pop" id="tipPop"></div>
-  <div class="toast" id="toast"></div>
+  <div class="tip-pop" id="tipPop" role="tooltip"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="pricing_bbl.js?v=1"></script>
   <script src="scoring_bbl.js?v=1"></script>
-  <script src="schedule_bbl.js?v=1"></script>
-  <script src="squad_bbl.js?v=2"></script>
-  <script src="captains_bbl.js?v=1"></script>
-  <script src="share_bbl.js?v=1"></script>
-  <script src="live_bbl.js?v=1"></script>
+  <script src="grain_bbl.js?v=1"></script>
+  <script src="schedule_bbl.js?v=2"></script>
+  <script src="squad_bbl.js?v=3"></script>
+  <script src="captains_bbl.js?v=2"></script>
+  <script src="share_bbl.js?v=2"></script>
+  <script src="live_bbl.js?v=3"></script>
   <script>
   (function () {
     "use strict";
 
     const STORAGE_KEY = "sclab_bbl_v1";
     const DATA_URL = new URL("bbl_data.json", location.href).href;
+    const G = window.SCLabGrain;
 
     const state = {
       nav: "market", // market | schedule | squad | live
@@ -789,6 +709,7 @@
     function esc(s) {
       return String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
+    const ic = (name, cls) => `<svg class="ic${cls ? ` ${cls}` : ""}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 
     function fmtPrice(v) {
       const n = Number(v) || 0;
@@ -834,37 +755,56 @@
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          theme: state.theme,
-          watchIds: state.watchIds,
-          squad: state.squad
-        }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ theme: state.theme, watchIds: state.watchIds, squad: state.squad }));
       } catch (e) {}
     }
 
+    const isLight = () => document.documentElement.dataset.theme === "light";
     function applyTheme() {
       const sysLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
-      const isLight = state.theme === "light" || (state.theme === "system" && sysLight);
-      if (isLight) document.documentElement.dataset.theme = "light";
+      const light = state.theme === "light" || (state.theme === "system" && sysLight);
+      if (light) document.documentElement.dataset.theme = "light";
       else delete document.documentElement.dataset.theme;
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", isLight ? "#F7F8FA" : "#0A0A0B");
-      document.querySelectorAll("[data-theme-pick]").forEach((b) => {
-        b.classList.toggle("active", b.dataset.themePick === state.theme);
-      });
+      if (meta) meta.setAttribute("content", light ? "#EFEEEA" : "#0B0E1C");
+      document.querySelectorAll("[data-theme-pick]").forEach((b) => b.classList.toggle("active", b.dataset.themePick === state.theme));
+      if (G) G.applyGrain(light);
+      paintSurfaces();
+    }
+    if (window.matchMedia) {
+      const mq = window.matchMedia("(prefers-color-scheme: light)");
+      const onChange = () => { if (state.theme === "system") applyTheme(); };
+      if (mq.addEventListener) mq.addEventListener("change", onChange); else if (mq.addListener) mq.addListener(onChange);
     }
 
-    function teamBadgeHtml(code, compact) {
-      const t = data && data.teams && data.teams[code];
-      const logo = t && t.espn && t.espn.logo;
-      const col = (t && t.espn && t.espn.color) || "#6366f1";
-      return `<span class="t-badge ${compact ? "compact" : ""}">${logo ? `<img class="t-logo" src="${esc(logo)}" alt="" loading="lazy" />` : `<span class="t-dot" style="background:${esc(col)}"></span>`}${esc(code)}</span>`;
+    /** The brand's grain fields: the captain plate (Market) and the horizon (Live). */
+    function paintSurfaces() {
+      if (!G) return;
+      const plate = document.querySelector("#captainsStripHost .plate");
+      if (plate && plate.offsetParent) G.paintEl(plate, plate.getBoundingClientRect().width < 700 ? "plateNarrow" : "plate");
+      const hz = document.getElementById("horizon");
+      if (hz && state.nav === "live") G.paintEl(hz, isLight() ? "horizonPaper" : "horizonNight");
     }
+    let resizeT = null;
+    window.addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(paintSurfaces, 180); });
+
+    function teamLogo(code) {
+      const t = data && data.teams && data.teams[code];
+      return (t && t.espn && t.espn.logo) || "";
+    }
+    function teamBadgeHtml(code) {
+      const t = data && data.teams && data.teams[code];
+      const logo = teamLogo(code);
+      const col = (t && t.espn && t.espn.color) || "#7A839E";
+      return `<span class="t-badge">${logo ? `<img class="t-logo" src="${esc(logo)}" alt="" loading="lazy" />` : `<span class="t-dot" style="background:${esc(col)}"></span>`}${esc(code)}</span>`;
+    }
+
+    const activeRoundOf = () => data.status.live_round ?? data.status.upcoming_round ?? 1;
 
     function computePlayers() {
       const P = window.SCLAB_PRICING;
       const K = (data.pricing && data.pricing.K) || P.PRICING.K;
-      const activeRound = data.status.live_round ?? data.status.upcoming_round ?? 1;
+      const activeRound = activeRoundOf();
       const rounds = data.rounds || [];
 
       computed = (data.players || []).map((p) => {
@@ -872,8 +812,8 @@
           .filter((r) => r.final && r.round < activeRound)
           .map((r) => [r.round, r.points, r.games, r.price]);
         const nextGames = Number(p.next_games ?? 0);
-        const projRound = p.proj && p.proj.round !== null && p.proj.round !== undefined ? Number(p.proj.round) : 0;
-        const projPpg = p.proj && p.proj.ppg !== null && p.proj.ppg !== undefined ? Number(p.proj.ppg) : 0;
+        const projRound = p.proj && p.proj.round != null ? Number(p.proj.round) : 0;
+        const projPpg = p.proj && p.proj.ppg != null ? Number(p.proj.ppg) : 0;
         const projLo = p.proj && (p.proj.round_lo ?? p.proj.lo) != null ? Number(p.proj.round_lo ?? p.proj.lo) : null;
         const projHi = p.proj && (p.proj.round_hi ?? p.proj.hi) != null ? Number(p.proj.round_hi ?? p.proj.hi) : null;
         const modelTag = (p.proj && p.proj.model) || "v0-shrink";
@@ -911,9 +851,8 @@
       });
       byId = Object.fromEntries(computed.map((p) => [p.id, p]));
 
-      // Update model badge if Opus shipped v1-hist!
       const anyV1 = computed.some((p) => p.modelTag && p.modelTag.startsWith("v1"));
-      const mb = document.getElementById("modelBadge");
+      const mb = document.getElementById("settingsModel");
       if (mb) mb.textContent = anyV1 ? "SCLab v1" : "SCLab v0";
     }
 
@@ -934,7 +873,7 @@
       }
       state.squad.slots = window.SCLabSquad.solveAssignment(getSquadPlayers(), pref).slots;
       saveState();
-      showToast(`Added ${p.name} to squad`);
+      showToast(`Added ${p.name}`);
       renderAll();
     }
 
@@ -959,13 +898,16 @@
         if ((location.hash || "") !== wantHash) history.replaceState(null, "", location.pathname + location.search + wantHash);
       } catch (e) {}
       renderAll();
+      window.scrollTo(0, 0);
     }
+
+    const isCow = (p) => p.projChange >= 4000 || (p.price <= 75000 && p.nextGames >= 2);
 
     function getFilteredMarket() {
       const q = state.search.trim().toLowerCase();
       let list = computed.filter((p) => {
         if (state.view === "dgr" && p.nextGames < 2) return false;
-        if (state.view === "cows" && !(p.projChange >= 4000 || (p.price <= 75000 && p.nextGames >= 2))) return false;
+        if (state.view === "cows" && !isCow(p)) return false;
         if (state.view === "dpp" && !p.dpp) return false;
         if (state.view === "unavail" && !p.avail) return false;
         if (state.view === "squad" && !state.squad.ids[p.id]) return false;
@@ -979,8 +921,8 @@
       const dir = state.sortDir === "asc" ? 1 : -1;
       const col = state.sortCol;
       list.sort((a, b) => {
-        const va = a[col], vb = b[col];
         if (col === "name") return dir * a.name.localeCompare(b.name);
+        const va = a[col], vb = b[col];
         const na = va === null || va === undefined ? -1e12 : Number(va);
         const nb = vb === null || vb === undefined ? -1e12 : Number(vb);
         if (na !== nb) return dir * (na - nb);
@@ -989,166 +931,170 @@
       return list;
     }
 
-    function renderSidebar() {
-      const sq = getSquadPlayers();
-      document.getElementById("cntAll").textContent = computed.length;
-      document.getElementById("cntSquad").textContent = `${sq.length}/17`;
-      document.getElementById("cntDgr").textContent = computed.filter((p) => p.nextGames >= 2).length;
-      document.getElementById("cntCows").textContent = computed.filter((p) => p.projChange >= 4000 || (p.price <= 75000 && p.nextGames >= 2)).length;
-      document.getElementById("cntDpp").textContent = computed.filter((p) => p.dpp).length;
-      document.getElementById("cntUnavail").textContent = computed.filter((p) => !!p.avail).length;
-      document.getElementById("cntMine").textContent = sq.length;
-      document.getElementById("cntWatch").textContent = Object.keys(state.watchIds).length;
-      const liveNow = !!(window.SCLabLive && window.SCLabLive.anyLive && window.SCLabLive.anyLive());
-      const ldot = document.getElementById("sbLiveDot");
-      if (ldot) ldot.style.display = liveNow ? "inline-block" : "none";
-      const huBtn = document.getElementById("hideUnavailBtn");
-      if (huBtn) huBtn.classList.toggle("on", !!state.hideUnavail);
+    function lockText() {
+      const r = activeRoundOf();
+      const cd = window.SCLabSchedule.fmtCountdown(data.status.lockout_start);
+      return cd === "LOCKED" ? { label: `Round ${r}`, value: "Locked" } : { label: `Round ${r} locks in`, value: cd || "TBA" };
+    }
 
-      document.querySelectorAll("[data-nav]").forEach((b) => {
-        b.classList.toggle("active", b.dataset.nav === state.nav && (b.dataset.nav !== "market" || (state.view === "all" && !state.club)));
+    /** Masthead, views bar and club picker (shared chrome). */
+    function renderChrome() {
+      const sq = getSquadPlayers();
+      const r = activeRoundOf();
+      const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setT("cntAll", computed.length);
+      setT("cntSquad", `${sq.length}/17`);
+      setT("cntRounds", `${(data.rounds || []).length}R`);
+      setT("cntLive", `R${r}`);
+      setT("cntDgr", computed.filter((p) => p.nextGames >= 2).length);
+      setT("cntCows", computed.filter(isCow).length);
+      setT("cntDpp", computed.filter((p) => p.dpp).length);
+      setT("cntUnavail", computed.filter((p) => !!p.avail).length);
+      setT("cntMine", sq.length);
+      setT("cntWatch", Object.keys(state.watchIds).length);
+      const lt = lockText();
+      setT("lockLabel", lt.label);
+      setT("lockCountdown", lt.value);
+
+      const liveNow = !!(window.SCLabLive && window.SCLabLive.anyLive && window.SCLabLive.anyLive());
+      ["navLiveDot", "mobLiveDot"].forEach((id) => { const d = document.getElementById(id); if (d) d.style.display = liveNow ? "inline-block" : "none"; });
+      const huBtn = document.getElementById("hideUnavailBtn");
+      if (huBtn) { huBtn.classList.toggle("on", !!state.hideUnavail); huBtn.setAttribute("aria-pressed", state.hideUnavail ? "true" : "false"); }
+
+      document.querySelectorAll(".mast-tab[data-nav], .mob-tab[data-nav]").forEach((b) => {
+        const on = b.dataset.nav === state.nav;
+        b.classList.toggle("active", on);
+        if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
       });
       document.querySelectorAll("[data-view]").forEach((b) => {
-        b.classList.toggle("active", state.nav === "market" && b.dataset.view === state.view);
+        const on = state.nav === "market" && b.dataset.view === state.view;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
       });
+      document.querySelectorAll("[data-pos]").forEach((b) => b.classList.toggle("active", b.dataset.pos === state.pos));
 
-      const grid = document.getElementById("sbClubGrid");
+      // club picker
       const clubs = Object.keys((data && data.teams) || {}).sort();
-      grid.innerHTML = clubs.map((c) => `<button type="button" class="sb-club-btn ${state.nav === "market" && state.club === c ? "active" : ""}" data-club="${c}">${c}</button>`).join("");
-      grid.querySelectorAll("[data-club]").forEach((b) => {
-        b.addEventListener("click", () => {
-          state.club = state.club === b.dataset.club ? null : b.dataset.club;
-          state.nav = "market";
-          renderAll();
-        });
-      });
+      const lbl = document.getElementById("clubBtnLabel");
+      const btn = document.getElementById("clubBtn");
+      if (btn && lbl) {
+        btn.classList.toggle("on", !!state.club);
+        const logo = state.club ? teamLogo(state.club) : "";
+        const old = btn.querySelector("img");
+        if (old) old.remove();
+        if (logo) lbl.insertAdjacentHTML("beforebegin", `<img src="${esc(logo)}" alt="" />`);
+        lbl.textContent = state.club ? data.teams[state.club].name : "All clubs";
+      }
+      const menu = document.getElementById("clubMenu");
+      if (menu) {
+        const cnt = (c) => computed.filter((p) => p.team === c).length;
+        menu.innerHTML = `<button type="button" class="club-opt ${!state.club ? "on" : ""}" data-club="" role="option" aria-selected="${!state.club}"><span>${!state.club ? ic("check") : ""}</span><span>All</span><span class="nm">All clubs</span><span class="cnt">${computed.length}</span></button>` +
+          clubs.map((c) => `<button type="button" class="club-opt ${state.club === c ? "on" : ""}" data-club="${esc(c)}" role="option" aria-selected="${state.club === c}"><span>${teamLogo(c) ? `<img src="${esc(teamLogo(c))}" alt="" loading="lazy" />` : ""}</span><span>${esc(c)}</span><span class="nm">${esc(data.teams[c].name)}</span><span class="cnt">${cnt(c)}</span></button>`).join("");
+      }
+    }
 
-      const activeRound = data.status.live_round ?? data.status.upcoming_round ?? 1;
-      document.getElementById("sbRoundLabel").textContent = `R${activeRound} Lockout`;
-      document.getElementById("sbLockCountdown").textContent = window.SCLabSchedule.fmtCountdown(data.status.lockout_start);
+    function setClubMenu(open) {
+      const menu = document.getElementById("clubMenu");
+      const btn = document.getElementById("clubBtn");
+      if (!menu || !btn) return;
+      menu.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
     }
 
     function renderMarket() {
       const list = getFilteredMarket();
-      const sq = getSquadPlayers();
-      const cap = (data.rules && data.rules.salary_cap) || 2000000;
-      const capLeft = cap - sq.reduce((s, p) => s + p.price, 0);
-      const activeRound = data.status.live_round ?? data.status.upcoming_round ?? 1;
-      const rObj = (data.rounds || []).find((r) => r.round === activeRound) || data.rounds[0];
+      const activeRound = activeRoundOf();
 
-      const viewLabels = { all: "BBL|16 Market", dgr: `Round ${activeRound} Doubles (DGR)`, cows: "Cash Cows", dpp: "Dual-Position Players", unavail: "Test Duty, Injuries & Watchlist", squad: "My Players", watch: "Watchlist" };
-      document.getElementById("mktTitle").textContent = state.club ? `${data.teams[state.club].name} · Market` : (viewLabels[state.view] || "BBL|16 Market");
-      document.getElementById("mktShowing").textContent = `${list.length} players`;
+      document.getElementById("mktTitle").textContent = "Market";
+      document.getElementById("mktShowing").textContent = `${list.length} ${list.length === 1 ? "player" : "players"}`;
+      const thBe = document.getElementById("thBe"); if (thBe) thBe.textContent = `R${activeRound} BE`;
+      const thProj = document.getElementById("thProj"); if (thProj) thProj.textContent = `R${activeRound} proj`;
 
       if (window.SCLabCaptains) window.SCLabCaptains.render();
-
-      const topCow = [...computed].filter((p) => !(p.avail && p.avail.unavailable_r1)).sort((a, b) => b.projChange - a.projChange)[0];
-
-      document.getElementById("mktSummaryStrip").innerHTML = `
-        <div class="sum-chip">R${activeRound} Doubles <b class="pos-text">${(rObj.dgr || []).join(" · ")}</b></div>
-        <div class="sum-chip">Squad <b>${sq.length}/17</b> · Cap left <b class="${capLeft < 0 ? "neg-text" : "pos-text"}">${fmtPrice(capLeft)}</b></div>
-        ${topCow ? `<div class="sum-chip">Top R${activeRound} cash riser <b>${esc(topCow.name)}</b> <b class="pos-text">${fmtCash(topCow.projChange)}</b></div>` : ""}
-        ${state.club ? `<button type="button" class="ghost-btn sm" id="clearClubChip">Club: ${esc(state.club)} ×</button>` : ""}
-      `;
-      const cc = document.getElementById("clearClubChip");
-      if (cc) cc.addEventListener("click", () => { state.club = null; renderAll(); });
 
       document.querySelectorAll(".mkt-table thead th[data-sort]").forEach((th) => {
         const on = th.dataset.sort === state.sortCol;
         th.classList.toggle("sort-on", on);
+        th.classList.toggle("asc", on && state.sortDir === "asc");
+        th.setAttribute("aria-sort", on ? (state.sortDir === "asc" ? "ascending" : "descending") : "none");
       });
 
+      const histOk = G && G.histReady();
       const tbody = document.getElementById("mktBody");
-      tbody.innerHTML = list.map((p) => {
+      if (!list.length) {
+        tbody.innerHTML = `<tr class="mkt-empty"><td colspan="10">No players match these filters.</td></tr>`;
+      } else tbody.innerHTML = list.map((p) => {
         const inSq = !!state.squad.ids[p.id];
         const watched = !!state.watchIds[p.id];
-        const chgCls = p.projChange > 0 ? "pos-text" : p.projChange < 0 ? "neg-text" : "muted-text";
-        const distCls = p.beDist > 0 ? "pos-text" : p.beDist < 0 ? "neg-text" : "muted-text";
+        const chgCls = p.projChange > 0 ? "up" : p.projChange < 0 ? "down" : "dim";
+        const distCls = p.beDist > 0 ? "up" : p.beDist < 0 ? "down" : "dim";
         const beTip = p.beRound !== null
-          ? `<div class="tip-h">R${activeRound} Breakeven</div><div class="tip-row"><span>Round total (${p.nextGames}G)</span><b>${p.beRound}</b></div><div class="tip-row"><span>Per match</span><b>${p.bePerGame}</b></div>${p.atFloor ? `<div class="tip-dim">At $39.5K floor — can't drop further</div>` : ""}`
-          : `<div class="tip-h">Breakeven</div><div class="tip-dim">Bye this round — price holds</div>`;
-
+          ? `<div class="tip-h">Round ${activeRound} breakeven</div><div class="tip-row"><span>Round total, ${p.nextGames} ${p.nextGames === 1 ? "match" : "matches"}</span><b>${p.beRound}</b></div><div class="tip-row"><span>Per match</span><b>${p.bePerGame}</b></div>${p.atFloor ? `<div class="tip-dim">At the $39.5K floor, so the price can't drop further.</div>` : ""}`
+          : `<div class="tip-h">Breakeven</div><div class="tip-dim">Bye this round, so the price holds.</div>`;
         const av = p.avail;
-        const avPill = av ? `<span class="avail-tag ${av.unavailable_r1 ? "out" : "warn"}" data-tip="${esc(`<div class="tip-h">${av.tag}</div><div class="tip-dim">${av.note || ""}</div>`)}">${esc(av.tag)}</span>` : "";
+        const avTag = av ? `<span class="avail-tag ${av.unavailable_r1 ? "" : "soft"}" data-tip="${esc(`<div class="tip-h">${esc(av.tag)}</div><div class="tip-dim">${esc(av.note || "")}</div>`)}">${esc(av.tag)}</span>` : "";
+        const sp = histOk ? G.spark(G.last10(p.id)) : `<span class="spark-none">&ndash;</span>`;
 
         return `
           <tr class="${inSq ? "in-sq" : ""} ${av && av.unavailable_r1 ? "row-unavail" : ""} ${state.inspectorId === p.id ? "row-sel" : ""}" data-pid="${p.id}">
             <td>
               <div class="pl-cell">
-                <button type="button" class="star-btn ${watched ? "on" : ""}" data-watch="${p.id}" title="Watchlist">${watched ? "★" : "☆"}</button>
-                <button type="button" class="add-btn ${inSq ? "on" : ""}" data-toggle-sq="${p.id}" title="${inSq ? "Remove from squad" : "Add to squad"}">${inSq ? "SQ" : "+"}</button>
-                ${teamBadgeHtml(p.team, true)}
-                <div>
-                  <div class="pl-name">${esc(p.name)} ${avPill}</div>
-                  <div class="pl-sub">
-                    <span>${esc(p.positions.join("/"))}</span>
-                    ${p.dpp ? `<span class="dpp-tag">DPP</span>` : ""}
-                    ${p.nextGames >= 2 ? `<span class="mini-dgr">2G</span>` : ""}
-                  </div>
+                <button type="button" class="row-btn star-btn ${watched ? "on" : ""}" data-watch="${p.id}" title="${watched ? "On your watchlist" : "Add to watchlist"}" aria-pressed="${watched}">${ic("star")}</button>
+                <button type="button" class="row-btn add-btn ${inSq ? "on" : ""}" data-toggle-sq="${p.id}" title="${inSq ? "In your squad. Click to remove." : "Add to squad"}" aria-pressed="${inSq}">${ic(inSq ? "check" : "plus")}</button>
+                ${teamBadgeHtml(p.team)}
+                <div class="pl-txt">
+                  <div class="pl-name"><span>${esc(p.name)}</span>${avTag}</div>
+                  <div class="pl-sub">${esc(p.positions.join("/"))}</div>
                 </div>
               </div>
             </td>
-            <td class="mono">${fmtPrice(p.price)}</td>
-            <td class="mono muted-text">${p.owned.toFixed(1)}%</td>
-            <td class="mono muted-text">${p.lastAvg !== null ? `${p.lastAvg.toFixed(1)} <span class="dim-text">(${p.lastGames}g)</span>` : "—"}</td>
-            <td class="center">
-              <div class="sched-strip">
-                ${p.sched5.map((x) => `<span class="sched-pill ${x.games >= 2 ? "dgr" : x.games === 0 ? "bye" : "sgl"}" title="Round ${x.round}: ${x.games === 0 ? "BYE" : x.games + "G"}">${x.games >= 2 ? "2G" : x.games === 0 ? "B" : "1"}</span>`).join("")}
-              </div>
-            </td>
-            <td class="mono" data-tip="${esc(beTip)}">
-              ${p.beRound === null ? `<span class="dim-text">—</span>` : `<b>${p.beRound}</b>${p.atFloor && p.beDist < 0 ? `<span class="be-gap muted-text">floor</span>` : p.beDist !== null ? `<span class="be-gap ${distCls}">${p.beDist > 0 ? "+" : ""}${p.beDist}</span>` : ""}`}
-            </td>
-            <td class="mono" style="font-weight:700;">
-              ${Math.round(p.projRound)}
-              ${p.projLo !== null && p.projHi !== null ? `<span class="proj-rng">${Math.round(p.projLo)}–${Math.round(p.projHi)}</span>` : ""}
-            </td>
-            <td class="mono ${chgCls}" style="font-weight:700;">${fmtCash(p.projChange)}</td>
-            <td class="mono muted-text">${fmtPrice(p.estPrice)}</td>
-          </tr>
-        `;
+            <td class="num">${fmtPrice(p.price)}</td>
+            <td class="num dim">${p.owned.toFixed(1)}%</td>
+            <td class="num dim">${p.lastAvg !== null ? `${p.lastAvg.toFixed(1)} <span class="g">(${p.lastGames}g)</span>` : "&ndash;"}</td>
+            <td class="c-sp">${sp}</td>
+            <td class="center"><div class="n5">${p.sched5.map((x) => `<span class="${x.games >= 2 ? "dgr" : x.games === 0 ? "bye" : "sgl"}" title="Round ${x.round}: ${x.games === 0 ? "bye" : `${x.games} ${x.games === 1 ? "match" : "matches"}`}">${x.games >= 2 ? x.games : x.games === 0 ? "B" : "1"}</span>`).join("")}</div></td>
+            <td class="num" data-tip="${esc(beTip)}">${p.beRound === null ? `<span class="dim-3">&ndash;</span>` : `${p.beRound}${p.atFloor && p.beDist < 0 ? `<span class="be-gap dim-3">floor</span>` : p.beDist !== null ? `<span class="be-gap ${distCls}">${p.beDist > 0 ? "+" : ""}${p.beDist}</span>` : ""}`}</td>
+            <td class="num c-proj">${Math.round(p.projRound)}${p.projLo !== null && p.projHi !== null ? `<span class="proj-rng">${Math.round(p.projLo)}&ndash;${Math.round(p.projHi)}</span>` : ""}</td>
+            <td class="num ${chgCls}">${fmtCash(p.projChange)}</td>
+            <td class="num dim">${fmtPrice(p.estPrice)}</td>
+          </tr>`;
       }).join("");
 
-      // Mobile cards
-      document.getElementById("mobMarketCards").innerHTML = list.map((p) => {
+      // phone: ruled rows
+      document.getElementById("mobMarketCards").innerHTML = list.length ? list.map((p) => {
         const inSq = !!state.squad.ids[p.id];
-        const chgCls = p.projChange > 0 ? "pos-text" : p.projChange < 0 ? "neg-text" : "muted-text";
+        const chgCls = p.projChange > 0 ? "up" : p.projChange < 0 ? "down" : "dim";
         const av = p.avail;
         return `
           <div class="mob-card ${inSq ? "in-sq" : ""}" data-pid="${p.id}">
             <div class="mob-card-l">
-              <button type="button" class="add-btn ${inSq ? "on" : ""}" data-toggle-sq="${p.id}">${inSq ? "SQ" : "+"}</button>
-              <div style="min-width:0;">
-                <div class="pl-name">${esc(p.name)} ${p.nextGames >= 2 ? `<span class="mini-dgr">2G</span>` : ""} ${av ? `<span class="avail-tag ${av.unavailable_r1 ? "out" : "warn"}">${esc(av.tag)}</span>` : ""}</div>
-                <div class="pl-sub">${esc(p.team)} · ${esc(p.positions.join("/"))} · <span class="mono">${fmtPrice(p.price)}</span></div>
+              <button type="button" class="row-btn add-btn ${inSq ? "on" : ""}" data-toggle-sq="${p.id}" aria-label="${inSq ? "Remove from squad" : "Add to squad"}" aria-pressed="${inSq}">${ic(inSq ? "check" : "plus")}</button>
+              ${teamLogo(p.team) ? `<img class="t-logo" src="${esc(teamLogo(p.team))}" alt="" loading="lazy" />` : ""}
+              <div class="pl-txt">
+                <div class="pl-name"><span>${esc(p.name)}</span>${av ? `<span class="avail-tag">${esc(av.tag)}</span>` : ""}</div>
+                <div class="pl-sub">${esc(p.team)}&ensp;${esc(p.positions.join("/"))}&ensp;<span class="num">${fmtPrice(p.price)}</span>${p.nextGames >= 2 ? `&ensp;<span class="n5"><span class="dgr" style="min-width:0;height:auto;font-size:12.5px">${p.nextGames}</span></span> matches` : ""}</div>
               </div>
             </div>
             <div class="mob-card-r">
-              <div class="mono ${chgCls}" style="font-weight:700;font-size:13.5px;">${fmtCash(p.projChange)}</div>
-              <div class="mono muted-text" style="font-size:11px;">BE ${p.beRound === null ? "—" : p.beRound} · Proj ${Math.round(p.projRound)}</div>
+              <div class="a ${chgCls}">${fmtCash(p.projChange)}</div>
+              <div class="b">BE ${p.beRound === null ? "&ndash;" : p.beRound}&ensp;Proj ${Math.round(p.projRound)}</div>
             </div>
-          </div>
-        `;
-      }).join("");
+          </div>`;
+      }).join("") : `<div class="empty-msg">No players match these filters.</div>`;
 
-      // Row & button listeners
       document.querySelectorAll("#mktBody tr[data-pid], #mobMarketCards .mob-card[data-pid]").forEach((el) => {
         el.addEventListener("click", (e) => {
           if (e.target.closest("button")) return;
           openInspector(Number(el.dataset.pid));
         });
       });
-      document.querySelectorAll("[data-watch]").forEach((b) => {
+      document.querySelectorAll("#marketView [data-watch]").forEach((b) => {
         b.addEventListener("click", (e) => {
           e.stopPropagation();
-          const id = Number(b.dataset.watch);
-          if (state.watchIds[id]) delete state.watchIds[id];
-          else state.watchIds[id] = true;
-          saveState();
-          renderAll();
+          toggleWatch(Number(b.dataset.watch));
         });
       });
-      document.querySelectorAll("[data-toggle-sq]").forEach((b) => {
+      document.querySelectorAll("#marketView [data-toggle-sq]").forEach((b) => {
         b.addEventListener("click", (e) => {
           e.stopPropagation();
           const id = Number(b.dataset.toggleSq);
@@ -1158,6 +1104,19 @@
       });
     }
 
+    function toggleWatch(id) {
+      if (state.watchIds[id]) delete state.watchIds[id];
+      else state.watchIds[id] = true;
+      saveState();
+      renderAll();
+    }
+
+    function closeInspector() {
+      state.inspectorId = null;
+      document.getElementById("inspectorDrawer").classList.remove("open");
+      if (state.nav === "market") renderMarket();
+    }
+
     function openInspector(pid) {
       state.inspectorId = pid;
       const p = byId[pid];
@@ -1165,64 +1124,60 @@
       if (!p) { drawer.classList.remove("open"); return; }
       const inSq = !!state.squad.ids[p.id];
       const watched = !!state.watchIds[p.id];
-      const activeRound = data.status.live_round ?? data.status.upcoming_round ?? 1;
-      const all9 = (data.rounds || []).map((r) => ({ round: r.round, games: (r.team_games && r.team_games[p.team]) || 0 }));
-      const chgCls = p.projChange > 0 ? "pos-text" : p.projChange < 0 ? "neg-text" : "muted-text";
+      const activeRound = activeRoundOf();
+      const allRounds = (data.rounds || []).map((r) => ({ round: r.round, games: (r.team_games && r.team_games[p.team]) || 0 }));
+      const chgCls = p.projChange > 0 ? "up" : p.projChange < 0 ? "down" : "dim";
+      const S = window.SCLabSchedule;
+      const l10 = G && G.last10(p.id);
+      const team = data.teams[p.team];
 
       drawer.innerHTML = `
         <div class="insp-head">
-          <div>
-            <div style="display:flex;align-items:center;gap:8px;">
-              ${teamBadgeHtml(p.team)}
-              <span class="mono muted-text" style="font-size:11.5px;">${esc(p.positions.join(" / "))}</span>
-              ${p.dpp ? `<span class="dpp-tag">DPP</span>` : ""}
-            </div>
-            <div style="font-size:18px;font-weight:700;margin-top:6px;">${esc(p.name)}</div>
-            <div class="muted-text mono" style="font-size:12px;margin-top:2px;">${fmtPrice(p.price)} · ${p.owned.toFixed(1)}% owned (${(p.own_raw || 0).toLocaleString()} teams)</div>
+          <div style="min-width:0">
+            <div class="insp-meta">${teamBadgeHtml(p.team)}<span>${esc(p.positions.join("/"))}</span>${p.avail ? `<span class="avail-tag">${esc(p.avail.tag)}</span>` : ""}</div>
+            <div class="insp-name">${esc(p.name)}</div>
+            <div class="insp-line"><span class="num">${fmtPrice(p.price)}</span>&ensp;<span class="num">${p.owned.toFixed(1)}%</span> owned&ensp;<span class="num">${(p.own_raw || 0).toLocaleString("en-AU")}</span> teams</div>
           </div>
-          <button type="button" class="ghost-btn sm" id="inspCloseBtn">Close</button>
+          <button type="button" class="icon-btn" id="inspCloseBtn" aria-label="Close">${ic("x")}</button>
         </div>
         <div class="insp-body">
-          ${p.avail ? `<div class="insp-avail-banner ${p.avail.unavailable_r1 ? "out" : "warn"}"><span class="avail-tag ${p.avail.unavailable_r1 ? "out" : "warn"}">${esc(p.avail.tag)}</span><span>${esc(p.avail.note || "Availability flagged")}</span></div>` : ""}
+          ${p.avail ? `<div class="insp-avail"><span class="avail-tag">${esc(p.avail.tag)}</span><span>${esc(p.avail.note || "Availability flagged")}</span></div>` : ""}
           <div class="insp-actions">
-            <button type="button" class="${inSq ? "ghost-btn danger-btn" : "primary-btn"}" id="inspSqBtn">${inSq ? "Remove from Squad" : "+ Add to Squad"}</button>
-            <button type="button" class="ghost-btn" id="inspWatchBtn">${watched ? "★ Watching" : "☆ Watchlist"}</button>
+            <button type="button" class="btn ${inSq ? "danger" : "primary"}" id="inspSqBtn">${ic(inSq ? "x" : "plus")}<span>${inSq ? "Remove from squad" : "Add to squad"}</span></button>
+            <button type="button" class="btn ${watched ? "on" : ""}" id="inspWatchBtn">${ic("star")}<span>${watched ? "Watching" : "Watchlist"}</span></button>
           </div>
-          <div class="insp-prop-list">
-            <div class="insp-prop"><span class="insp-k">Round ${activeRound} Matches</span><span class="insp-v">${p.nextGames >= 2 ? `<span class="pos-text">${p.nextGames}G (Double Game Round)</span>` : p.nextGames === 0 ? `<span class="neg-text">BYE</span>` : "1 Match"}</span></div>
-            <div class="insp-prop"><span class="insp-k">Team Lockout</span><span class="insp-v mono">${p.nextLock ? `${esc(window.SCLabSchedule.fmtDateShort(p.nextLock))} · ${esc(window.SCLabSchedule.fmtTimeSyd(p.nextLock))}` : "Bye"}</span></div>
-            <div class="insp-prop"><span class="insp-k">R${activeRound} Breakeven</span><span class="insp-v mono">${p.beRound === null ? "— (holds)" : `${p.beRound} (${p.bePerGame}/game)`}</span></div>
-            <div class="insp-prop"><span class="insp-k">R${activeRound} Projection</span><span class="insp-v mono">${Math.round(p.projRound)} <span class="v0-pill">${esc(p.modelTag.startsWith("v1") ? "SCLab v1" : "SCLab v0")}</span></span></div>
-            ${p.projLo !== null && p.projHi !== null ? `<div class="insp-prop"><span class="insp-k">Likely Range (80%)</span><span class="insp-v mono">${Math.round(p.projLo)}–${Math.round(p.projHi)} pts</span></div>` : ""}
-            <div class="insp-prop"><span class="insp-k">Projected Cash Change</span><span class="insp-v mono ${chgCls}">${fmtCash(p.projChange)} → ${fmtPrice(p.estPrice)}</span></div>
-            <div class="insp-prop"><span class="insp-k">BBL|15 Last Season</span><span class="insp-v mono">${p.lastAvg !== null ? `${p.lastAvg.toFixed(1)} avg (${p.lastGames} games)` : "No BBL|15 games"}</span></div>
+          <div class="insp-props">
+            <div class="insp-prop"><span class="insp-k">Round ${activeRound} matches</span><span class="insp-v">${p.nextGames >= 2 ? `<span class="num" style="color:var(--hi)">${p.nextGames}</span>, a double` : p.nextGames === 0 ? `<span class="down">Bye</span>` : "1"}</span></div>
+            <div class="insp-prop"><span class="insp-k">Locks</span><span class="insp-v">${p.nextLock ? `${esc(S.fmtDateShort(p.nextLock))}&ensp;<span class="num">${esc(S.fmtTimeSyd(p.nextLock))}</span>` : "Bye"}</span></div>
+            <div class="insp-prop"><span class="insp-k">Breakeven</span><span class="insp-v">${p.beRound === null ? "Holds" : `<span class="num">${p.beRound}</span> <span class="dim-3">(<span class="num">${p.bePerGame}</span> a match)</span>`}</span></div>
+            <div class="insp-prop"><span class="insp-k">Projection</span><span class="insp-v"><span class="num">${Math.round(p.projRound)}</span>${p.projLo !== null && p.projHi !== null ? ` <span class="dim-3">likely <span class="num">${Math.round(p.projLo)}&ndash;${Math.round(p.projHi)}</span></span>` : ""}</span></div>
+            <div class="insp-prop"><span class="insp-k">Projected price</span><span class="insp-v"><span class="num ${chgCls}">${fmtCash(p.projChange)}</span>&ensp;<span class="num">${fmtPrice(p.estPrice)}</span></span></div>
+            <div class="insp-prop"><span class="insp-k">BBL|15</span><span class="insp-v">${p.lastAvg !== null ? `<span class="num">${p.lastAvg.toFixed(1)}</span> average, <span class="num">${p.lastGames}</span> matches` : "No BBL|15 matches"}</span></div>
           </div>
+          ${l10 && l10.length >= 2 ? `<div class="insp-spark"><div class="insp-sec-k"><span>Last ${l10.length} BBL matches</span><span class="num">${Math.round(l10.reduce((a, b) => a + b, 0) / l10.length)} avg</span></div>${G.spark(l10, { w: 368, h: 64 })}<div class="vals">${l10.map((v) => `<span>${v}</span>`).join("")}</div></div>` : ""}
           <div>
-            <div class="nav-label" style="padding:0 0 6px;">Full BBL|16 Schedule (R1–R9)</div>
-            <div class="sched-strip" style="flex-wrap:wrap;gap:5px;">
-              ${all9.map((x) => `<div style="text-align:center;"><div class="dim-text mono" style="font-size:9.5px;margin-bottom:2px;">R${x.round}</div><span class="sched-pill ${x.games >= 2 ? "dgr" : x.games === 0 ? "bye" : "sgl"}">${x.games >= 2 ? "2G" : x.games === 0 ? "B" : "1"}</span></div>`).join("")}
-            </div>
+            <div class="insp-sec-k"><span>${esc(team ? team.name : p.team)} by round</span></div>
+            <div class="insp-sched">${allRounds.map((x) => `<div><div class="r">R${x.round}</div><div class="n5"><span class="${x.games >= 2 ? "dgr" : x.games === 0 ? "bye" : "sgl"}">${x.games >= 2 ? x.games : x.games === 0 ? "B" : "1"}</span></div></div>`).join("")}</div>
           </div>
-        </div>
-      `;
+        </div>`;
       drawer.classList.add("open");
-      document.getElementById("inspCloseBtn").addEventListener("click", () => { state.inspectorId = null; drawer.classList.remove("open"); renderMarket(); });
+      document.getElementById("inspCloseBtn").addEventListener("click", closeInspector);
       document.getElementById("inspSqBtn").addEventListener("click", () => {
         if (inSq) removePlayerFromSquad(p.id); else addPlayerToSquad(p.id);
         openInspector(p.id);
       });
       document.getElementById("inspWatchBtn").addEventListener("click", () => {
-        if (state.watchIds[p.id]) delete state.watchIds[p.id]; else state.watchIds[p.id] = true;
-        saveState();
-        renderAll();
+        toggleWatch(p.id);
         openInspector(p.id);
       });
+      if (state.nav === "market") document.querySelectorAll("#mktBody tr[data-pid]").forEach((tr) => tr.classList.toggle("row-sel", Number(tr.dataset.pid) === pid));
     }
 
     function renderAll() {
       if (!data) return;
-      renderSidebar();
-      document.getElementById("marketView").style.display = state.nav === "market" ? "flex" : "none";
+      document.body.dataset.nav = state.nav;
+      renderChrome();
+      document.getElementById("marketView").style.display = state.nav === "market" ? "block" : "none";
       document.getElementById("scheduleViewRoot").style.display = state.nav === "schedule" ? "block" : "none";
       document.getElementById("squadViewRoot").style.display = state.nav === "squad" ? "block" : "none";
       document.getElementById("liveViewRoot").style.display = state.nav === "live" ? "block" : "none";
@@ -1230,34 +1185,36 @@
       if (state.nav === "schedule") window.SCLabSchedule.render();
       if (state.nav === "squad") window.SCLabSquad.render();
       if (state.nav === "live" && window.SCLabLive) window.SCLabLive.render();
+      paintSurfaces();
     }
 
-    // Tooltip hover handling
+    // tooltips (mouse only)
     const tipPop = document.getElementById("tipPop");
     document.addEventListener("mouseover", (e) => {
-      const t = e.target.closest("[data-tip]");
+      const t = e.target.closest && e.target.closest("[data-tip]");
       if (!t) { tipPop.style.display = "none"; return; }
       tipPop.innerHTML = t.dataset.tip;
       tipPop.style.display = "block";
       const r = t.getBoundingClientRect();
-      tipPop.style.left = `${Math.min(window.innerWidth - 270, Math.max(8, r.left))}px`;
-      tipPop.style.top = `${Math.min(window.innerHeight - 120, r.bottom + 6)}px`;
+      tipPop.style.left = `${Math.min(window.innerWidth - 290, Math.max(8, r.left))}px`;
+      tipPop.style.top = `${Math.min(window.innerHeight - 130, r.bottom + 6)}px`;
     });
     document.addEventListener("mouseout", (e) => {
       if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest("[data-tip]")) tipPop.style.display = "none";
     });
 
-    // Global UI bindings
-    document.querySelectorAll("[data-nav]").forEach((b) => {
-      b.addEventListener("click", () => {
+    // navigation
+    // tabs and the lockup only: <body> also carries data-nav (for the Live horizon) and must not get this handler
+    document.querySelectorAll("a[data-nav], button[data-nav]").forEach((b) => {
+      b.addEventListener("click", (e) => {
+        e.preventDefault();
         if (b.dataset.nav === "market") { state.view = "all"; state.club = null; }
         setNav(b.dataset.nav);
       });
     });
     document.querySelectorAll("[data-view]").forEach((b) => {
       b.addEventListener("click", () => {
-        state.view = b.dataset.view;
-        state.club = null;
+        state.view = state.view === b.dataset.view ? "all" : b.dataset.view;
         setNav("market");
       });
     });
@@ -1268,10 +1225,8 @@
         renderMarket();
       });
     });
-    document.getElementById("mktSearch").addEventListener("input", (e) => {
-      state.search = e.target.value;
-      renderMarket();
-    });
+    const searchInp = document.getElementById("mktSearch");
+    searchInp.addEventListener("input", (e) => { state.search = e.target.value; renderMarket(); });
     document.querySelectorAll(".mkt-table thead th[data-sort]").forEach((th) => {
       th.addEventListener("click", () => {
         const col = th.dataset.sort;
@@ -1281,23 +1236,37 @@
       });
     });
 
-    // Settings modal & availability toggle
-    const openSettings = () => { document.getElementById("settingsModal").style.display = "flex"; };
-    const closeSettings = () => { document.getElementById("settingsModal").style.display = "none"; };
+    // club picker
+    document.getElementById("clubBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      setClubMenu(!document.getElementById("clubMenu").classList.contains("open"));
+    });
+    document.getElementById("clubMenu").addEventListener("click", (e) => {
+      const o = e.target.closest("[data-club]");
+      if (!o) return;
+      state.club = o.dataset.club || null;
+      setClubMenu(false);
+      setNav("market");
+    });
+    document.addEventListener("click", (e) => { if (!e.target.closest("#clubPick")) setClubMenu(false); });
+
+    // settings
+    const settingsEl = document.getElementById("settingsModal");
+    const openSettings = () => { settingsEl.style.display = "flex"; };
+    const closeSettings = () => { settingsEl.style.display = "none"; };
     document.getElementById("openSettingsBtn").addEventListener("click", openSettings);
-    const mobTopSet = document.getElementById("mobTopSettingsBtn");
-    if (mobTopSet) mobTopSet.addEventListener("click", openSettings);
     document.getElementById("closeSettingsBtn").addEventListener("click", closeSettings);
+    settingsEl.addEventListener("click", (e) => { if (e.target === settingsEl) closeSettings(); });
     document.getElementById("hideUnavailBtn").addEventListener("click", () => {
       state.hideUnavail = !state.hideUnavail;
       renderAll();
     });
-    document.getElementById("settingsModal").addEventListener("click", (e) => { if (e.target.id === "settingsModal") closeSettings(); });
     document.querySelectorAll("[data-theme-pick]").forEach((b) => {
       b.addEventListener("click", () => {
         state.theme = b.dataset.themePick;
         saveState();
         applyTheme();
+        if (state.nav === "live" && window.SCLabLive) window.SCLabLive.render();
       });
     });
     document.getElementById("resetAllBtn").addEventListener("click", () => {
@@ -1306,13 +1275,22 @@
       saveState();
       closeSettings();
       renderAll();
-      showToast("Squad & Watchlist reset");
+      showToast("Squad and watchlist reset");
     });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeSettings();
-        if (state.inspectorId) { state.inspectorId = null; document.getElementById("inspectorDrawer").classList.remove("open"); renderMarket(); }
+        setClubMenu(false);
+        if (state.inspectorId) closeInspector();
+        return;
+      }
+      const typing = e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.isContentEditable);
+      if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        if (state.nav !== "market") setNav("market");
+        searchInp.focus();
+        searchInp.select();
       }
     });
 
@@ -1320,13 +1298,17 @@
       get data() { return data; },
       state,
       esc,
+      ic,
       fmtPrice,
       fmtCash,
       showToast,
       teamBadgeHtml,
+      teamLogo,
       openInspector,
       saveState,
       renderAll,
+      paintSurfaces,
+      lockText,
       getAllPlayers: () => computed,
       getSquadPlayers,
       addPlayerToSquad,
@@ -1336,12 +1318,14 @@
 
     function applyHashNav() {
       const h = (location.hash || "").replace(/^#/, "");
-      if (h === "schedule" || h === "squad" || h === "market" || h === "live") state.nav = h;
+      if (h === "schedule" || h === "planner") state.nav = "schedule";
+      else if (h === "squad" || h === "market" || h === "live") state.nav = h;
     }
 
     loadState();
     applyTheme();
     applyHashNav();
+    document.body.dataset.nav = state.nav;
     window.addEventListener("hashchange", () => {
       applyHashNav();
       if (window.SCLabShare) window.SCLabShare.checkPendingImport();
@@ -1353,14 +1337,22 @@
       .then((json) => {
         data = json;
         if (data.pricing && data.pricing.K) document.getElementById("settingsMagicK").textContent = `K ${data.pricing.K}`;
-        if (data.pricing && data.pricing.calibrated_on) document.getElementById("settingsPricingNote").textContent = data.pricing.calibrated_on;
+        if (data.pricing && data.pricing.calibrated_on) document.getElementById("settingsPricingNote").textContent = String(data.pricing.calibrated_on).replace(/\s*·\s*/g, ", ").replace(/\s*—\s*/g, ", ");
         computePlayers();
         renderAll();
         if (window.SCLabShare) window.SCLabShare.checkPendingImport();
+        // Last 10 sparklines load in the background; the table works without them
+        if (G) G.loadHistory("model/bbl_player_history.json").then(() => {
+          if (state.nav === "market") renderMarket();
+          if (state.inspectorId) openInspector(state.inspectorId);
+        });
       })
       .catch((err) => {
-        document.getElementById("mktBody").innerHTML = `<tr><td colspan="9" style="text-align:center;padding:30px;">Could not load bbl_data.json (${esc(err.message)})</td></tr>`;
+        document.getElementById("mktBody").innerHTML = `<tr class="mkt-empty"><td colspan="10">Could not load the player data (${esc(err.message)}).</td></tr>`;
       });
+
+    // keep the lockout countdown fresh
+    setInterval(() => { if (data) { const lt = lockText(); document.getElementById("lockLabel").textContent = lt.label; document.getElementById("lockCountdown").textContent = lt.value; } }, 60000);
 
     if ("serviceWorker" in navigator && (location.protocol === "https:" && !/localhost|127\.0\.0\.1/.test(location.hostname) || /[?&]sw=1/.test(location.search))) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});

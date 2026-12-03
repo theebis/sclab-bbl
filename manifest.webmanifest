@@ -1,9 +1,9 @@
 {
-  "name": "SCLab BBL",
-  "short_name": "SCLab BBL",
-  "description": "BBL|16 SuperCoach breakevens, DGR/Bye planner, 17-player squad builder & VC loophole helper.",
+  "name": "SC Lab BBL|16",
+  "short_name": "SC Lab",
+  "description": "SuperCoach BBL|16 breakevens, captain odds, doubles and bye planner, squad builder and live scores.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0A0A0B",
-  "theme_color": "#0A0A0B"
+  "background_color": "#0B0E1C",
+  "theme_color": "#0B0E1C"
 }

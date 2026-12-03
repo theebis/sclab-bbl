@@ -1,4 +1,4 @@
-/* SCLab BBL — Send to Phone QR & Squad Share Link (#s=...) (share_bbl.js)
+/* SC Lab BBL: Send to phone (QR code) and squad share link #s=... (share_bbl.js)
    Pure URL hash sharing (zero server uploads); loads qrcode-generator from jsDelivr on first open. */
 (function () {
   "use strict";
@@ -13,7 +13,7 @@
       const s = document.createElement("script");
       s.src = QR_CDN;
       s.onload = () => (window.qrcode ? resolve(window.qrcode) : reject(new Error("QR unavailable")));
-      s.onerror = () => reject(new Error("Offline — copy link instead"));
+      s.onerror = () => reject(new Error("Offline. Copy the link instead."));
       document.head.appendChild(s);
     });
     return qrLoading;
@@ -68,20 +68,24 @@
     back = document.createElement("div");
     back.id = "sclabShareBack";
     back.className = "modal-back";
+    back.setAttribute("role", "dialog");
+    back.setAttribute("aria-modal", "true");
+    const ic = window.SCLAB.ic || (() => "");
     back.innerHTML = `
-      <div class="modal-card" style="max-width:410px;">
-        <div class="sq-modal-head">
+      <div class="modal-card" style="max-width:420px;">
+        <div class="modal-head">
           <div>
-            <div class="sq-modal-title">Send Squad to Phone</div>
-            <div class="sq-modal-sub">${sq.length}/17 players encoded directly in the link (nothing uploaded)</div>
+            <div class="modal-title">Send to phone</div>
+            <div class="modal-sub">${sq.length} of 17 players, carried in the link itself. Nothing is uploaded.</div>
           </div>
-          <button type="button" class="ghost-btn sm" id="shCloseBtn">Close</button>
+          <button type="button" class="icon-btn" id="shCloseBtn" aria-label="Close">${ic("x")}</button>
         </div>
-        <div style="padding:18px 16px;display:flex;flex-direction:column;align-items:center;gap:14px;">
-          <div id="shQrBox" style="width:196px;height:196px;background:#ffffff;border-radius:12px;padding:10px;display:grid;place-items:center;color:#111;font-size:12px;">Loading QR...</div>
-          <div style="width:100%;display:flex;gap:6px;">
-            <input type="text" id="shLinkInp" readonly value="${esc(url)}" style="flex:1;padding:7px 9px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg-surface);font-size:11.5px;font-family:var(--mono);" />
-            <button type="button" class="primary-btn sm" id="shCopyBtn">Copy</button>
+        <div style="padding:24px;display:flex;flex-direction:column;align-items:center;gap:18px;">
+          <div id="shQrBox" style="width:212px;height:212px;background:#ffffff;border-radius:4px;padding:12px;display:grid;place-items:center;color:#141519;font:400 13px var(--ui);">Making the QR code</div>
+          <div style="font:400 13px/1.4 var(--ui);color:var(--ink-3);text-align:center;">Scan with your phone camera, or copy the link.</div>
+          <div style="width:100%;display:flex;gap:8px;">
+            <input type="text" id="shLinkInp" readonly value="${esc(url)}" aria-label="Squad link" style="flex:1;min-width:0;padding:9px 11px;border:1px solid var(--line-2);background:var(--field);color:var(--ink-2);font:400 12.5px var(--num);outline:none;" />
+            <button type="button" class="btn primary sm" id="shCopyBtn">Copy</button>
           </div>
         </div>
       </div>
@@ -95,8 +99,8 @@
       const inp = document.getElementById("shLinkInp");
       const btn = document.getElementById("shCopyBtn");
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(inp.value).then(() => { btn.textContent = "Copied!"; setTimeout(() => { btn.textContent = "Copy"; }, 1600); });
-      } else { inp.select(); document.execCommand("copy"); btn.textContent = "Copied!"; }
+        navigator.clipboard.writeText(inp.value).then(() => { btn.textContent = "Copied"; setTimeout(() => { btn.textContent = "Copy"; }, 1600); });
+      } else { inp.select(); document.execCommand("copy"); btn.textContent = "Copied"; }
     });
 
     loadQrLib().then((qrcode) => {
@@ -129,22 +133,23 @@
     back = document.createElement("div");
     back.id = "sclabImportBack";
     back.className = "modal-back";
+    back.setAttribute("role", "dialog");
+    back.setAttribute("aria-modal", "true");
     back.innerHTML = `
-      <div class="modal-card" style="max-width:420px;">
-        <div class="sq-modal-head">
+      <div class="modal-card" style="max-width:440px;">
+        <div class="modal-head">
           <div>
-            <div class="sq-modal-title">Load Shared BBL|16 Squad?</div>
-            <div class="sq-modal-sub">${players.length} players from link · replaces your current saved squad on this device</div>
+            <div class="modal-title">Load this squad?</div>
+            <div class="modal-sub">${players.length} players from the link. This replaces the squad saved on this device.</div>
           </div>
-          <button type="button" class="ghost-btn sm" id="impCancelBtn">Cancel</button>
         </div>
-        <div style="padding:14px 16px;display:flex;flex-direction:column;gap:12px;">
-          <div style="font-size:12px;color:var(--text-secondary);line-height:1.5;">
-            ${players.slice(0, 8).map((p) => esc(p.name)).join(", ")}${players.length > 8 ? ` + ${players.length - 8} more` : ""}
+        <div style="padding:18px 24px 22px;display:flex;flex-direction:column;gap:18px;">
+          <div style="font:400 14px/1.55 var(--ui);color:var(--ink-2);">
+            ${players.slice(0, 8).map((p) => esc(p.name)).join(", ")}${players.length > 8 ? ` and ${players.length - 8} more` : ""}
           </div>
           <div style="display:flex;justify-content:flex-end;gap:8px;">
-            <button type="button" class="ghost-btn" id="impNoBtn">Keep mine</button>
-            <button type="button" class="primary-btn" id="impYesBtn">Load Squad (${players.length})</button>
+            <button type="button" class="btn" id="impNoBtn">Keep mine</button>
+            <button type="button" class="btn primary" id="impYesBtn">Load ${players.length} players</button>
           </div>
         </div>
       </div>
@@ -152,7 +157,7 @@
     document.body.appendChild(back);
 
     const dismiss = () => { clearShareHash(); back.remove(); };
-    document.getElementById("impCancelBtn").addEventListener("click", dismiss);
+    back.addEventListener("click", (e) => { if (e.target === back) dismiss(); });
     document.getElementById("impNoBtn").addEventListener("click", dismiss);
     document.getElementById("impYesBtn").addEventListener("click", () => {
       const idsObj = {};

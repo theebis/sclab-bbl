@@ -5,7 +5,7 @@
  *
  *   core (also runs in Node for tests): parseSummary(espnSummary) -> match with per-player stat lines,
  *     scorePlayer(line), matchPlayers(parsed, scPlayers, teams) -> {espnAthleteId: scPlayerId}.
- *   UI: render() into #liveViewRoot: round match ticker, Live My Squad (best 11 of 12 + captain x2,
+ *   UI: render() into #liveViewRoot: round match strip, your squad live (best 11 of 12 + captain x2,
  *     VC x2 if the captain doesn't play), scorecard + SuperCoach breakdown.
  *
  * Network rules: nothing is fetched for a match before its start time (so zero requests and zero
@@ -444,7 +444,7 @@
     const fx = await r.json();
     const parsed = parseSummary(fx.summary, fx.pbp);
     parsed.state = "in";
-    parsed.detail = "Demo · replay";
+    parsed.detail = "Demo replay";
     parsed.demo = true;
     matches[`demo-${DEMO_EVENT}`] = parsed;
     demoFixture = {
@@ -543,134 +543,146 @@
     if (l.runouts) f.push(`${l.runouts} ro`);
     if (l.stumpings) f.push(`${l.stumpings} st`);
     if (f.length) out.push(f.join(" "));
-    return out.join(" · ") || "in the XI";
+    return out.join(" ") || "in the XI";
   }
 
-  // ---------------- CSS (scoped, tokens only)
+  // ---------------- CSS (scoped, brand tokens only)
   function injectCss() {
     if (document.getElementById("sclabLiveCss")) return;
     const st = document.createElement("style");
     st.id = "sclabLiveCss";
     st.textContent = `
-.slv .slv-status { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-card); font-size: 12px; color: var(--text-secondary); white-space: nowrap; }
-.slv .slv-status b { color: var(--text-primary); font-weight: 600; }
-.slv-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--neg); flex-shrink: 0; box-shadow: 0 0 0 0 var(--neg-bg); animation: slvPulse 1.6s ease-out infinite; }
-.slv-dot.idle { background: var(--text-tertiary); animation: none; }
-@keyframes slvPulse { 0% { box-shadow: 0 0 0 0 var(--neg-bg); } 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
-@media (prefers-reduced-motion: reduce) { .slv-dot { animation: none; } }
-.slv-demo { display: flex; align-items: center; gap: 10px; padding: 9px 13px; border-radius: 10px; background: var(--warn-bg); color: var(--text-primary); font-size: 12px; border: 1px solid var(--border); }
-.slv-demo b { color: var(--warn); }
-.slv-ticker { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x proximity; scrollbar-width: thin; }
-.slv-fx { flex: 0 0 auto; width: 196px; scroll-snap-align: start; text-align: left; background: var(--bg-card); border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; transition: border-color .15s ease, background-color .15s ease, transform .12s ease; }
-.slv-fx:hover { border-color: var(--text-tertiary); }
-.slv-fx:active { transform: scale(.98); }
-.slv-fx.sel { border-color: var(--accent); background: var(--accent-soft); }
-.slv-fx:focus-visible, .slv-tab:focus-visible, .slv-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.slv-fx-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 10.5px; color: var(--text-tertiary); }
-.slv-pill { display: inline-flex; align-items: center; gap: 5px; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: .04em; font-family: var(--sans); white-space: nowrap; }
-.slv-pill.live { background: var(--neg-bg); color: var(--neg); }
-.slv-pill.final { background: var(--bg-elev); color: var(--text-secondary); }
-.slv-pill.pre { background: var(--accent-soft); color: var(--accent-ink); }
-.slv-pill.yours { background: var(--accent-soft); color: var(--accent-ink); }
-.slv-pill.out { background: var(--neg-bg); color: var(--neg); }
-.slv-pill.warn { background: var(--warn-bg); color: var(--warn); }
-.slv-fx-team { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--text-primary); }
-.slv-fx-team.dim { color: var(--text-secondary); font-weight: 500; }
-.slv-fx-team .slv-sc { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 12px; }
-.slv-fx-team .slv-sc small { color: var(--text-tertiary); font-size: 10.5px; margin-left: 3px; }
-.slv-fx-foot { font-size: 10.5px; color: var(--text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slv { gap: 26px; }
+.slv-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.slv-status { display: inline-flex; align-items: center; gap: 9px; font: 500 14px/1 var(--ui); color: var(--ink-2); white-space: nowrap; padding-bottom: 4px; }
+.slv-status b { color: var(--down); font-weight: 600; }
+.slv-status b.idle { color: var(--ink); font-weight: 500; }
+.slv-status .num { color: var(--ink); }
+.slv-demo { display: flex; align-items: center; gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font: 400 14px/1.4 var(--ui); color: var(--ink-2); }
+.slv-demo b { font: 600 11px/1 var(--ui); letter-spacing: 0.07em; text-transform: uppercase; color: var(--brand-ink); white-space: nowrap; }
+.slv-demo .btn { margin-left: auto; }
+.slv-ticker { display: flex; overflow-x: auto; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); scrollbar-width: none; scroll-snap-type: x proximity; }
+.slv-ticker::-webkit-scrollbar { display: none; }
+.slv-fx { flex: 1 1 0; min-width: 172px; scroll-snap-align: start; text-align: left; padding: 15px 18px 16px; display: flex; flex-direction: column; gap: 9px; position: relative; transition: background-color 120ms ease; }
+.slv-fx:first-child { padding-left: 4px; }
+.slv-fx + .slv-fx { border-left: 1px solid var(--line); }
+.slv-fx:hover { background: var(--hov); }
+.slv-fx.sel { background: var(--sel); }
+.slv-fx.sel::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1.5px; background: var(--brand-ink); }
+.slv-fx-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font: 400 12.5px/1 var(--ui); color: var(--ink-3); white-space: nowrap; }
+.slv-state { display: inline-flex; align-items: center; gap: 6px; font: 400 12.5px/1 var(--ui); color: var(--ink-2); white-space: nowrap; }
+.slv-state.live { font: 600 11px/1 var(--ui); letter-spacing: 0.07em; text-transform: uppercase; color: var(--down); }
+.slv-state.final { color: var(--ink-2); }
+.slv-mine-t { display: inline-flex; align-items: center; gap: 5px; font: 400 12.5px/1 var(--num); color: var(--ink-3); }
+.slv-mine-t svg.ic { width: 12px; height: 12px; color: var(--brand-ink); }
+.slv-fx-team { display: flex; align-items: center; justify-content: space-between; gap: 8px; font: 500 14px/1 var(--ui); color: var(--ink); white-space: nowrap; }
+.slv-fx-team.dim { color: var(--ink-2); }
+.slv-fx-team .slv-sc { font: 400 15.5px/1 var(--num); flex-shrink: 0; }
+.slv-fx-team .slv-sc small { font: 400 12px var(--num); color: var(--ink-3); margin-left: 3px; }
+.slv-fx-foot { font: 400 12.5px/1.2 var(--ui); color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .slv-logo { width: 18px; height: 18px; object-fit: contain; flex-shrink: 0; }
-.slv-tname { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
-.slv-grid { display: grid; grid-template-columns: minmax(360px, 430px) minmax(0, 1fr); gap: 16px; align-items: start; }
-@media (max-width: 1100px) { .slv-grid { grid-template-columns: 1fr; } }
-.slv-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; min-width: 0; }
-.slv-card-head { padding: 13px 15px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-.slv-card-title { font-weight: 700; font-size: 13.5px; color: var(--text-primary); }
-.slv-card-note { font-size: 11.5px; color: var(--text-tertiary); margin-top: 2px; }
-.slv-total { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--border); }
-.slv-total > div { padding: 12px 15px; display: flex; flex-direction: column; gap: 2px; }
-.slv-total > div + div { border-left: 1px solid var(--border); }
-.slv-total .k { font-size: 10.5px; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
-.slv-total .v { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 22px; font-weight: 700; color: var(--text-primary); letter-spacing: -.02em; }
-.slv-total .v.sm { font-size: 15px; padding-top: 5px; }
-.slv-sec { padding: 8px 15px 6px; font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; color: var(--text-tertiary); background: var(--bg-surface); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; }
-.slv-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 15px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background-color .12s ease; }
-.slv-row:hover { background: var(--bg-elev); }
-.slv-row:last-child { border-bottom: none; }
-.slv-row.dropped, .slv-row.bench { opacity: .62; }
-.slv-row.dropped:hover, .slv-row.bench:hover { opacity: 1; }
-.slv-name { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 12.5px; color: var(--text-primary); min-width: 0; }
-.slv-name span.n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.slv-cap { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 5px; font-size: 9.5px; font-weight: 800; background: var(--accent); color: #fff; flex-shrink: 0; }
-.slv-cap.vc { background: var(--bg-elev); color: var(--accent-ink); border: 1px solid var(--accent); }
-.slv-sub { font-size: 11px; color: var(--text-secondary); margin-top: 3px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-.slv-sub .m { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.slv-tname { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.slv-livebat { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--up); margin-left: 2px; flex-shrink: 0; }
+.slv-grid { display: grid; grid-template-columns: 392px minmax(0, 1fr); gap: 56px; align-items: start; }
+.slv-card { min-width: 0; }
+.slv-card-head { padding: 0 0 14px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.slv-card-title { font: 400 24px/1.1 var(--serif); letter-spacing: -0.022em; color: var(--ink); }
+.slv-card-note { font: 400 13.5px/1.3 var(--ui); color: var(--ink-3); margin-top: 7px; }
+.slv-total { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+.slv-total > div { padding: 18px 0 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.slv-total > div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+.slv-total .k { font: 500 13px/1 var(--ui); color: var(--ink-3); white-space: nowrap; }
+.slv-total .v { font: 400 44px/1 var(--num); letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; }
+.slv-total .v.sm { font-size: 30px; padding-top: 14px; color: var(--ink-2); }
+.slv-sec { font: 500 13px/1 var(--ui); color: var(--ink-3); padding: 18px 0 10px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; }
+.slv-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); cursor: pointer; transition: background-color 90ms ease; }
+.slv-row:hover { background: var(--hov); }
+.slv-row.dropped .slv-name, .slv-row.bench .slv-name, .slv-row.dropped .big, .slv-row.bench .big { color: var(--ink-2); }
+.slv-name { display: flex; align-items: center; gap: 9px; font: 500 15px/1.2 var(--ui); color: var(--ink); min-width: 0; }
+.slv-name .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slv-name .t-badge { min-width: 0; font-size: 12px; gap: 6px; color: var(--ink-3); }
+.slv-name .t-logo { width: 16px; height: 16px; }
+.slv-cap { font: 400 17px/1 var(--serif); color: var(--brand-ink); flex-shrink: 0; }
+.slv-cap.vc { color: var(--ink-2); }
+.slv-sub { display: flex; align-items: center; gap: 0 9px; flex-wrap: wrap; font: 400 12.5px/1.3 var(--ui); color: var(--ink-3); margin-top: 5px; }
+.slv-sub .m { font-family: var(--num); }
+.slv-sub .live-dot { width: 5px; height: 5px; }
 .slv-pts { text-align: right; }
-.slv-pts .big { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 17px; font-weight: 700; color: var(--text-primary); }
-.slv-pts .big.wait { color: var(--text-tertiary); font-weight: 500; }
-.slv-pts .hd { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 11px; color: var(--text-tertiary); margin-top: 1px; white-space: nowrap; }
-.slv-up { color: var(--pos); } .slv-down { color: var(--neg); }
-.slv-x2 { font-size: 10px; color: var(--accent-ink); font-weight: 700; margin-left: 3px; }
-.slv-empty { padding: 26px 18px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--text-secondary); font-size: 12.5px; }
-.slv-empty b { color: var(--text-primary); font-size: 14px; }
-.slv-btn { padding: 7px 13px; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 600; font-size: 12px; border: 1px solid var(--accent); transition: transform .12s ease, opacity .12s ease; }
-.slv-btn:hover { opacity: .92; } .slv-btn:active { transform: scale(.97); }
-.slv-btn.ghost { background: var(--bg-card); color: var(--text-primary); border-color: var(--border); }
-.slv-match { padding: 14px 15px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: center; border-bottom: 1px solid var(--border); }
-.slv-mteam { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.slv-pts .big { font: 400 26px/1 var(--num); letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
+.slv-pts .big.wait { color: var(--ink-3); }
+.slv-pts .hd { font: 400 13px/1 var(--num); color: var(--ink-3); margin-top: 6px; white-space: nowrap; }
+.slv-x2 { font: 400 13px var(--num); color: var(--brand-ink); margin-left: 4px; }
+.slv-up { color: var(--up); } .slv-down { color: var(--down); }
+.slv-empty { padding: 28px 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; font: 400 14px/1.5 var(--ui); color: var(--ink-2); }
+.slv-empty b { font: 400 22px/1.1 var(--serif); color: var(--ink); }
+.slv-empty .acts { display: flex; gap: 8px; }
+.slv-match { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 24px; align-items: end; padding: 4px 0 22px; border-bottom: 1px solid var(--line); }
+.slv-mteam { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .slv-mteam.r { align-items: flex-end; text-align: right; }
-.slv-mteam .nm { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13.5px; color: var(--text-primary); min-width: 0; }
-.slv-mteam .nm img { width: 26px; height: 26px; object-fit: contain; }
-.slv-mteam .scr { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 22px; font-weight: 700; color: var(--text-primary); letter-spacing: -.02em; }
-.slv-mteam .scr small { font-size: 12px; color: var(--text-tertiary); font-weight: 500; margin-left: 4px; }
-.slv-mteam .scr.dim { color: var(--text-tertiary); }
-.slv-mid { text-align: center; font-size: 11px; color: var(--text-tertiary); display: flex; flex-direction: column; gap: 5px; align-items: center; max-width: 220px; }
-.slv-result { padding: 9px 15px; font-size: 12px; color: var(--text-secondary); border-bottom: 1px solid var(--border); background: var(--bg-surface); }
-.slv-tabs { display: flex; gap: 2px; padding: 2px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; }
-.slv-tab { padding: 5px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 600; color: var(--text-secondary); display: inline-flex; gap: 6px; align-items: center; transition: background-color .12s ease, color .12s ease; }
-.slv-tab.on { background: var(--bg-card); color: var(--text-primary); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
-.slv-tabs-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 15px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.slv-mteam .nm { display: inline-flex; align-items: center; gap: 12px; font: 400 26px/1.1 var(--serif); letter-spacing: -0.022em; color: var(--ink); min-width: 0; }
+.slv-mteam .nm img { width: 30px; height: 30px; object-fit: contain; }
+.slv-mteam .scr { font: 400 60px/0.9 var(--num); letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; }
+.slv-mteam .scr small { font: 400 16px var(--num); color: var(--ink-3); letter-spacing: 0; margin-left: 8px; }
+.slv-mteam .scr.dim { color: var(--ink-3); }
+.slv-mteam.trail .scr { color: var(--ink-2); }
+.slv-mid { display: flex; flex-direction: column; align-items: center; gap: 9px; padding-bottom: 8px; text-align: center; font: 400 13.5px/1.2 var(--ui); color: var(--ink-3); max-width: 220px; }
+.slv-result { font: 400 14.5px/1.4 var(--ui); color: var(--ink); padding: 13px 0; border-bottom: 1px solid var(--line); }
+.slv-tabs-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; padding: 24px 0 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.slv-tabs { display: inline-flex; border: 1px solid var(--line); overflow: hidden; }
+.slv-tab { display: inline-flex; align-items: center; gap: 9px; padding: 9px 15px; font: 500 13.5px/1 var(--ui); color: var(--ink-2); transition: color 120ms ease, background-color 120ms ease; }
+.slv-tab + .slv-tab { border-left: 1px solid var(--line); }
+.slv-tab:hover { color: var(--ink); }
+.slv-tab.on { background: var(--raise); color: var(--ink); }
+.slv-tab .num { color: var(--ink-3); }
+.slv-tab.on .num { color: var(--ink-2); }
 .slv-tablewrap { overflow-x: auto; }
-.slv-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-.slv-table th { text-align: right; font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-tertiary); font-weight: 600; padding: 7px 9px; border-bottom: 1px solid var(--border); white-space: nowrap; background: var(--bg-surface); }
-.slv-table th:first-child, .slv-table td:first-child { text-align: left; padding-left: 15px; }
-.slv-table th:last-child, .slv-table td:last-child { padding-right: 15px; }
-.slv-table td { padding: 8px 9px; border-bottom: 1px solid var(--border); text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--text-secondary); white-space: nowrap; }
-.slv-table td.pl { font-family: var(--sans); color: var(--text-primary); min-width: 150px; white-space: normal; }
-.slv-table td.pl .nm { font-weight: 600; display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-.slv-table td.pl .ds { font-size: 10.5px; color: var(--text-tertiary); margin-top: 2px; }
-.slv-table td.sc { color: var(--text-primary); font-weight: 800; font-size: 13px; }
-.slv-table td.z { color: var(--text-tertiary); }
-.slv-table tr.yours td { background: var(--accent-soft); }
-.slv-table tr.yours td.sc { color: var(--accent-ink); }
+.slv-table { width: 100%; border-collapse: collapse; }
+.slv-table th { text-align: right; font: 500 13px/1 var(--ui); color: var(--ink-3); padding: 14px 12px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.slv-table th:first-child, .slv-table td:first-child { text-align: left; padding-left: 12px; }
+.slv-table th:last-child, .slv-table td:last-child { padding-right: 12px; }
+.slv-table td { padding: 13px 12px; border-bottom: 1px solid var(--line); text-align: right; font: 400 15px/1.2 var(--num); color: var(--ink-2); white-space: nowrap; }
+.slv-table td.pl { font-family: var(--ui); min-width: 170px; white-space: normal; }
+.slv-table td.pl .nm { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; font: 500 15px/1.2 var(--ui); color: var(--ink-2); }
+.slv-table tr.yours td.pl .nm { color: var(--ink); }
+.slv-table td.pl .nm .tag { font-weight: 400; color: var(--ink-3); }
+.slv-table td.pl .ds { font: 400 12.5px/1.2 var(--ui); color: var(--ink-3); margin-top: 4px; }
+.slv-table td.sc { font: 400 21px/1 var(--num); color: var(--ink); }
+.slv-table td.z { color: var(--dimline); }
+.slv-table tr.yours td { background: var(--mine); }
 .slv-table tr[data-pid] { cursor: pointer; }
-.slv-table tr[data-pid]:hover td { background: var(--bg-elev); }
-.slv-table tr.yours[data-pid]:hover td { background: var(--accent-soft); }
-.slv-table tfoot td { font-size: 11px; color: var(--text-tertiary); font-family: var(--sans); white-space: normal; text-align: left; }
-.slv-livebat { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--pos); margin-left: 2px; }
-.slv-pre { padding: 18px 15px; display: flex; flex-direction: column; gap: 12px; font-size: 12.5px; color: var(--text-secondary); }
-.slv-pre .cd { font-family: var(--mono); font-size: 26px; font-weight: 700; color: var(--text-primary); letter-spacing: -.02em; }
-.slv-mini { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.slv-table tr[data-pid]:hover td { background: var(--hov); }
+.slv-table tr.yours[data-pid]:hover td { background: var(--mine-2); }
+.slv-table svg.mine { width: 13px; height: 13px; color: var(--brand-ink); }
+.slv-pre { padding: 22px 0; display: flex; flex-direction: column; gap: 14px; font: 400 14px/1.5 var(--ui); color: var(--ink-2); }
+.slv-pre .cd { font: 400 44px/1 var(--num); letter-spacing: -0.03em; color: var(--ink); }
+.slv-pre .when { margin-top: 8px; color: var(--ink-3); }
 .slv-mini .slv-row { cursor: pointer; }
-.slv-err { padding: 10px 15px; font-size: 11.5px; color: var(--warn); background: var(--warn-bg); border-bottom: 1px solid var(--border); }
+.slv-err { padding: 12px 0; font: 400 13.5px/1.4 var(--ui); color: var(--down); border-bottom: 1px solid var(--line); }
+.slv-row:focus-visible, .slv-fx:focus-visible, .slv-tab:focus-visible { outline: 1.5px solid var(--brand-ink); outline-offset: -1.5px; }
+@media (max-width: 1100px) { .slv-grid { grid-template-columns: 1fr; gap: 44px; } }
 @media (max-width: 760px) {
-  .slv-fx { width: 168px; padding: 9px 10px; }
-  .slv-total .v { font-size: 19px; }
-  .slv-total > div { padding: 10px 11px; }
-  .slv-row { padding: 9px 12px; }
+  .slv-fx { min-width: 178px; padding: 12px 14px; }
+  .slv-total .v { font-size: 32px; }
+  .slv-total .v.sm { font-size: 22px; padding-top: 10px; }
+  .slv-total > div + div { padding-left: 12px; }
   .slv-hide-sm { display: none; }
-  .slv-table td.pl { min-width: 118px; }
-  .slv-match { padding: 12px; gap: 8px; }
-  .slv-mteam .scr { font-size: 18px; }
-  .slv-mteam .nm { font-size: 12.5px; }
+  .slv-table td.pl { min-width: 128px; }
+  .slv-table td.sc { font-size: 18px; }
+  .slv-match { gap: 10px; }
+  .slv-mteam .nm { font-size: 17px; gap: 8px; }
   .slv-mteam .nm img { width: 22px; height: 22px; }
-  .slv-mid { max-width: 110px; }
+  .slv-mteam .scr { font-size: 34px; }
+  .slv-mteam .scr small { display: block; margin: 6px 0 0; font-size: 12.5px; }
+  .slv-mid { max-width: 90px; font-size: 12px; }
+  .slv-demo { flex-wrap: wrap; gap: 8px 14px; }
+  .slv-demo .btn { margin-left: 0; }
 }
 `;
     document.head.appendChild(st);
   }
 
   // ---------------- pieces
+  const icon = (n, cls) => (S() && S().ic ? S().ic(n, cls) : "");
   function teamLogo(data, code, cls) {
     const t = data.teams && data.teams[code];
     const logo = t && t.espn && t.espn.logo;
@@ -689,10 +701,10 @@
     const w = inn.wickets >= 10 ? "" : `/${inn.wickets}`;
     return `${inn.runs}${w}<small>(${esc(inn.overs)})</small>`;
   }
-  function pillFor(f, st) {
-    if (st === "in") return `<span class="slv-pill live"><span class="slv-dot"></span>LIVE</span>`;
-    if (st === "post") return `<span class="slv-pill final">FINAL</span>`;
-    return `<span class="slv-pill pre">${esc(countdown(new Date(f.start).getTime() - nowMs()))}</span>`;
+  function stateFor(f, st) {
+    if (st === "in") return `<span class="slv-state live"><span class="live-dot"></span>Live</span>`;
+    if (st === "post") return `<span class="slv-state final">Final</span>`;
+    return `<span class="slv-state">${esc(countdown(new Date(f.start).getTime() - nowMs()))}</span>`;
   }
 
   function tickerHtml(data, fxs, yoursByTeam) {
@@ -702,21 +714,21 @@
       const n = (yoursByTeam[f.home] || 0) + (yoursByTeam[f.away] || 0);
       const row = (code) => {
         const inn = st !== "pre" ? inningsOf(m, data, code) : null;
-        return `<div class="slv-fx-team ${inn && !inn.batting && st === "in" ? "dim" : ""}"><span class="slv-tname">${teamLogo(data, code)}${esc(code)}${inn && inn.batting ? `<span class="slv-livebat" title="Batting"></span>` : ""}</span><span class="slv-sc">${inn ? scoreHtml(inn) : st === "pre" ? "" : "–"}</span></div>`;
+        return `<div class="slv-fx-team ${inn && !inn.batting && st === "in" ? "dim" : ""}"><span class="slv-tname">${teamLogo(data, code)}${esc(code)}${inn && inn.batting ? `<span class="slv-livebat" title="Batting"></span>` : ""}</span><span class="slv-sc">${inn ? scoreHtml(inn) : st === "pre" ? "" : "&ndash;"}</span></div>`;
       };
-      const foot = st === "post" && m && m.result ? m.result : st === "pre" ? `${fmtStart(f.start)} AEDT` : f.demo ? "BBL|15 replay · 10 Jan 2026" : (f.venue_short || f.venue || "");
-      return `<button type="button" role="listitem" class="slv-fx ${String(selectedFx) === String(f.id) ? "sel" : ""}" data-slv-fx="${esc(f.id)}">
-        <div class="slv-fx-top">${pillFor(f, st)}${n ? `<span class="slv-pill yours">${n} yours</span>` : `<span>${f.demo ? "Demo" : `Match ${esc(f.id)}`}</span>`}</div>
+      const foot = st === "post" && m && m.result ? m.result : st === "pre" ? `${fmtStart(f.start)} AEDT` : f.demo ? "BBL|15 replay, 10 Jan 2026" : (f.venue_short || f.venue || "");
+      return `<button type="button" role="listitem" class="slv-fx ${String(selectedFx) === String(f.id) ? "sel" : ""}" data-slv-fx="${esc(f.id)}" aria-pressed="${String(selectedFx) === String(f.id)}">
+        <div class="slv-fx-top">${stateFor(f, st)}${n ? `<span class="slv-mine-t" title="${n} of your players">${icon("star")}${n}</span>` : `<span>${f.demo ? "Demo" : `Match ${esc(f.id)}`}</span>`}</div>
         ${row(f.home)}${row(f.away)}
         <div class="slv-fx-foot" title="${esc(foot)}">${esc(foot)}</div>
       </button>`;
     }).join("")}</div>`;
   }
 
-  function availPill(p) {
+  function availTag(p) {
     const a = p.avail;
     if (!a) return "";
-    return `<span class="slv-pill ${a.unavailable_r1 ? "out" : "warn"}" title="${esc(a.note)}">${esc(a.tag)}</span>`;
+    return `<span class="avail-tag" title="${esc(a.note)}">${esc(a.tag)}</span>`;
   }
 
   function squadRowHtml(data, info, r, opts) {
@@ -724,41 +736,42 @@
     const SC = S();
     const isC = info.captainId === p.id, isV = info.vcId === p.id;
     const doubled = opts.doubler === p.id;
-    let sub;
+    const parts = [];
     const played = r.bits.filter((b) => b.pl);
-    if (played.length) sub = played.map((b) => `<span class="m">${esc(statLine(b))}</span>${b.st === "in" ? ` <span class="slv-pill live" style="padding:1px 5px"><span class="slv-dot"></span></span>` : ""}`).join(" · ");
-    else if (r.outThisRound) sub = `<span>${esc(p.avail.note)}</span>`;
+    if (played.length) {
+      for (const b of played) parts.push(`<span class="m">${esc(statLine(b))}</span>${b.st === "in" ? `<span class="live-dot" title="Playing now"></span>` : ""}`);
+    } else if (r.outThisRound) parts.push(`<span>${esc(p.avail.note)}</span>`);
     else {
       const nxt = r.bits.find((b) => b.st === "pre");
       const dnp = r.bits.find((b) => b.dnp);
       const waiting = r.bits.find((b) => b.waiting);
-      if (waiting) sub = `<span>Match under way · waiting for ESPN</span>`;
-      else if (nxt) { const opp = nxt.f.home === p.team ? nxt.f.away : nxt.f.home; sub = `<span>v ${esc(opp)} · ${esc(fmtTime(nxt.f.start))}</span>`; }
-      else if (dnp) sub = `<span>Not in the XI</span>`;
-      else sub = `<span>Bye this round</span>`;
+      if (waiting) parts.push(`<span>Under way, waiting for ESPN</span>`);
+      else if (nxt) { const opp = nxt.f.home === p.team ? nxt.f.away : nxt.f.home; parts.push(`<span>v ${esc(opp)}&ensp;${esc(fmtTime(nxt.f.start))}</span>`); }
+      else if (dnp) parts.push(`<span>Not in the XI</span>`);
+      else parts.push(`<span>Bye this round</span>`);
     }
+    if (r.dPrice != null && !opts.bench) parts.push(`<span class="m ${r.dPrice > 0 ? "slv-up" : r.dPrice < 0 ? "slv-down" : ""}" title="Price change if he finishes the round on this pace">${esc(SC.fmtCash ? SC.fmtCash(r.dPrice) : signed(r.dPrice))}</span>`);
+    if (opts.dropped) parts.push(`<span>lowest, not counting</span>`);
     const projCls = r.heading > r.proj + 0.5 ? "slv-up" : r.heading < r.proj - 0.5 ? "slv-down" : "";
-    const ptsTxt = r.played || r.done ? fmtInt(r.pts) : "–";
-    const price = r.dPrice != null && !opts.bench ? `<span class="m ${r.dPrice > 0 ? "slv-up" : r.dPrice < 0 ? "slv-down" : ""}" title="Price change if he finishes the round on this pace">${esc(SC.fmtCash ? SC.fmtCash(r.dPrice) : signed(r.dPrice))}</span>` : "";
+    const ptsTxt = r.played || r.done ? fmtInt(r.pts) : "&ndash;";
     return `<div class="slv-row ${opts.dropped ? "dropped" : ""} ${opts.bench ? "bench" : ""}" data-pid="${p.id}" tabindex="0">
       <div style="min-width:0">
-        <div class="slv-name">${isC ? `<span class="slv-cap" title="Captain">C</span>` : isV ? `<span class="slv-cap vc" title="Vice-captain">VC</span>` : ""}<span class="n">${esc(p.name)}</span>${SC.teamBadgeHtml ? SC.teamBadgeHtml(p.team, true) : esc(p.team)}${availPill(p)}</div>
-        <div class="slv-sub">${sub}${price ? ` · ${price}` : ""}${opts.dropped ? ` · <span>not counting (lowest)</span>` : ""}</div>
+        <div class="slv-name">${isC ? `<span class="slv-cap" title="Captain">C</span>` : isV ? `<span class="slv-cap vc" title="Vice-captain">VC</span>` : ""}<span class="n">${esc(p.name)}</span>${SC.teamBadgeHtml ? SC.teamBadgeHtml(p.team) : esc(p.team)}${availTag(p)}</div>
+        <div class="slv-sub">${parts.join("")}</div>
       </div>
       <div class="slv-pts">
-        <div class="big ${r.played || r.done ? "" : "wait"}">${ptsTxt}${doubled && (r.played || r.done) ? `<span class="slv-x2">×2</span>` : ""}</div>
-        <div class="hd" title="Projected before the round: ${esc(fmtInt(r.proj))}. Heading for = so far + the rest of his matches at his projection.">→ <span class="${projCls}">${fmtInt(r.heading)}</span></div>
+        <div class="big ${r.played || r.done ? "" : "wait"}">${ptsTxt}${doubled && (r.played || r.done) ? `<span class="slv-x2">&times;2</span>` : ""}</div>
+        <div class="hd" title="Projected before the round: ${esc(fmtInt(r.proj))}. Heading for = so far plus the rest of his matches at his projection.">&rarr; <span class="${projCls}">${fmtInt(r.heading)}</span></div>
       </div>
     </div>`;
   }
 
   function squadCardHtml(data, info, lines) {
-    const SC = S();
     if (!info.field.length) {
-      return `<div class="slv-card"><div class="slv-card-head"><div><div class="slv-card-title">My Squad · Live</div><div class="slv-card-note">Best 11 of 12 + captain ×2</div></div></div>
-        <div class="slv-empty"><b>No squad picked yet</b><span>Pick your 17 and this panel tracks every run, wicket and catch they score, ball by ball.</span>
-        <button type="button" class="slv-btn" data-slv-go="squad">Build my squad</button>
-        <button type="button" class="slv-btn ghost" data-slv-demo>See a demo</button></div></div>`;
+      return `<div class="slv-card"><div class="slv-card-head"><div><div class="slv-card-title">Your squad</div><div class="slv-card-note">Best 11 of 12, captain doubles</div></div></div>
+        <div class="slv-empty"><b>No squad picked yet</b><span>Pick your 17 and every run, wicket and catch they score shows here, ball by ball.</span>
+        <div class="acts"><button type="button" class="btn primary" data-slv-go="squad">Build my squad</button>
+        <button type="button" class="btn" data-slv-demo>See a demo</button></div></div></div>`;
     }
     const byId = {};
     for (const p of data.players) byId[p.id] = p;
@@ -777,16 +790,15 @@
     const dropped = field.some((r) => r.played || r.done) ? T.dropped : null;
     const hCls = H.total > projBefore.total + 0.5 ? "slv-up" : H.total < projBefore.total - 0.5 ? "slv-down" : "";
     return `<div class="slv-card">
-      <div class="slv-card-head"><div><div class="slv-card-title">${info.demo ? "Demo squad · Live" : "My Squad · Live"}</div><div class="slv-card-note">Best ${count} of ${info.field.length} + captain ×2 · ${started}/${info.field.length} have played</div></div>
-        ${info.demo ? `<span class="slv-pill warn">DEMO</span>` : ""}</div>
+      <div class="slv-card-head"><div><div class="slv-card-title">${info.demo ? "Demo squad" : "Your squad"}</div><div class="slv-card-note">${started} of ${info.field.length} have played</div></div></div>
       <div class="slv-total">
         <div><span class="k">So far</span><span class="v">${fmtInt(T.total)}</span></div>
         <div><span class="k">Heading for</span><span class="v ${hCls}">${fmtInt(H.total)}</span></div>
         <div><span class="k">Projected</span><span class="v sm">${fmtInt(projBefore.total)}</span></div>
       </div>
-      <div class="slv-sec"><span>On field (${info.field.length})</span><span>pts · → heading for</span></div>
+      <div class="slv-sec"><span>On field (${info.field.length})</span><span>Points, heading for</span></div>
       ${field.map((r) => squadRowHtml(data, info, r, { doubler: T.doubler, dropped: dropped === r.p.id })).join("")}
-      ${bench.length ? `<div class="slv-sec"><span>Bench (${bench.length}) · not counting</span><span></span></div>${bench.map((r) => squadRowHtml(data, info, r, { bench: true })).join("")}` : ""}
+      ${bench.length ? `<div class="slv-sec"><span>Bench (${bench.length}), not counting</span><span></span></div>${bench.map((r) => squadRowHtml(data, info, r, { bench: true })).join("")}` : ""}
     </div>`;
   }
 
@@ -810,36 +822,39 @@
       const ds = p.batted ? (p.bat && p.bat.notOut ? (p.bat.active ? "batting" : "not out") : (p.bat && p.bat.dismissal) || "") : p.bowled ? "" : "did not bat";
       const z = (v) => (v ? "" : "z");
       return `<tr class="${mine ? "yours" : ""}" ${sid ? `data-pid="${sid}"` : ""}>
-        <td class="pl"><div class="nm">${esc((sid && scName[sid]) || p.name)}${p.captain ? ` <span class="dim-text" style="font-weight:500">(c)</span>` : ""}${p.keeper ? ` <span class="dim-text" style="font-weight:500">†</span>` : ""}${mine ? `<span class="slv-pill yours">YOURS</span>` : ""}${p.bat && p.bat.active && p.bat.notOut ? `<span class="slv-livebat" title="At the crease"></span>` : ""}</div>${ds ? `<div class="ds">${esc(ds)}</div>` : ""}</td>
-        <td class="${z(bat)}">${bat || "–"}</td>
-        <td class="slv-hide-sm ${z(l.fours + l.sixes)}">${p.batted ? `${l.fours}/${l.sixes}` : "–"}</td>
-        <td class="${z(bonus)}">${bonus ? `+${bonus}` : "–"}</td>
-        <td class="${z(bowl)}">${bowl || "–"}</td>
-        <td class="slv-hide-sm ${z(econ)}">${econ || "–"}</td>
-        <td class="slv-hide-sm ${z(l.dots)}">${p.bowled ? l.dots : "–"}</td>
-        <td class="slv-hide-sm ${z(ex)}">${ex ? `-${ex}` : "–"}</td>
-        <td class="${z(fld)}">${fld || "–"}</td>
+        <td class="pl"><div class="nm"><span>${esc((sid && scName[sid]) || p.name)}</span>${p.captain ? `<span class="tag" title="Club captain">(c)</span>` : ""}${p.keeper ? `<span class="tag" title="Wicketkeeper">&dagger;</span>` : ""}${mine ? `<span title="In your squad" style="display:inline-flex">${icon("star", "mine")}</span>` : ""}${p.bat && p.bat.active && p.bat.notOut ? `<span class="slv-livebat" title="At the crease"></span>` : ""}</div>${ds ? `<div class="ds">${esc(ds)}</div>` : ""}</td>
+        <td class="${z(bat)}">${bat || "&ndash;"}</td>
+        <td class="slv-hide-sm ${z(l.fours + l.sixes)}">${p.batted ? `${l.fours}/${l.sixes}` : "&ndash;"}</td>
+        <td class="${z(bonus)}">${bonus ? `+${bonus}` : "&ndash;"}</td>
+        <td class="${z(bowl)}">${bowl || "&ndash;"}</td>
+        <td class="slv-hide-sm ${z(econ)}">${econ || "&ndash;"}</td>
+        <td class="slv-hide-sm ${z(l.dots)}">${p.bowled ? l.dots : "&ndash;"}</td>
+        <td class="slv-hide-sm ${z(ex)}">${ex ? `-${ex}` : "&ndash;"}</td>
+        <td class="${z(fld)}">${fld || "&ndash;"}</td>
         <td class="sc">${sc.total}</td>
       </tr>`;
     });
     return `<div class="slv-tablewrap"><table class="slv-table">
-      <thead><tr><th>Player</th><th title="Runs (balls)">R (B)</th><th class="slv-hide-sm">4s/6s</th><th title="Strike-rate bonus + runs bonus">SR+</th><th title="Overs-maidens-runs-wickets">O-M-R-W</th><th class="slv-hide-sm">Econ</th><th class="slv-hide-sm" title="Dot balls (byes and leg-byes don't count)">Dots</th><th class="slv-hide-sm" title="Wides + no-balls, -1 each">Ext</th><th title="Catches / run-outs / stumpings">Field</th><th title="SuperCoach points">SC</th></tr></thead>
+      <thead><tr><th>Player</th><th title="Runs (balls)">R (B)</th><th class="slv-hide-sm">4s/6s</th><th title="Strike-rate bonus plus runs bonus">SR+</th><th title="Overs, maidens, runs, wickets">O-M-R-W</th><th class="slv-hide-sm">Econ</th><th class="slv-hide-sm" title="Dot balls (byes and leg-byes don't count)">Dots</th><th class="slv-hide-sm" title="Wides and no-balls, minus 1 each">Ext</th><th title="Catches, run-outs, stumpings">Field</th><th title="SuperCoach points">SC</th></tr></thead>
       <tbody>${rows.join("")}</tbody>
     </table></div>`;
   }
 
   let teamTab = {}; // fixture id -> espn team id shown
-  function matchCardHtml(data, f, yours, info) {
+  function matchCardHtml(data, f, yours) {
     if (!f) return `<div class="slv-card"><div class="slv-pre">No matches this round.</div></div>`;
     const st = fxState(f);
     const m = matches[f.espn_event_id];
-    const side = (code, right) => {
-      const inn = st !== "pre" ? inningsOf(m, data, code) : null;
+    const inns = [f.home, f.away].map((code) => (st !== "pre" ? inningsOf(m, data, code) : null));
+    const lead = inns[0] && inns[1] ? (inns[1].runs > inns[0].runs ? 1 : 0) : -1;
+    const side = (code, i) => {
+      const inn = inns[i];
       const t = data.teams[code] || {};
-      return `<div class="slv-mteam ${right ? "r" : ""}"><span class="nm">${right ? "" : teamLogo(data, code, "")}${esc(t.name || code)}${right ? teamLogo(data, code, "") : ""}</span>
-        <span class="scr ${inn ? "" : "dim"}">${inn ? scoreHtml(inn) : st === "pre" ? "" : "–"}</span></div>`;
+      const right = i === 1;
+      return `<div class="slv-mteam ${right ? "r" : ""} ${lead >= 0 && lead !== i ? "trail" : ""}"><span class="nm">${right ? "" : teamLogo(data, code, "")}${esc(t.name || code)}${right ? teamLogo(data, code, "") : ""}</span>
+        <span class="scr ${inn ? "" : "dim"}">${inn ? scoreHtml(inn) : st === "pre" ? "" : "&ndash;"}</span></div>`;
     };
-    const head = `<div class="slv-match">${side(f.home)}<div class="slv-mid">${pillFor(f, st)}<span>${esc(f.venue_short || f.venue || "")}</span></div>${side(f.away, true)}</div>`;
+    const head = `<div class="slv-match">${side(f.home, 0)}<div class="slv-mid">${stateFor(f, st)}<span>${esc(f.venue_short || f.venue || "")}</span></div>${side(f.away, 1)}</div>`;
     const err = errors[f.espn_event_id] && !m ? `<div class="slv-err">Couldn't reach ESPN for this match. Trying again in 30 s.</div>` : "";
     const byId = {};
     for (const p of data.players) byId[p.id] = p;
@@ -848,30 +863,31 @@
       const ms = new Date(f.start).getTime() - nowMs();
       return `<div class="slv-card">${head}${err}
         <div class="slv-pre">
-          ${st === "pre" ? `<div><div class="cd">${esc(countdown(ms).replace(/^in /, ""))}</div><div>${esc(fmtStart(f.start))} AEDT · ${esc(f.venue || "")}</div></div>` : `<div>Match under way. Waiting for ESPN's scorecard${errors[f.espn_event_id] ? " (ESPN not responding yet)" : ""}.</div>`}
-          <div>The scorecard and every player's SuperCoach score appear here once the match starts, refreshed every 30 seconds.</div>
-          ${mine.length ? `<div><div class="slv-sec" style="border:1px solid var(--border);border-bottom:none;border-radius:10px 10px 0 0">Your players in this match (${mine.length})</div><div class="slv-mini" style="border-radius:0 0 10px 10px">${mine.map((p) => `<div class="slv-row" data-pid="${p.id}" tabindex="0"><div style="min-width:0"><div class="slv-name"><span class="n">${esc(p.name)}</span>${S().teamBadgeHtml(p.team, true)}${availPill(p)}</div><div class="slv-sub"><span>${esc(p.positions.join("/"))}</span>${p.avail ? `<span>${esc(p.avail.note)}</span>` : ""}</div></div><div class="slv-pts"><div class="big wait">${p.proj && p.proj.ppg != null ? fmtInt(p.proj.ppg) : "–"}</div><div class="hd">proj. this match</div></div></div>`).join("")}</div></div>` : ""}
-        </div></div>`;
+          ${st === "pre" ? `<div><div class="cd">${esc(countdown(ms).replace(/^in /, ""))}</div><div class="when">${esc(fmtStart(f.start))} AEDT&ensp;${esc(f.venue || "")}</div></div>` : `<div>Match under way. Waiting for ESPN's scorecard${errors[f.espn_event_id] ? " (ESPN isn't responding yet)" : ""}.</div>`}
+          <div>Every player's SuperCoach score appears here once the match starts, refreshed every 30 seconds.</div>
+        </div>
+        ${mine.length ? `<div class="slv-mini"><div class="slv-sec"><span>Your players in this match (${mine.length})</span><span>Projected</span></div>${mine.map((p) => `<div class="slv-row" data-pid="${p.id}" tabindex="0"><div style="min-width:0"><div class="slv-name"><span class="n">${esc(p.name)}</span>${S().teamBadgeHtml(p.team)}${availTag(p)}</div><div class="slv-sub"><span>${esc(p.positions.join("/"))}</span>${p.avail ? `<span>${esc(p.avail.note)}</span>` : ""}</div></div><div class="slv-pts"><div class="big wait">${p.proj && p.proj.ppg != null ? fmtInt(p.proj.ppg) : "&ndash;"}</div><div class="hd">this match</div></div></div>`).join("")}</div>` : ""}
+      </div>`;
     }
     const scIdOf = m._map || matchPlayers(m, data.players, data.teams);
     const teams = m.teams.length ? m.teams : [];
     const codeOf = (espnId) => Object.keys(data.teams).find((c) => data.teams[c].espn && String(data.teams[c].espn.id) === espnId) || "";
-    // default tab: the side with more of your players, else the team batting now / batted first
+    // default tab: the side with more of your players, else the side that batted first
     if (!teamTab[f.id]) {
       const cnt = (tid) => Object.values(m.players).filter((p) => p.team === tid && scIdOf[p.id] && yours.has(scIdOf[p.id])).length;
       const sorted = teams.slice().sort((a, b) => cnt(b.espnId) - cnt(a.espnId));
       teamTab[f.id] = (sorted[0] && cnt(sorted[0].espnId) > 0 ? sorted[0] : (m.innings[0] && teams.find((t) => t.espnId === m.innings[0].batTeam)) || teams[0] || {}).espnId;
     }
     const cur = teamTab[f.id];
-    const totals = teams.map((t) => {
+    const tabs = teams.map((t) => {
       const sum = Object.values(m.players).filter((p) => p.team === t.espnId).reduce((s, p) => s + scorePlayer(p).total, 0);
       const mineN = Object.values(m.players).filter((p) => p.team === t.espnId && scIdOf[p.id] && yours.has(scIdOf[p.id])).length;
-      return `<button type="button" class="slv-tab ${t.espnId === cur ? "on" : ""}" data-slv-team="${esc(t.espnId)}" data-slv-tfx="${esc(f.id)}">${esc(codeOf(t.espnId) || t.abbrev)} <span class="mono dim-text">${sum}</span>${mineN ? `<span class="slv-pill yours">${mineN}</span>` : ""}</button>`;
+      return `<button type="button" class="slv-tab ${t.espnId === cur ? "on" : ""}" role="tab" aria-selected="${t.espnId === cur}" data-slv-team="${esc(t.espnId)}" data-slv-tfx="${esc(f.id)}">${esc(codeOf(t.espnId) || t.abbrev)} <span class="num">${sum}</span>${mineN ? `<span class="slv-mine-t" title="${mineN} of your players">${icon("star")}${mineN}</span>` : ""}</button>`;
     }).join("");
-    const result = m.result || (m.demo ? "Demo: BBL|15 Match 30, Renegades v Stars (10 Jan 2026), shown as if live." : m.detail);
+    const result = m.result || m.detail;
     return `<div class="slv-card">${head}
       ${result ? `<div class="slv-result">${esc(result)}</div>` : ""}
-      <div class="slv-tabs-row"><div><div class="slv-card-title">SuperCoach breakdown</div><div class="slv-card-note">${m.dotsExact ? "Ball-by-ball checked" : "Dots from the scorecard (byes may count as dots until the ball-by-ball loads)"} · tap a player for his profile</div></div><div class="slv-tabs" role="tablist">${totals}</div></div>
+      <div class="slv-tabs-row"><div><div class="slv-card-title">SuperCoach points</div><div class="slv-card-note">${m.dotsExact ? "Checked ball by ball" : "Dots from the scorecard until the ball-by-ball loads"}</div></div><div class="slv-tabs" role="tablist">${tabs}</div></div>
       ${breakdownTable(data, m, cur, yours, scIdOf)}
     </div>`;
   }
@@ -883,7 +899,7 @@
     if (!el || !SC) return;
     injectCss();
     const data = SC.data;
-    if (!data || !data.fixtures) { el.innerHTML = `<div class="bbl-page slv"><div class="slv-card"><div class="slv-pre">Loading…</div></div></div>`; return; }
+    if (!data || !data.fixtures) { el.innerHTML = `<div class="bbl-page slv"><div class="slv-pre">Loading</div></div>`; return; }
     if (demo && !demoFixture) { startDemo().then(render).catch(() => { demo = false; render(); }); return; }
     const fxs = roundFixtures(data);
     const info = squadInfo(data);
@@ -904,23 +920,24 @@
     const liveN = fxs.filter((f) => fxState(f) === "in").length;
     const next = fxs.find((f) => fxState(f) === "pre");
     const status = liveN
-      ? `<span class="slv-status"><span class="slv-dot"></span><b>${liveN} live</b> · updates every 30 s</span>`
-      : next ? `<span class="slv-status"><span class="slv-dot idle"></span>Next: <b>${esc(next.home)} v ${esc(next.away)}</b> ${esc(countdown(new Date(next.start).getTime() - nowMs()))}</span>`
-      : `<span class="slv-status"><span class="slv-dot idle"></span>Round ${r} complete</span>`;
+      ? `<span class="slv-status"><span class="live-dot"></span><b>${liveN} live</b><span>refreshes every 30 s</span></span>`
+      : next ? `<span class="slv-status">Next<b class="idle">${esc(next.home)} v ${esc(next.away)}</b><span class="num">${esc(countdown(new Date(next.start).getTime() - nowMs()))}</span></span>`
+      : `<span class="slv-status">Round ${r} complete</span>`;
     el.innerHTML = `<div class="bbl-page slv">
-      <div class="bbl-hero-bar">
-        <div><h1 class="bbl-h1">Live Match Centre</h1>
-          <p class="bbl-sub">Round ${r} · ESPN ball-by-ball scored with SuperCoach's formula (98.5% exact on every BBL|15 match). Times AEDT.</p></div>
+      <div class="slv-head">
+        <div><h1 class="h1">Live</h1>
+          <p class="page-sub" title="ESPN ball by ball, scored with SuperCoach's formula (98.5% exact on every BBL|15 match)">Round ${r}, scored ball by ball, times AEDT</p></div>
         ${status}
       </div>
-      ${demo ? `<div class="slv-demo"><b>Demo</b><span>A real BBL|15 match (Renegades v Stars, 10 Jan 2026) replayed as if live, with a demo squad. Nothing is saved.</span><button type="button" class="slv-btn ghost" data-slv-exitdemo style="margin-left:auto">Exit demo</button></div>` : ""}
+      ${demo ? `<div class="slv-demo"><b>Demo replay</b><span>Renegades v Stars, 10 Jan 2026 (BBL|15), with a demo squad. Nothing is saved.</span><button type="button" class="btn sm" data-slv-exitdemo>Exit</button></div>` : ""}
       ${tickerHtml(data, fxs, yoursByTeam)}
       <div class="slv-grid">
         ${squadCardHtml(data, info, lines)}
-        ${matchCardHtml(data, sel, yours, info)}
+        ${matchCardHtml(data, sel, yours)}
       </div>
     </div>`;
     if (!pollTimer && !inflight) refresh();
+    if (SC.paintSurfaces) SC.paintSurfaces();
   }
 
   // ---------------- events (delegated once)
