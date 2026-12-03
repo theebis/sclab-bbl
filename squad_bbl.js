@@ -107,19 +107,19 @@
   }
 
   const CSS = `
-.sq-layout { display: grid; grid-template-columns: minmax(0, 1fr) 368px; gap: 16px; align-items: start; }
-.sq-field { background: var(--surface) var(--panel-grain) repeat; border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px 26px; box-shadow: var(--island-shadow); }
-.sq-line + .sq-line { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
-.sq-line-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 13px; }
+.sq-layout { display: grid; grid-template-columns: minmax(0, 1fr) 368px; gap: 14px; align-items: start; }
+.sq-field { background: var(--surface) var(--panel-grain) repeat; border: 1px solid var(--line); border-radius: 10px; padding: 14px 20px 16px; box-shadow: var(--island-shadow); }
+.sq-line + .sq-line { margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--line); }
+.sq-line-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
 .sq-field .sq-line-head { justify-content: center; }
-.sq-line-title { font: 400 18px/1 var(--serif); letter-spacing: -0.02em; color: var(--ink); }
-.sq-line-cnt { font: 400 12.5px/1 var(--ui); color: var(--ink-3); }
-.sq-grid { display: grid; gap: 12px; }
+.sq-line-title { font: 400 16px/1 var(--serif); letter-spacing: -0.02em; color: var(--ink); }
+.sq-line-cnt { font: 400 12px/1 var(--ui); color: var(--ink-3); }
+.sq-grid { display: grid; gap: 9px; }
 .sq-grid.cols-1 { grid-template-columns: minmax(0, 344px); justify-content: center; }
 .sq-grid.cols-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.sq-bench { display: flex; flex-direction: column; gap: 10px; }
+.sq-bench { display: flex; flex-direction: column; gap: 8px; }
 .sq-card {
-  position: relative; display: flex; flex-direction: column; gap: 9px; padding: 12px 14px 10px; cursor: pointer;
+  position: relative; display: flex; flex-direction: column; gap: 6px; padding: 9px 12px 7px; cursor: pointer;
   border: 1px solid var(--line); border-radius: 7px; background: var(--field); transition: border-color 120ms ease, background-color 120ms ease;
 }
 .sq-card:hover { border-color: var(--line-2); background: var(--hov); }
@@ -141,16 +141,16 @@
 .sq-name-row .t-logo { width: 16px; height: 16px; }
 .sq-name { font: 500 14.5px/1.2 var(--ui); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sq-name:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.sq-meta { display: flex; align-items: center; gap: 9px; font: 400 12px/1.2 var(--ui); color: var(--ink-3); margin-top: 6px; flex-wrap: nowrap; white-space: nowrap; overflow: hidden; }
+.sq-meta { display: flex; align-items: center; gap: 9px; font: 400 12px/1.2 var(--ui); color: var(--ink-3); margin-top: 3px; flex-wrap: nowrap; white-space: nowrap; overflow: hidden; }
 .sq-meta .dbl { color: var(--hi); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .sq-meta .bye { color: var(--down); }
 .sq-meta .lk { display: inline-flex; align-items: center; gap: 4px; }
 .sq-meta .lk svg.ic { width: 12px; height: 12px; }
 .sq-card-right { text-align: right; flex-shrink: 0; }
-.sq-proj { font: 400 22px/1 var(--num); letter-spacing: -0.01em; color: var(--ink); }
-.sq-proj .x2 { font-size: 12.5px; color: var(--brand-ink); margin-left: 3px; }
-.sq-be { font: 400 11.5px/1 var(--num); color: var(--ink-3); margin-top: 5px; }
-.sq-card-actions { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--line); }
+.sq-proj { font: 400 20px/1 var(--num); letter-spacing: -0.01em; color: var(--ink); }
+.sq-proj .x2 { font-size: 12px; color: var(--brand-ink); margin-left: 3px; }
+.sq-be { font: 400 11.5px/1 var(--num); color: var(--ink-3); margin-top: 3px; }
+.sq-card-actions { display: flex; align-items: center; justify-content: space-between; padding-top: 6px; border-top: 1px solid var(--line); }
 .sq-badges { display: flex; align-items: center; gap: 6px; }
 .sq-role-btn { min-width: 26px; height: 22px; padding: 0 6px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 3px; font: 500 11.5px/1 var(--ui); color: var(--ink-3); transition: color 120ms ease, border-color 120ms ease, background-color 120ms ease; }
 .sq-role-btn:hover { color: var(--ink); border-color: var(--line-2); }
