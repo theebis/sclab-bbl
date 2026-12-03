@@ -121,13 +121,12 @@
     el.style.backgroundImage = `url(${arc(scene, w, h)})`;
   }
 
-  /** The page grain tile for the current theme, set as --grain on <html>. */
-  function applyGrain(light) {
+  /** Keep page surfaces crisp and matte (no repeating pixel static). */
+  function applyGrain() {
     if (typeof document === "undefined") return;
     try {
-      const url = arc(light ? "grainPaper" : "grainNight", 256, 256);
-      document.documentElement.style.setProperty("--grain", `url(${url})`);
-    } catch (e) { /* canvas blocked: plain ground colour */ }
+      document.documentElement.style.setProperty("--grain", "none");
+    } catch (e) { /* ignore */ }
   }
 
   // ---------------------------------------------------------------- Last 10 (sparklines)

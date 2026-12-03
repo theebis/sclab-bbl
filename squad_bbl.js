@@ -442,8 +442,8 @@ button.loop-row:hover { background: var(--hov); }
           </div>
           <div class="controls">
             <button type="button" class="btn primary" id="sqImportBtn" title="Import your 17 players from a SuperCoach screenshot or pasted list">${ic("upload")}<span>Import squad</span></button>
+            <button type="button" class="btn accent" id="sqOptimiseBtn" title="Put the highest projected players on the field and set emergencies">${ic("sparkles")}<span>Optimise field</span></button>
             <button type="button" class="btn" id="sqSendPhoneBtn" title="Move this squad to your phone with a QR code">${ic("phone")}<span>Send to phone</span></button>
-            <button type="button" class="btn" id="sqOptimiseBtn" title="Put the highest projected players on the field">Optimise field</button>
             ${players.length ? `<button type="button" class="btn danger" id="sqClearBtn">Clear</button>` : ""}
           </div>
         </div>
@@ -589,9 +589,32 @@ button.loop-row:hover { background: var(--hov); }
     if (shareBtn) shareBtn.addEventListener("click", () => { if (window.SCLabShare) window.SCLabShare.open(); });
     const optBtn = document.getElementById("sqOptimiseBtn");
     if (optBtn) optBtn.addEventListener("click", () => {
-      state.squad.slots = solveAssignment(getSquadPlayers(), {}).slots;
+      const sqPlayers = getSquadPlayers();
+      const nextSlots = solveAssignment(sqPlayers, {}).slots;
+      state.squad.slots = nextSlots;
+
+      // Also auto-set emergencies: highest-projected available bench player per group (1 WKP, 1 BAT, 1 BWL)
+      const mapById = Object.fromEntries(sqPlayers.map((p) => [p.id, p]));
+      const nextEmg = {};
+      ["WKP", "BAT", "BWL"].forEach((grp) => {
+        const cands = BENCH_SLOTS
+          .filter((s) => s.group === grp && nextSlots[s.key] && mapById[nextSlots[s.key]])
+          .map((s) => mapById[nextSlots[s.key]])
+          .sort((a, b) => {
+            const aOk = !(a.avail && a.avail.unavailable_r1) && a.nextGames > 0 ? 0 : 1;
+            const bOk = !(b.avail && b.avail.unavailable_r1) && b.nextGames > 0 ? 0 : 1;
+            return (aOk - bOk) || (b.projRound - a.projRound) || (b.price - a.price);
+          });
+        if (cands[0]) nextEmg[cands[0].id] = true;
+      });
+      state.squad.emergencies = nextEmg;
+
       selectedSlotKey = null;
       saveState();
+      if (window.SCLAB.showToast) {
+        const n = Object.keys(nextEmg).length;
+        window.SCLAB.showToast(n ? `Field optimised, ${n} ${n === 1 ? "emergency" : "emergencies"} set` : "Field optimised");
+      }
       renderSquad();
     });
     const clearBtn = document.getElementById("sqClearBtn");

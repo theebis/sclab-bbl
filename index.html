@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>SC Lab BBL|16</title>
   <meta name="description" content="SC Lab for SuperCoach BBL|16: exact breakevens, captain odds, a doubles and bye planner, a 17-player squad builder and live ball-by-ball scores." />
-  <meta name="theme-color" content="#0B0E1C" />
+  <meta name="theme-color" content="#0C1018" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B0E1C'/%3E%3Cg fill='none' stroke='%23EEEDF0' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' transform='translate(9 6) scale(.82)'%3E%3Cpath d='M37 14H63'/%3E%3Cpath d='M42 14V27C42 31 40 33.5 36.5 35.5C29 40 31 49.5 39 52.5L67.5 63C72 64.7 75 68 77 72.5L81.5 83C83.5 88 80.5 92 75 92H25C19.5 92 16.5 87.5 19.5 83L30 67'/%3E%3Cpath d='M58 14V27C58 30 59.5 32.5 62 34.5L65 37'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="manifest" href="manifest.webmanifest" />
   <script>
@@ -27,13 +27,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Hedvig+Letters+Sans&family=Hedvig+Letters+Serif:opsz@12..24&display=swap" rel="stylesheet" />
   <style>
-    /* ------------------------------------------------------------------ tokens: Night (default) */
+    /* ------------------------------------------------------------------ tokens: Night (default, matte slate) */
     :root {
-      --ground: #0B0E1C;
-      --deep: #141A2E;
-      --raise: #1B2240;
-      --line: #263049;
-      --line-2: #34405E;
+      --ground: #0C1018;
+      --deep: #121722;
+      --raise: #182030;
+      --line: rgba(232, 237, 245, 0.09);
+      --line-2: rgba(232, 237, 245, 0.17);
       --ink: #EEEDF0;
       --ink-2: #A6AEC2;
       --ink-3: #7A839E;
@@ -47,8 +47,8 @@
       --hi: #95E4EC;
       --up: #5FC39A;
       --down: #E8735A;
-      --field: rgba(20, 26, 46, 0.7);
-      --surface: #141A2E;
+      --field: rgba(18, 23, 34, 0.85);
+      --surface: #121722;
       --scrim: rgba(5, 7, 15, 0.62);
       --shadow: 0 24px 64px rgba(3, 5, 12, 0.55);
       --grain: none;
@@ -158,9 +158,9 @@
 
     /* ------------------------------------------------------------------ page frame */
     .main { max-width: 1520px; margin: 0 auto; padding: 0 var(--gutter) 96px; }
-    .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 40px 0 26px; flex-wrap: wrap; }
+    .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding: 24px 0 16px; flex-wrap: wrap; }
     .page-title-row { display: flex; align-items: baseline; gap: 14px; min-width: 0; }
-    .h1 { font: 400 44px/1 var(--serif); letter-spacing: -0.032em; color: var(--ink); }
+    .h1 { font: 400 38px/1 var(--serif); letter-spacing: -0.032em; color: var(--ink); }
     .h1-cnt { font: 400 15px/1 var(--num); color: var(--ink-3); white-space: nowrap; }
     .page-sub { font: 400 14.5px/1.4 var(--ui); color: var(--ink-3); margin-top: 12px; }
     .h2 { font: 400 24px/1.1 var(--serif); letter-spacing: -0.022em; color: var(--ink); }
@@ -184,6 +184,8 @@
     .btn.sm { padding: 7px 11px; font-size: 12.5px; }
     .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
     .btn.primary:hover { background: #2A52D6; border-color: #2A52D6; color: #fff; }
+    .btn.accent { background: var(--sel); border-color: var(--brand-ink); color: var(--ink); }
+    .btn.accent:hover { background: var(--mine-2); border-color: var(--hi); color: var(--ink); }
     .btn.danger { color: var(--down); }
     .btn.danger:hover { border-color: var(--down); color: var(--down); }
     .btn svg.ic { width: 16px; height: 16px; }
@@ -197,37 +199,37 @@
     .search-box input::placeholder { color: var(--ink-3); }
     .kbd { font: 400 12px/1 var(--num); color: var(--ink-2); padding: 4px 7px; border: 1px solid var(--line); flex-shrink: 0; }
 
-    /* ------------------------------------------------------------------ captain plate (Night everywhere) */
+    /* ------------------------------------------------------------------ captain plate (matte Night everywhere) */
     .plate {
-      position: relative; display: grid; grid-template-columns: 1.15fr 1fr 1fr 1fr; min-height: 330px; margin: 0 0 14px;
-      border-radius: 4px; overflow: hidden; color: var(--pl-ink); border: 1px solid rgba(238, 237, 240, 0.09);
-      background: #0B0E1C center / 100% 100% no-repeat;
+      position: relative; display: grid; grid-template-columns: 1.12fr 1fr 1fr 1fr; min-height: 0; margin: 0 0 10px;
+      border-radius: 4px; overflow: hidden; color: var(--pl-ink); border: 1px solid rgba(232, 237, 245, 0.11);
+      background: linear-gradient(118deg, #0E1420 0%, #131F36 52%, #1B3468 100%);
     }
-    .plate-col { position: relative; padding: 34px 34px 36px; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
-    .plate-col + .plate-col { border-left: 1px solid rgba(238, 237, 240, 0.12); }
-    .plate-top { position: absolute; left: 34px; right: 26px; top: 22px; display: flex; align-items: center; justify-content: flex-end; gap: 16px; }
-    .plate-k { font: 500 13.5px/1 var(--ui); color: var(--pl-ink-2); }
-    .plate-title { font: 400 42px/1.02 var(--serif); letter-spacing: -0.03em; color: var(--pl-ink); margin-top: 14px; max-width: 12ch; }
-    .plate .txt-btn { color: var(--pl-ink-2); font-size: 12.5px; }
+    .plate-col { position: relative; padding: 18px 24px 18px; display: flex; flex-direction: column; justify-content: flex-start; min-width: 0; }
+    .plate-col + .plate-col { border-left: 1px solid rgba(238, 237, 240, 0.11); }
+    .plate-top { position: absolute; left: 24px; right: 20px; top: 14px; display: flex; align-items: center; justify-content: flex-end; gap: 14px; }
+    .plate-k { font: 500 12px/1 var(--ui); color: var(--pl-ink-2); }
+    .plate-title { font: 400 28px/1.04 var(--serif); letter-spacing: -0.028em; color: var(--pl-ink); margin-top: 6px; max-width: 14ch; }
+    .plate .txt-btn { color: var(--pl-ink-2); font-size: 12px; }
     .plate .txt-btn:hover { color: var(--pl-ink); }
     .plate .txt-btn.on { color: var(--pl-ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-    .plate-scope { display: inline-flex; gap: 12px; }
-    .ledger { margin-top: 28px; border-top: 1px solid var(--pl-rule); }
-    .lg-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0 12px; border-bottom: 1px solid var(--pl-rule); }
-    .lg-k { font: 400 13.5px/1.2 var(--ui); color: var(--pl-ink-2); white-space: nowrap; }
-    .lg-v { font: 400 17px/1 var(--num); color: var(--pl-ink); white-space: nowrap; }
-    .lg-codes { font: 500 13.5px/1 var(--ui); color: var(--pl-ink); letter-spacing: 0.01em; word-spacing: 0.35em; white-space: nowrap; }
+    .plate-scope { display: inline-flex; gap: 10px; }
+    .ledger { margin-top: 12px; border-top: 1px solid var(--pl-rule); }
+    .lg-row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 6px 0 7px; border-bottom: 1px solid var(--pl-rule); }
+    .lg-k { font: 400 12.5px/1.2 var(--ui); color: var(--pl-ink-2); white-space: nowrap; }
+    .lg-v { font: 400 15px/1 var(--num); color: var(--pl-ink); white-space: nowrap; }
+    .lg-codes { font: 500 12.5px/1 var(--ui); color: var(--pl-ink); letter-spacing: 0.01em; word-spacing: 0.32em; white-space: nowrap; }
     .lg-v.up { color: var(--pl-up) !important; }
     .spec { cursor: pointer; transition: background-color 160ms ease; }
     .spec:hover { background: rgba(238, 237, 240, 0.03); }
-    .spec:hover .spec-who { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
-    .spec-who { font: 400 32px/1.04 var(--serif); letter-spacing: -0.028em; color: var(--pl-ink); margin-top: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .spec-meta { display: flex; align-items: center; gap: 8px; font: 500 13.5px/1 var(--ui); color: #C2C8D6; margin-top: 14px; white-space: nowrap; }
-    .spec-meta img { width: 20px; height: 20px; object-fit: contain; }
-    .spec-meta .gap { width: 6px; }
-    .spec-fig { font: 400 92px/0.86 var(--num); letter-spacing: -0.04em; color: var(--pl-ink); margin-top: 26px; }
-    .spec-fig small { font-size: 0.42em; letter-spacing: 0; margin-left: 0.06em; vertical-align: 0.95em; }
-    .spec-sub { font: 400 14px/1.45 var(--ui); color: #D3D7E2; margin-top: 12px; }
+    .spec:hover .spec-who { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+    .spec-who { font: 400 23px/1.06 var(--serif); letter-spacing: -0.024em; color: var(--pl-ink); margin-top: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .spec-meta { display: flex; align-items: center; gap: 7px; font: 500 12.5px/1 var(--ui); color: #C2C8D6; margin-top: 8px; white-space: nowrap; }
+    .spec-meta img { width: 17px; height: 17px; object-fit: contain; }
+    .spec-meta .gap { width: 5px; }
+    .spec-fig { font: 400 52px/0.9 var(--num); letter-spacing: -0.035em; color: var(--pl-ink); margin-top: 12px; }
+    .spec-fig small { font-size: 0.44em; letter-spacing: 0; margin-left: 0.06em; vertical-align: 0.9em; }
+    .spec-sub { font: 400 12.5px/1.4 var(--ui); color: #D3D7E2; margin-top: 7px; }
     .plate.is-collapsed { display: flex; min-height: 0; align-items: center; gap: 34px; padding: 18px 26px 18px 34px; }
     .plate.is-collapsed .pc-title { font: 400 22px/1 var(--serif); letter-spacing: -0.02em; color: var(--pl-ink); white-space: nowrap; }
     .plate.is-collapsed .pc-picks { display: flex; gap: 28px; flex: 1; min-width: 0; overflow: hidden; }
@@ -289,7 +291,8 @@
     .mkt-table tbody td.num { font: 400 15.5px/1.2 var(--num); color: var(--ink); }
     .mkt-table tbody td.num.dim { color: var(--ink-2); }
     .mkt-table tbody td.c-proj { font-size: 19px; letter-spacing: -0.01em; }
-    .mkt-table tbody td.c-sp { padding-right: 6px; }
+    .mkt-table tbody td.c-sp { padding-right: 0; width: 164px; }
+    .mkt-table thead th:last-child { padding-right: 0; }
     .mkt-table tbody td.center { text-align: center; }
     .mkt-table .g { color: var(--ink-3); }
     .mkt-table tbody tr.row-unavail td, .mkt-table tbody tr.row-unavail .pl-name { color: var(--ink-3); }
@@ -319,7 +322,7 @@
     .n5 .dgr { color: var(--hi); text-decoration: underline; text-decoration-thickness: 1.25px; text-underline-offset: 5px; }
     .n5 .bye { color: var(--down); }
 
-    svg.spark { width: 100px; height: 26px; display: block; margin-left: auto; overflow: visible; }
+    svg.spark { width: 148px; height: 28px; display: block; margin-left: auto; overflow: visible; }
     svg.spark polyline { fill: none; stroke: var(--ink-2); stroke-width: 1.25; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
     svg.spark line { stroke: var(--line-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
     svg.spark circle { fill: var(--ink); }
@@ -520,6 +523,7 @@
     <symbol id="i-swap" viewBox="0 0 24 24"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
     <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3 9.7 9.7 3 12l6.7 2.3L12 21l2.3-6.7L21 12l-6.7-2.3Z"/></symbol>
     <symbol id="flask" viewBox="0 0 100 100"><path d="M37 14H63"/><path d="M42 14V27C42 31 40 33.5 36.5 35.5C29 40 31 49.5 39 52.5L67.5 63C72 64.7 75 68 77 72.5L81.5 83C83.5 88 80.5 92 75 92H25C19.5 92 16.5 87.5 19.5 83L30 67"/><path d="M58 14V27C58 30 59.5 32.5 62 34.5L65 37"/></symbol>
   </svg>
 
@@ -594,12 +598,11 @@
               <th data-sort="price">Price</th>
               <th data-sort="owned">Owned</th>
               <th data-sort="lastAvg">BBL|15 avg</th>
-              <th title="Last 10 BBL matches in SuperCoach points, scored ball by ball. The faint line is their average.">Last 10</th>
               <th class="center" data-sort="nextGames" title="Matches in each of the next 5 rounds: 2 = double, B = bye">Next 5</th>
               <th data-sort="beRound" id="thBe">R1 BE</th>
               <th data-sort="projRound" id="thProj">R1 proj</th>
               <th data-sort="projChange">Proj cash</th>
-              <th data-sort="estPrice">Est. price</th>
+              <th title="Last 10 BBL matches in SuperCoach points, scored ball by ball. The faint line is their average.">Last 10</th>
             </tr>
           </thead>
           <tbody id="mktBody"></tbody>
@@ -623,7 +626,7 @@
   <aside class="inspector" id="inspectorDrawer" aria-label="Player"></aside>
 
   <div class="modal-back" id="settingsModal" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-    <div class="modal-card" style="max-width:460px;">
+    <div class="modal-card" style="max-width:510px;">
       <div class="modal-head">
         <div>
           <div class="modal-title" id="settingsTitle">Settings</div>
@@ -645,20 +648,6 @@
         </div>
         <div class="set-row">
           <div>
-            <div class="set-k">Projections</div>
-            <div class="set-s" id="settingsModelNote">Career and role prior with likely ranges</div>
-          </div>
-          <span class="num dim" id="settingsModel">SCLab v1</span>
-        </div>
-        <div class="set-row">
-          <div>
-            <div class="set-k">Price model</div>
-            <div class="set-s" id="settingsPricingNote">Exact on BBL|15 (729 of 729)</div>
-          </div>
-          <span class="num dim" id="settingsMagicK">K 2755.75</span>
-        </div>
-        <div class="set-row">
-          <div>
             <div class="set-k">Saved squad and watchlist</div>
             <div class="set-s">Kept on this device only</div>
           </div>
@@ -674,9 +663,9 @@
 
   <script src="pricing_bbl.js?v=1"></script>
   <script src="scoring_bbl.js?v=1"></script>
-  <script src="grain_bbl.js?v=1"></script>
-  <script src="schedule_bbl.js?v=2"></script>
-  <script src="squad_bbl.js?v=4"></script>
+  <script src="grain_bbl.js?v=2"></script>
+  <script src="schedule_bbl.js?v=3"></script>
+  <script src="squad_bbl.js?v=5"></script>
   <script src="captains_bbl.js?v=2"></script>
   <script src="share_bbl.js?v=2"></script>
   <script src="importmatch_bbl.js?v=1"></script>
@@ -769,7 +758,7 @@
       if (light) document.documentElement.dataset.theme = "light";
       else delete document.documentElement.dataset.theme;
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", light ? "#EFEEEA" : "#0B0E1C");
+      if (meta) meta.setAttribute("content", light ? "#EFEEEA" : "#0C1018");
       document.querySelectorAll("[data-theme-pick]").forEach((b) => b.classList.toggle("active", b.dataset.themePick === state.theme));
       if (G) G.applyGrain(light);
       paintSurfaces();
@@ -780,13 +769,16 @@
       if (mq.addEventListener) mq.addEventListener("change", onChange); else if (mq.addListener) mq.addListener(onChange);
     }
 
-    /** The brand's grain fields: the captain plate (Market) and the horizon (Live). */
+    /** Matte surfaces: keep the captain plate and Live top wash smooth with zero noise. */
     function paintSurfaces() {
-      if (!G) return;
-      const plate = document.querySelector("#captainsStripHost .plate");
-      if (plate && plate.offsetParent) G.paintEl(plate, plate.getBoundingClientRect().width < 700 ? "plateNarrow" : "plate");
       const hz = document.getElementById("horizon");
-      if (hz && state.nav === "live") G.paintEl(hz, isLight() ? "horizonPaper" : "horizonNight");
+      if (hz) {
+        hz.style.backgroundImage = state.nav === "live"
+          ? (isLight()
+            ? "linear-gradient(180deg, rgba(91, 134, 240, 0.09) 0%, rgba(239, 238, 234, 0) 100%)"
+            : "linear-gradient(180deg, rgba(27, 52, 104, 0.22) 0%, rgba(12, 16, 24, 0) 100%)")
+          : "none";
+      }
     }
     let resizeT = null;
     window.addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(paintSurfaces, 180); });
@@ -1025,18 +1017,17 @@
       const histOk = G && G.histReady();
       const tbody = document.getElementById("mktBody");
       if (!list.length) {
-        tbody.innerHTML = `<tr class="mkt-empty"><td colspan="10">No players match these filters.</td></tr>`;
+        tbody.innerHTML = `<tr class="mkt-empty"><td colspan="9">No players match these filters.</td></tr>`;
       } else tbody.innerHTML = list.map((p) => {
         const inSq = !!state.squad.ids[p.id];
         const watched = !!state.watchIds[p.id];
         const chgCls = p.projChange > 0 ? "up" : p.projChange < 0 ? "down" : "dim";
-        const distCls = p.beDist > 0 ? "up" : p.beDist < 0 ? "down" : "dim";
         const beTip = p.beRound !== null
           ? `<div class="tip-h">Round ${activeRound} breakeven</div><div class="tip-row"><span>Round total, ${p.nextGames} ${p.nextGames === 1 ? "match" : "matches"}</span><b>${p.beRound}</b></div><div class="tip-row"><span>Per match</span><b>${p.bePerGame}</b></div>${p.atFloor ? `<div class="tip-dim">At the $39.5K floor, so the price can't drop further.</div>` : ""}`
           : `<div class="tip-h">Breakeven</div><div class="tip-dim">Bye this round, so the price holds.</div>`;
         const av = p.avail;
         const avTag = av ? `<span class="avail-tag ${av.unavailable_r1 ? "" : "soft"}" data-tip="${esc(`<div class="tip-h">${esc(av.tag)}</div><div class="tip-dim">${esc(av.note || "")}</div>`)}">${esc(av.tag)}</span>` : "";
-        const sp = histOk ? G.spark(G.last10(p.id)) : `<span class="spark-none">&ndash;</span>`;
+        const sp = histOk ? G.spark(G.last10(p.id), { w: 148, h: 28 }) : `<span class="spark-none">&ndash;</span>`;
 
         return `
           <tr class="${inSq ? "in-sq" : ""} ${av && av.unavailable_r1 ? "row-unavail" : ""} ${state.inspectorId === p.id ? "row-sel" : ""}" data-pid="${p.id}">
@@ -1054,12 +1045,11 @@
             <td class="num">${fmtPrice(p.price)}</td>
             <td class="num dim">${p.owned.toFixed(1)}%</td>
             <td class="num dim">${p.lastAvg !== null ? `${p.lastAvg.toFixed(1)} <span class="g">(${p.lastGames}g)</span>` : "&ndash;"}</td>
-            <td class="c-sp">${sp}</td>
             <td class="center"><div class="n5">${p.sched5.map((x) => `<span class="${x.games >= 2 ? "dgr" : x.games === 0 ? "bye" : "sgl"}" title="Round ${x.round}: ${x.games === 0 ? "bye" : `${x.games} ${x.games === 1 ? "match" : "matches"}`}">${x.games >= 2 ? x.games : x.games === 0 ? "B" : "1"}</span>`).join("")}</div></td>
-            <td class="num" data-tip="${esc(beTip)}">${p.beRound === null ? `<span class="dim-3">&ndash;</span>` : `${p.beRound}${p.atFloor && p.beDist < 0 ? `<span class="be-gap dim-3">floor</span>` : p.beDist !== null ? `<span class="be-gap ${distCls}">${p.beDist > 0 ? "+" : ""}${p.beDist}</span>` : ""}`}</td>
+            <td class="num" data-tip="${esc(beTip)}">${p.beRound === null ? `<span class="dim-3">&ndash;</span>` : `${p.beRound}`}</td>
             <td class="num c-proj">${Math.round(p.projRound)}${p.projLo !== null && p.projHi !== null ? `<span class="proj-rng">${Math.round(p.projLo)}&ndash;${Math.round(p.projHi)}</span>` : ""}</td>
             <td class="num ${chgCls}">${fmtCash(p.projChange)}</td>
-            <td class="num dim">${fmtPrice(p.estPrice)}</td>
+            <td class="c-sp">${sp}</td>
           </tr>`;
       }).join("");
 
@@ -1339,8 +1329,6 @@
       .then((r) => r.json())
       .then((json) => {
         data = json;
-        if (data.pricing && data.pricing.K) document.getElementById("settingsMagicK").textContent = `K ${data.pricing.K}`;
-        if (data.pricing && data.pricing.calibrated_on) document.getElementById("settingsPricingNote").textContent = String(data.pricing.calibrated_on).replace(/\s*·\s*/g, ", ").replace(/\s*—\s*/g, ", ");
         computePlayers();
         renderAll();
         if (window.SCLabShare) window.SCLabShare.checkPendingImport();

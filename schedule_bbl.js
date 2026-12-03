@@ -178,12 +178,7 @@
         </div>
 
         <section>
-          <div class="sec-head">
-            <div>
-              <h2 class="h2">Every club, every round</h2>
-              <p class="note">Underlined <span class="num" style="color:var(--hi);text-decoration:underline;text-underline-offset:4px">2</span> is a double, <span class="num down">B</span> is a bye.</p>
-            </div>
-          </div>
+          <p class="note" style="margin:0 0 12px">Underlined <span class="num" style="color:var(--hi);text-decoration:underline;text-underline-offset:4px">2</span> is a double, <span class="num down">B</span> is a bye.</p>
           <div class="pl-matrix-wrap">
             <table class="pl-matrix">
               <thead>
