@@ -1,0 +1,104 @@
+// node --test tests/  — Live Match Centre core (live_bbl.js) on a real BBL|15 match.
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("fs");
+const path = require("path");
+
+const root = path.join(__dirname, "..");
+const L = require(path.join(root, "live_bbl.js"));
+const fx = JSON.parse(fs.readFileSync(path.join(root, "tests/fixtures/espn_bbl15_1493267.json"), "utf8"));
+const data = JSON.parse(fs.readFileSync(path.join(root, "bbl_data.json"), "utf8"));
+
+const parsed = L.parseSummary(fx.summary, fx.pbp);
+const byName = (n) => Object.values(parsed.players).find((p) => p.name === n);
+
+test("parses the match: teams, innings, result", () => {
+  assert.equal(parsed.id, "1493267");
+  assert.equal(parsed.state, "post");
+  assert.match(parsed.result, /Stars won by 8 wkts/);
+  assert.equal(parsed.teams.length, 2);
+  const mr = parsed.teams.find((t) => t.abbrev === "MR");
+  assert.equal(mr.score, "166/7");
+  assert.equal(parsed.innings.length, 2);
+  assert.equal(parsed.innings[0].batTeam, mr.espnId);
+  assert.equal(parsed.innings[0].batting[0].id, byName("Josh Brown").id); // opener first
+  assert.equal(Object.keys(parsed.players).length, 22);
+  assert.ok(parsed.dotsExact);
+});
+
+test("every player's score equals SuperCoach's official match score (22/22)", () => {
+  const exp = fx.expected_sc;
+  const matched = [];
+  for (const [name, pts] of Object.entries(exp)) {
+    const k = L.normName(name);
+    const last = L.normName(name.split(" ").slice(-1)[0]);
+    let p = Object.values(parsed.players).find((x) => L.normName(x.name) === k);
+    if (!p) p = Object.values(parsed.players).filter((x) => L.normName(x.lastName) === last)[0];
+    assert.ok(p, `no ESPN player for ${name}`);
+    assert.equal(L.scorePlayer(p).total, pts, `${name}: ${JSON.stringify(L.scorePlayer(p).parts)}`);
+    matched.push(name);
+  }
+  assert.equal(matched.length, 22);
+});
+
+test("byes / leg-byes are not dots (ball-by-ball correction)", () => {
+  const raw = L.parseSummary(fx.summary, null);
+  const corr = L.dotCorrections(fx.pbp);
+  const someone = Object.keys(corr)[0];
+  assert.ok(someone, "this match had leg-byes");
+  assert.equal(raw.players[someone].line.dots - corr[someone], parsed.players[someone].line.dots);
+  assert.equal(L.dotCorrections(null), null);
+  assert.equal(L.dotCorrections({ code: 2503 }), null); // ESPN error body: fall back to summary dots
+});
+
+test("run-out goes to ONE fielder: not the bowler (named in the ball text)", () => {
+  // "run out (Fraser-McGurk/Stow)", ball "Stow to Harper": Stow bowled it, so Fraser-McGurk gets the 20
+  assert.equal(byName("Jake Fraser-McGurk").line.runouts, 1);
+  assert.equal(byName("Callum Stow").line.runouts, 0);
+});
+
+test("matches ESPN athletes to SuperCoach players (nicknames, two Tom Rogers, club changes)", () => {
+  const map = L.matchPlayers(parsed, data.players, data.teams);
+  const sc = (espnName) => {
+    const id = map[byName(espnName).id];
+    return id && data.players.find((p) => p.id === id);
+  };
+  assert.equal(sc("Thomas Rogers").id, 140); // Stars' Tom Rogers, not the Renegades bowler
+  assert.equal(sc("Thomas Rogers").team, "MLS");
+  assert.equal(sc("Mitchell Swepson").name, "Mitch Swepson");
+  assert.equal(sc("Josh Brown").team, "MLR");
+  assert.equal(sc("Tom Curran").team, "BNE"); // changed club: matched league-wide (unique name)
+  assert.equal(sc("Mohammad Rizwan"), undefined); // not in BBL|16: no match, no guess
+  const ids = Object.values(map);
+  assert.equal(new Set(ids).size, ids.length, "one ESPN athlete per SuperCoach player");
+});
+
+test("squad total: best 11 of 12, captain x2, VC x2 only if the captain didn't play", () => {
+  const field = Array.from({ length: 12 }, (_, i) => i + 1);
+  const scores = {};
+  field.forEach((id) => (scores[id] = { pts: id * 10, played: true, done: true }));
+  // lowest (id 1, 10 pts) drops; captain 12 (120) doubled
+  let r = L.squadTotal(field, scores, 12, 11, 11);
+  assert.equal(r.dropped, 1);
+  assert.equal(r.total, (780 - 10) + 120);
+  // captain played no match and his matches are done -> VC doubled instead
+  scores[12] = { pts: 0, played: false, done: true };
+  r = L.squadTotal(field, scores, 12, 11, 11);
+  assert.equal(r.doubler, 11);
+  assert.equal(r.total, (660 - 10 - 0) + 10 + 110); // 12 dropped (0), 1 now counts, 11 doubled
+  // captain still to play -> no switch yet
+  scores[12] = { pts: 0, played: false, done: false };
+  assert.equal(L.squadTotal(field, scores, 12, 11, 11).doubler, 12);
+});
+
+test("clock state: pre before the start, in for 3.5 h, then post", () => {
+  const f = { start: "2026-12-12T20:10:00+11:00" };
+  const t = new Date(f.start).getTime();
+  assert.equal(L.clockState(f, t - 1), "pre");
+  assert.equal(L.clockState(f, t + 60e3), "in");
+  assert.equal(L.clockState(f, t + 3.6 * 3600e3), "post");
+});
+
+test("every fixture has an ESPN event id to poll", () => {
+  assert.equal(data.fixtures.filter((f) => !f.espn_event_id).length, 0);
+});

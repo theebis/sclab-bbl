@@ -41,6 +41,9 @@ EMBED = "notes,odds,player_stats,positions"
 OUT = os.path.join(HERE, "bbl_data.json")
 RAW_DIR = os.path.join(HERE, "debug", "raw")
 HIST_DIR = os.path.join(HERE, "history")
+AVAIL_PATH = os.path.join(HERE, "data", "availability.json")
+AVAIL_STATUSES = ("test", "out", "miss_g1", "early_exit", "doubt")
+AVAIL_FIELDS = ("status", "tag", "unavailable_r1", "out_rounds", "note", "verified")
 MATCH_HOURS = 3.5  # a T20 lasts ~3h15m; a match is "probably finished" this long after the start
 AEDT = dt.timezone(dt.timedelta(hours=11))
 
@@ -263,6 +266,39 @@ def stat_row(raw_rounds, pid, r):
     return None
 
 
+def load_availability(path=AVAIL_PATH):
+    """data/availability.json (hand-curated) -> its "players" dict, or {} if the file is missing."""
+    if not path or not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        doc = json.load(f)
+    return doc.get("players") or {}
+
+
+def attach_availability(players, avail):
+    """Set p["avail"] on every player: the curated entry (fields in AVAIL_FIELDS) or None.
+    An entry matches by "id" first, else by normalised name (+ "team" when given, so the two
+    Tom Rogers can't be mixed up). Returns the names that matched nobody (printed by the scraper)."""
+    by_id = {p["id"]: p for p in players}
+    for p in players:
+        p["avail"] = None
+    unmatched = []
+    for name, e in (avail or {}).items():
+        hit = by_id.get(e.get("id"))
+        if hit is None or norm_name(hit["name"]) != norm_name(name):
+            cands = [p for p in players if norm_name(p["name"]) == norm_name(name)
+                     and (not e.get("team") or p["team"] == e["team"])]
+            hit = cands[0] if len(cands) == 1 else None
+        if hit is None:
+            unmatched.append(name)
+            continue
+        hit["avail"] = {k: e.get(k) for k in AVAIL_FIELDS}
+        hit["avail"]["out_rounds"] = sorted(int(r) for r in e.get("out_rounds") or [])
+        hit["avail"]["unavailable_r1"] = bool(e.get("unavailable_r1"))
+        hit["avail"]["verified"] = bool(e.get("verified"))
+    return unmatched
+
+
 def build_players(raw, rules, rounds, now, model=None, player_hist=None):
     raw_rounds = raw["rounds"]
     player_hist = player_hist or {}
@@ -360,8 +396,9 @@ def project(prev_avg, prev_games, pts, games, price, games_next):
     return {"ppg": round(ppg, 1), "round": round(ppg * games_next, 1), "model": "v0-shrink"}
 
 
-def build(raw, now=None, model="auto"):
-    """model: "auto" = model/bbl_params.json if fitted (else v0), None = force v0, or (params, history)."""
+def build(raw, now=None, model="auto", avail="auto"):
+    """model: "auto" = model/bbl_params.json if fitted (else v0), None = force v0, or (params, history).
+    avail: "auto" = data/availability.json, None/{} = none, or a {name: entry} dict."""
     now = (now or dt.datetime.now(AEDT)).replace(microsecond=0)
     params, player_hist = projection_bbl.load() if model == "auto" else (model or (None, {}))
     settings = raw["settings"]
@@ -375,6 +412,9 @@ def build(raw, now=None, model="auto"):
     for x in rounds:
         x["status"] = round_status(x, now)
     players = build_players(raw, rules, rounds, now, params, player_hist)
+    unmatched = attach_availability(players, load_availability() if avail == "auto" else avail)
+    for name in unmatched:
+        print(f"  availability: no player matches {name!r} (check data/availability.json)")
     st = settings.get("competition") or {}
     min_price = min((p["price"] for p in players if p["price"]), default=pricing.MIN_PRICE)
     return {
@@ -445,6 +485,8 @@ def main(argv):
         json.dump(data, f, ensure_ascii=False, indent=1)
     save_history(data)
     r1 = data["rounds"][0]
+    flagged = [p for p in data["players"] if p.get("avail")]
+    print(f"  availability: {len(flagged)} flagged, {sum(p['avail']['unavailable_r1'] for p in flagged)} out for Round 1")
     print(f"Saved {OUT}: {len(data['players'])} players, {len(data['fixtures'])} matches, "
           f"{len(data['rounds'])} rounds; Round 1 DGR {r1['dgr']} starts {r1['start']}")
     return 0

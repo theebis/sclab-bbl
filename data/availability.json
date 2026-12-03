@@ -1,0 +1,73 @@
+{
+ "schema": "sclab-bbl-availability/v1",
+ "updated": "2026-12-03",
+ "about": "Hand-curated BBL|16 availability. update_bbl.py copies each entry onto the matching player as p.avail (match by id, else name + team). status: test | out | miss_g1 | early_exit | doubt. out_rounds = SuperCoach rounds he is expected to miss (unavailable_r1 must equal 1 in out_rounds). verified = confirmed by a published report; false = from team news we have not confirmed yet.",
+ "players": {
+  "Steve Smith": {
+   "id": 104, "team": "SY6",
+   "status": "test", "tag": "TEST", "unavailable_r1": true, "out_rounds": [1, 2, 3, 4, 5, 6],
+   "note": "Australia Test squad vs NZ (Dec 9–Jan 8)",
+   "verified": true, "source": "https://www.cricket.com.au/matches/series/CA:4605"
+  },
+  "Alex Carey": {
+   "id": 1, "team": "ADL",
+   "status": "test", "tag": "TEST", "unavailable_r1": true, "out_rounds": [1, 2, 3, 4, 5, 6],
+   "note": "Australia Test squad vs NZ (Dec 9–Jan 8)",
+   "verified": true, "source": "https://www.cricket.com.au/matches/series/CA:4605"
+  },
+  "Matt Renshaw": {
+   "id": 24, "team": "BNE",
+   "status": "test", "tag": "TEST", "unavailable_r1": true, "out_rounds": [1, 2, 3, 4, 5, 6],
+   "note": "Australia Test squad vs NZ (Dec 9–Jan 8)",
+   "verified": true, "source": "https://www.cricket.com.au/matches/series/CA:4605"
+  },
+  "Michael Neser": {
+   "id": 22, "team": "BNE",
+   "status": "test", "tag": "TEST", "unavailable_r1": true, "out_rounds": [1, 2, 3, 4, 5, 6],
+   "note": "Australia Test squad vs NZ (Dec 9–Jan 8)",
+   "verified": true, "source": "https://www.cricket.com.au/matches/series/CA:4605"
+  },
+  "Corey Rocchiccioli": {
+   "id": 99, "team": "SY6",
+   "status": "test", "tag": "TEST", "unavailable_r1": true, "out_rounds": [1, 2, 3, 4, 5, 6],
+   "note": "Australia Test squad vs NZ (Dec 9–Jan 8)",
+   "verified": true, "source": "https://www.cricket.com.au/matches/series/CA:4605"
+  },
+  "Xavier Bartlett": {
+   "id": 13, "team": "BNE",
+   "status": "out", "tag": "OUT", "unavailable_r1": true, "out_rounds": [1, 2, 3, 4],
+   "note": "Knee surgery (~6 weeks from Nov 25); late-season return possible",
+   "verified": true, "source": "https://www.ap7am.com/en/140114/bartlett-undergoes-knee-surgery-bbl-and-test-ambitions-take-a-hit"
+  },
+  "Tom Curran": {
+   "id": 15, "team": "BNE",
+   "status": "out", "tag": "MISS R1", "unavailable_r1": true, "out_rounds": [1, 2],
+   "note": "Misses first 3 matches (all of Round 1 and Heat's Round 2 game)",
+   "verified": false, "source": null
+  },
+  "Mustafizur Rahman": {
+   "id": 126, "team": "MLR",
+   "status": "miss_g1", "tag": "MISS G1", "unavailable_r1": true, "out_rounds": [1],
+   "note": "Misses Chennai opener (Renegades' only Round 1 match); available from Game 2",
+   "verified": true, "source": "https://www.cricket.com.au/news/4602869/mustafizur-rahman-signs-with-melbourne-renegades-big-bash-leagues-2026-2027-bbl16-bangladesh-quick-ronchi"
+  },
+  "Sam Billings": {
+   "id": 106, "team": "SYT",
+   "status": "doubt", "tag": "ILT20?", "unavailable_r1": false, "out_rounds": [],
+   "note": "Early ILT20 overlap risk",
+   "verified": false, "source": null
+  },
+  "Rishad Hossain": {
+   "id": 36, "team": "HOB",
+   "status": "early_exit", "tag": "DEPARTS R8", "unavailable_r1": false, "out_rounds": [9],
+   "note": "Available for Hurricanes' first 8 games; leaves during Round 8 (misses its 2nd game)",
+   "verified": false, "source": null
+  },
+  "Jamie Overton": {
+   "id": 70, "team": "MLS",
+   "status": "early_exit", "tag": "6+ GAMES", "unavailable_r1": false, "out_rounds": [],
+   "note": "Signed for at least 6 games; may leave before the last rounds",
+   "verified": false, "source": null
+  }
+ }
+}

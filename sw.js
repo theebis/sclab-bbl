@@ -1,5 +1,5 @@
 /* SCLab BBL offline service worker */
-const VERSION = "sclab-bbl-v1";
+const VERSION = "sclab-bbl-v2";
 const SHELL = ["./", "manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {

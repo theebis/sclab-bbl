@@ -17,8 +17,48 @@ TOP_KEYS = ["schema", "season", "competition", "lastUpdated", "scUpdated", "stat
             "teams", "rounds", "fixtures", "players"]
 PLAYER_KEYS = ["id", "first_name", "last_name", "name", "team", "team_id", "positions", "dpp", "price", "start_price",
                "price_change", "owned", "games", "total_points", "avg", "last_season", "rounds", "next_round",
-               "next_games", "next_lock", "be", "proj", "locked", "active", "injury"]
+               "next_games", "next_lock", "be", "proj", "locked", "active", "injury", "avail"]
 POSITIONS = {"WKP", "BAT", "BWL"}
+AVAIL_STATUSES = {"test", "out", "miss_g1", "early_exit", "doubt"}
+AVAIL_KEYS = {"status", "tag", "unavailable_r1", "out_rounds", "note", "verified"}
+
+
+def check_avail(a, n_rounds):
+    """Schema of one p.avail entry (None = no news). Returns a list of problems."""
+    if a is None:
+        return []
+    if not isinstance(a, dict):
+        return [f"avail is {type(a).__name__}, expected object or null"]
+    out = []
+    if set(a) != AVAIL_KEYS:
+        out.append(f"avail keys {sorted(a)} != {sorted(AVAIL_KEYS)}")
+        return out
+    if a["status"] not in AVAIL_STATUSES:
+        out.append(f"avail.status {a['status']!r} not one of {sorted(AVAIL_STATUSES)}")
+    if not isinstance(a["tag"], str) or not 1 <= len(a["tag"]) <= 12:
+        out.append(f"avail.tag {a['tag']!r} must be 1-12 characters")
+    if not isinstance(a["note"], str) or not 3 <= len(a["note"]) <= 120:
+        out.append(f"avail.note must be 3-120 characters")
+    if not isinstance(a["unavailable_r1"], bool) or not isinstance(a["verified"], bool):
+        out.append("avail.unavailable_r1 / verified must be true or false")
+    rs = a["out_rounds"]
+    if not isinstance(rs, list) or rs != sorted(set(rs)) or any(not isinstance(r, int) or not 1 <= r <= n_rounds for r in rs):
+        out.append(f"avail.out_rounds {rs!r} must be sorted unique rounds 1..{n_rounds}")
+    elif a["unavailable_r1"] != (1 in rs):
+        out.append(f"avail.unavailable_r1 is {a['unavailable_r1']} but out_rounds is {rs}")
+    return out
+
+
+def avail_warnings(data, path=None):
+    """Curated entries in data/availability.json that no player carries (typo or player left the feed)."""
+    path = path or os.path.join(HERE, "data", "availability.json")
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        cur = json.load(f).get("players") or {}
+    carried = {p["id"] for p in data["players"] if p.get("avail")}
+    return [f"availability entry {n!r} (id {e.get('id')}) is not on any player" for n, e in cur.items()
+            if e.get("id") not in carried]
 
 
 def check(data):
@@ -153,6 +193,8 @@ def check(data):
             want = pricing.calc_breakeven(p["price"], p["next_games"], form)
             if p["be"] != want:
                 err(f"{tag}: be {p['be']} != recomputed {want}")
+        for problem in check_avail(p.get("avail"), rules["scoring_rounds"]):
+            err(f"{tag}: {problem}")
         pj = p["proj"] or {}
         for k in ("ppg", "round", "model"):
             if k not in pj:
@@ -189,7 +231,11 @@ def main(argv):
         for e in errors[:60]:
             print("  -", e)
         return 1
+    for w in avail_warnings(data):
+        print("  warning:", w)
     r1 = data["rounds"][0]
+    flagged = [p for p in data["players"] if p.get("avail")]
+    print(f"availability: {len(flagged)} flagged, {sum(p['avail']['unavailable_r1'] for p in flagged)} out for Round 1")
     print(f"check_data OK: {len(data['players'])} players, {len(data['fixtures'])} matches, {len(data['rounds'])} rounds, "
           f"Round 1 DGR {', '.join(r1['dgr']) or 'none'}, first lock {r1['start']}")
     return 0

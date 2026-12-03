@@ -239,6 +239,8 @@
 
       const dgr = p.nextGames >= 2;
       const bye = p.nextGames === 0;
+      const av = p.avail;
+      const avHtml = av ? `<span class="avail-tag ${av.unavailable_r1 ? "out" : "warn"}" title="${esc(av.note || "")}">${esc(av.tag)}</span>` : "";
       return `
         <div class="sq-card ${isSel ? "selected" : ""} ${isSwappable ? "swappable" : ""} ${isCap ? "is-cap" : ""} ${isDrop ? "is-drop" : ""}" data-sq-slot="${slot.key}" data-sq-pid="${p.id}">
           ${isDrop ? `<div class="sq-drop-ribbon">Lowest · not counted (best 11 of 12)</div>` : ""}
@@ -252,6 +254,7 @@
                   <span>·</span>
                   <span class="mono">${fmtPrice(p.price)}</span>
                   ${dgr ? `<span class="mini-dgr">2G</span>` : bye ? `<span class="mini-bye">BYE</span>` : ""}
+                  ${avHtml}
                   ${locked ? `<span class="mini-lock" title="Team locked">🔒</span>` : ""}
                 </div>
               </div>
@@ -294,7 +297,7 @@
       const cands = allComputed
         .filter((p) => !byId[p.id] && canFill(p, slot.need))
         .filter((p) => !q || p.name.toLowerCase().includes(q) || p.team.toLowerCase().includes(q) || p.positions.join("/").toLowerCase().includes(q))
-        .sort((a, b) => (b.nextGames - a.nextGames) || (b.projRound - a.projRound) || (b.owned - a.owned))
+        .sort((a, b) => ((a.avail && a.avail.unavailable_r1 ? 1 : 0) - (b.avail && b.avail.unavailable_r1 ? 1 : 0)) || (b.nextGames - a.nextGames) || (b.projRound - a.projRound) || (b.owned - a.owned))
         .slice(0, 60);
 
       pickerHtml = `
@@ -303,7 +306,7 @@
             <div class="sq-modal-head">
               <div>
                 <div class="sq-modal-title">Pick ${slot.label} Player</div>
-                <div class="sq-modal-sub">Cap left: <span class="mono ${remainingCap < 0 ? "neg-text" : "pos-text"}">${fmtPrice(remainingCap)}</span> · Round ${activeRound} DGR players sorted first</div>
+                <div class="sq-modal-sub">Cap left: <span class="mono ${remainingCap < 0 ? "neg-text" : "pos-text"}">${fmtPrice(remainingCap)}</span> · Available R${activeRound} DGR players sorted first</div>
               </div>
               <button type="button" class="ghost-btn" id="sqPickerClose">Close</button>
             </div>
@@ -311,13 +314,14 @@
             <div class="sq-picker-list">
               ${cands.map((p) => {
                 const over = p.price > remainingCap;
+                const av = p.avail;
                 return `
-                  <div class="sq-pick-row ${over ? "over" : ""}" data-pick-pid="${p.id}">
+                  <div class="sq-pick-row ${over || (av && av.unavailable_r1) ? "over" : ""}" data-pick-pid="${p.id}">
                     <div class="sq-pick-left">
                       ${teamBadgeHtml(p.team, true)}
                       <div>
-                        <div class="sq-pick-name">${esc(p.name)} ${p.dpp ? `<span class="dpp-tag">${esc(p.positions.join("/"))}</span>` : `<span class="muted-text" style="font-size:11px">${esc(p.positions[0])}</span>`}</div>
-                        <div class="sq-pick-sub mono">Own ${p.owned.toFixed(1)}% · BE ${p.beRound === null ? "—" : p.beRound} · Proj ${Math.round(p.projRound)} ${p.nextGames >= 2 ? `<span class="mini-dgr">2G</span>` : ""}</div>
+                        <div class="sq-pick-name">${esc(p.name)} ${p.dpp ? `<span class="dpp-tag">${esc(p.positions.join("/"))}</span>` : `<span class="muted-text" style="font-size:11px">${esc(p.positions[0])}</span>`} ${av ? `<span class="avail-tag ${av.unavailable_r1 ? "out" : "warn"}">${esc(av.tag)}</span>` : ""}</div>
+                        <div class="sq-pick-sub mono">Own ${p.owned.toFixed(1)}% · BE ${p.beRound === null ? "—" : p.beRound} · Proj ${Math.round(p.projRound)} ${p.nextGames >= 2 ? `<span class="mini-dgr">2G</span>` : ""}${av && av.note ? ` · ${esc(av.note)}` : ""}</div>
                       </div>
                     </div>
                     <div class="sq-pick-right">
@@ -333,6 +337,8 @@
       `;
     }
 
+    const anyV1 = window.SCLAB.getAllPlayers().some((p) => p.modelTag && p.modelTag.startsWith("v1"));
+
     root.innerHTML = `
       <div class="bbl-page">
         <div class="bbl-hero-bar">
@@ -341,7 +347,7 @@
             <p class="bbl-sub">12 on field (1 WKP · 5 BAT · 5 BWL · 1 FLX) · Best 11 count · Captain 2× · 5 Bench · $2.0M Salary Cap</p>
           </div>
           <div class="sq-head-actions">
-            <button type="button" class="ghost-btn" id="sqAutoBuildBtn" title="Build a balanced sample Round 1 DGR squad under $2.0M">Auto-fill R1 DGR Squad</button>
+            <button type="button" class="ghost-btn" id="sqSendPhoneBtn" title="Share or move this squad via QR code">Send to phone</button>
             <button type="button" class="ghost-btn" id="sqOptimiseBtn" title="Place highest projected players on field &amp; optimise DPP slots">Optimise Field</button>
             ${players.length ? `<button type="button" class="ghost-btn danger-btn" id="sqClearBtn">Clear</button>` : ""}
           </div>
@@ -355,7 +361,7 @@
           </div>
           <div class="sq-stat">
             <span class="sq-stat-l">R${activeRound} Projected (Best 11 + C)</span>
-            <span class="sq-stat-v mono">${Math.round(projTotal)} <span class="v0-pill">SCLab v0</span></span>
+            <span class="sq-stat-v mono">${Math.round(projTotal)} <span class="v0-pill">${anyV1 ? "SCLab v1" : "SCLab v0"}</span></span>
             <span class="sq-stat-s">${fieldPlayers.length}/12 starters filled</span>
           </div>
           <div class="sq-stat">
@@ -546,8 +552,8 @@
       });
     });
 
-    const autoBtn = document.getElementById("sqAutoBuildBtn");
-    if (autoBtn) autoBtn.addEventListener("click", () => autoBuildSampleSquad());
+    const shareBtn = document.getElementById("sqSendPhoneBtn");
+    if (shareBtn) shareBtn.addEventListener("click", () => { if (window.SCLabShare) window.SCLabShare.open(); });
 
     const optBtn = document.getElementById("sqOptimiseBtn");
     if (optBtn) optBtn.addEventListener("click", () => {
@@ -590,79 +596,6 @@
     }
   }
 
-  // Smart greedy sample Round 1 DGR squad builder under $2.0M cap (17 players, 2 WKP / 7 BAT / 7 BWL / 1 FLX)
-  function autoBuildSampleSquad() {
-    const { data, state, getAllPlayers, saveState, renderAll } = window.SCLAB;
-    const cap = (data.rules && data.rules.salary_cap) || 2000000;
-    const pool = getAllPlayers();
-    const chosen = [];
-    const used = new Set();
-    const minPrice = (data.pricing && data.pricing.min_price) || 39500;
-
-    // Pick 12 strong on-field players prioritizing R1 DGR value, then 5 cheap bench cash/loophole slots
-    const targetSlots = [
-      ...BENCH_SLOTS.map((s) => ({ ...s, cheap: true })),
-      ...FIELD_SLOTS.map((s) => ({ ...s, cheap: false }))
-    ];
-    const slotsMap = {};
-    let spent = 0;
-
-    // First reserve cheap bench players (including $42K-$70K rookies/DGR bench)
-    for (const s of BENCH_SLOTS) {
-      const cands = pool
-        .filter((p) => !used.has(p.id) && canFill(p, s.need))
-        .sort((a, b) => (a.price - b.price) || (b.nextGames - a.nextGames) || (b.projRound - a.projRound));
-      const pick = cands[0];
-      if (pick) {
-        chosen.push(pick);
-        used.add(pick.id);
-        slotsMap[s.key] = pick.id;
-        spent += pick.price;
-      }
-    }
-
-    // Then fill 12 on-field slots staying within cap
-    for (let idx = 0; idx < FIELD_SLOTS.length; idx++) {
-      const s = FIELD_SLOTS[idx];
-      const slotsLeftAfter = FIELD_SLOTS.length - 1 - idx;
-      const maxAllowed = cap - spent - slotsLeftAfter * 65000;
-      const cands = pool
-        .filter((p) => !used.has(p.id) && canFill(p, s.need) && p.price <= maxAllowed)
-        .sort((a, b) => {
-          const sa = a.projRound + (a.nextGames >= 2 ? 25 : 0) + a.owned * 0.4;
-          const sb = b.projRound + (b.nextGames >= 2 ? 25 : 0) + b.owned * 0.4;
-          return sb - sa;
-        });
-      const fallback = pool.filter((p) => !used.has(p.id) && canFill(p, s.need)).sort((a, b) => a.price - b.price);
-      const pick = cands[0] || fallback[0];
-      if (pick) {
-        chosen.push(pick);
-        used.add(pick.id);
-        slotsMap[s.key] = pick.id;
-        spent += pick.price;
-      }
-    }
-
-    const idsObj = {};
-    chosen.forEach((p) => { idsObj[p.id] = true; });
-    const fieldOrdered = FIELD_SLOTS.map((s) => chosen.find((p) => p.id === slotsMap[s.key])).filter(Boolean).sort((a, b) => b.projRound - a.projRound);
-    // Pick earliest-locking DGR gun as VC and later-locking gun as C for a working loophole demo!
-    const dgrField = fieldOrdered.filter((p) => p.nextGames >= 2);
-    const byLock = [...(dgrField.length >= 2 ? dgrField : fieldOrdered)].sort((a, b) => new Date(a.nextLock || 0) - new Date(b.nextLock || 0));
-    const vc = byLock[0] || fieldOrdered[1] || null;
-    const capP = fieldOrdered.find((p) => p.id !== (vc && vc.id) && new Date(p.nextLock || 0) > new Date((vc && vc.nextLock) || 0)) || fieldOrdered[0] || null;
-
-    state.squad = {
-      ids: idsObj,
-      slots: slotsMap,
-      captainId: capP ? capP.id : null,
-      vcId: vc ? vc.id : null,
-      emergencies: {}
-    };
-    saveState();
-    renderAll();
-  }
-
   window.SCLabSquad = {
     FIELD_SLOTS,
     BENCH_SLOTS,
@@ -670,7 +603,6 @@
     canFill,
     solveAssignment,
     isLegalAdd,
-    render: renderSquad,
-    autoBuildSampleSquad
+    render: renderSquad
   };
 })();

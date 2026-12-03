@@ -267,6 +267,59 @@
       font-size: 9.5px; font-weight: 700; padding: 1px 4px; border-radius: 4px;
       background: var(--neg-bg); color: var(--neg); border: 1px solid var(--neg-border); font-family: var(--mono);
     }
+    .avail-tag {
+      font-size: 9.5px; font-weight: 700; padding: 1px 5px; border-radius: 4px; font-family: var(--mono); letter-spacing: 0.02em;
+    }
+    .avail-tag.out { background: var(--neg-bg); color: var(--neg); border: 1px solid var(--neg-border); }
+    .avail-tag.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+    .mkt-table tbody tr.row-unavail { opacity: 0.64; }
+    .mkt-table tbody tr.row-unavail:hover { opacity: 1; }
+    .insp-avail-banner {
+      padding: 9px 11px; border-radius: 8px; font-size: 12px; line-height: 1.4;
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+    .insp-avail-banner.out { background: var(--neg-bg); border: 1px solid var(--neg-border); color: var(--text-primary); }
+    .insp-avail-banner.warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--text-primary); }
+    .toggle-pill {
+      padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg-card); font-size: 11.5px; font-weight: 600; color: var(--text-secondary);
+    }
+    .toggle-pill:hover { border-color: var(--border-strong); color: var(--text-primary); }
+    .toggle-pill.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
+
+    /* Captain & VC Picks Strip */
+    .cap-strip {
+      padding: 10px 20px 12px; border-bottom: 1px solid var(--border); background: var(--bg-surface);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .cap-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .cap-head-l { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .cap-title { font-size: 12.5px; font-weight: 700; color: var(--text-primary); }
+    .cap-sub { font-size: 11px; color: var(--text-tertiary); }
+    .cap-head-r { display: flex; align-items: center; gap: 6px; }
+    .cap-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .cap-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      cursor: pointer; transition: border-color 110ms, background 110ms;
+    }
+    .cap-card:hover { border-color: var(--border-strong); background: var(--bg-elev); }
+    .cap-card-l { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .cap-badge {
+      font-family: var(--mono); font-size: 10.5px; font-weight: 800; width: 26px; height: 22px;
+      border-radius: 6px; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .cap-badge.c { background: var(--warn); color: #111; }
+    .cap-badge.vc { background: var(--accent); color: #fff; }
+    .cap-badge.rd { background: var(--bg-elev); color: var(--text-secondary); border: 1px solid var(--border); }
+    .cap-info { min-width: 0; }
+    .cap-name { font-weight: 600; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cap-why { font-size: 11px; color: var(--text-tertiary); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cap-card-r { text-align: right; flex-shrink: 0; }
+    .cap-pct { font-size: 13.5px; font-weight: 700; color: var(--accent-ink); }
+    .cap-proj { font-size: 10.5px; }
+    @media (max-width: 960px) { .cap-cards { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) { .cap-strip { padding: 8px 12px 10px; } .cap-sub { display: none; } }
 
     .sched-strip { display: inline-flex; gap: 4px; }
     .sched-pill {
@@ -563,6 +616,7 @@
         <button type="button" class="nav-item active" data-nav="market"><span class="nav-item-l">≡ Market</span><span class="nav-cnt" id="cntAll">—</span></button>
         <button type="button" class="nav-item" data-nav="schedule"><span class="nav-item-l">▦ DGR &amp; Bye Planner</span><span class="nav-cnt">9R</span></button>
         <button type="button" class="nav-item" data-nav="squad"><span class="nav-item-l">◎ My Squad</span><span class="nav-cnt" id="cntSquad">0/17</span></button>
+        <button type="button" class="nav-item" data-nav="live"><span class="nav-item-l"><span class="dot neg" id="sbLiveDot" style="display:none;"></span>⚡ Live Matches</span><span class="nav-cnt" id="cntLive">R1</span></button>
       </div>
 
       <div class="nav-label">Market Views</div>
@@ -570,6 +624,7 @@
         <button type="button" class="nav-item" data-view="dgr"><span class="nav-item-l"><span class="dot pos"></span>R1 Doubles (DGR)</span><span class="nav-cnt" id="cntDgr">—</span></button>
         <button type="button" class="nav-item" data-view="cows"><span class="nav-item-l"><span class="dot warn"></span>Cash Cows</span><span class="nav-cnt" id="cntCows">—</span></button>
         <button type="button" class="nav-item" data-view="dpp"><span class="nav-item-l"><span class="dot acc"></span>Dual-Position (DPP)</span><span class="nav-cnt" id="cntDpp">—</span></button>
+        <button type="button" class="nav-item" data-view="unavail"><span class="nav-item-l"><span class="dot neg"></span>Test / Out / Watch</span><span class="nav-cnt" id="cntUnavail">—</span></button>
         <button type="button" class="nav-item" data-view="squad"><span class="nav-item-l"><span class="dot pos"></span>My Players</span><span class="nav-cnt" id="cntMine">0</span></button>
         <button type="button" class="nav-item" data-view="watch"><span class="nav-item-l"><span class="dot warn"></span>Watchlist</span><span class="nav-cnt" id="cntWatch">0</span></button>
       </div>
@@ -598,6 +653,7 @@
             <span class="topbar-cnt" id="mktShowing"></span>
           </div>
           <div class="topbar-right">
+            <button type="button" class="toggle-pill" id="hideUnavailBtn" title="Hide players confirmed Out or on Test duty">Hide Test/Out</button>
             <div class="seg" id="posFilterSeg">
               <button type="button" class="seg-btn active" data-pos="ALL">All</button>
               <button type="button" class="seg-btn" data-pos="WKP">WKP</button>
@@ -608,10 +664,12 @@
               <span class="dim-text">⌕</span>
               <input type="text" id="mktSearch" placeholder="Search player or club..." />
             </div>
+            <button type="button" class="icon-btn" id="mobTopSettingsBtn" title="Settings &amp; Appearance">⚙</button>
           </div>
         </header>
 
         <div class="summary-strip" id="mktSummaryStrip"></div>
+        <div id="captainsStripHost"></div>
 
         <div class="table-wrap">
           <table class="mkt-table">
@@ -639,6 +697,9 @@
 
       <!-- SQUAD VIEW -->
       <section id="squadViewRoot" style="display:none;flex:1;"></section>
+
+      <!-- LIVE VIEW -->
+      <section id="liveViewRoot" style="display:none;flex:1;"></section>
     </main>
   </div>
 
@@ -647,7 +708,7 @@
     <button type="button" class="mob-tab active" data-nav="market"><span>≡</span><span>Market</span></button>
     <button type="button" class="mob-tab" data-nav="schedule"><span>▦</span><span>Planner</span></button>
     <button type="button" class="mob-tab" data-nav="squad"><span>◎</span><span>Squad</span></button>
-    <button type="button" class="mob-tab" id="mobSettingsBtn"><span>⚙</span><span>Settings</span></button>
+    <button type="button" class="mob-tab" data-nav="live"><span>⚡</span><span>Live</span></button>
   </nav>
 
   <!-- Player Profile Inspector -->
@@ -693,8 +754,12 @@
   <div class="toast" id="toast"></div>
 
   <script src="pricing_bbl.js?v=1"></script>
+  <script src="scoring_bbl.js?v=1"></script>
   <script src="schedule_bbl.js?v=1"></script>
-  <script src="squad_bbl.js?v=1"></script>
+  <script src="squad_bbl.js?v=2"></script>
+  <script src="captains_bbl.js?v=1"></script>
+  <script src="share_bbl.js?v=1"></script>
+  <script src="live_bbl.js?v=1"></script>
   <script>
   (function () {
     "use strict";
@@ -703,10 +768,11 @@
     const DATA_URL = new URL("bbl_data.json", location.href).href;
 
     const state = {
-      nav: "market", // market | schedule | squad
-      view: "all",   // all | dgr | cows | dpp | squad | watch
+      nav: "market", // market | schedule | squad | live
+      view: "all",   // all | dgr | cows | dpp | unavail | squad | watch
       pos: "ALL",    // ALL | WKP | BAT | BWL
       club: null,    // null or team code
+      hideUnavail: false,
       search: "",
       sortCol: "projRound",
       sortDir: "desc",
@@ -811,6 +877,8 @@
         const projLo = p.proj && (p.proj.round_lo ?? p.proj.lo) != null ? Number(p.proj.round_lo ?? p.proj.lo) : null;
         const projHi = p.proj && (p.proj.round_hi ?? p.proj.hi) != null ? Number(p.proj.round_hi ?? p.proj.hi) : null;
         const modelTag = (p.proj && p.proj.model) || "v0-shrink";
+        const role = (p.proj && p.proj.role) || null;
+        const avail = p.avail || null;
 
         const beObj = P.calcBreakeven({ price: p.price, games: nextGames, formHistory, K });
         const estPrice = nextGames > 0 ? P.projectPrice({ price: p.price, points: projRound, games: nextGames, formHistory, K }) : p.price;
@@ -833,6 +901,8 @@
           projLo,
           projHi,
           modelTag,
+          role,
+          avail,
           estPrice,
           projChange,
           beDist: beObj && beObj.round !== null ? Math.round(projRound - beObj.round) : null,
@@ -895,10 +965,12 @@
       const q = state.search.trim().toLowerCase();
       let list = computed.filter((p) => {
         if (state.view === "dgr" && p.nextGames < 2) return false;
-        if (state.view === "cows" && !(p.projChange >= 8000 || (p.price <= 75000 && p.nextGames >= 2))) return false;
+        if (state.view === "cows" && !(p.projChange >= 4000 || (p.price <= 75000 && p.nextGames >= 2))) return false;
         if (state.view === "dpp" && !p.dpp) return false;
+        if (state.view === "unavail" && !p.avail) return false;
         if (state.view === "squad" && !state.squad.ids[p.id]) return false;
         if (state.view === "watch" && !state.watchIds[p.id]) return false;
+        if (state.hideUnavail && state.view !== "unavail" && p.avail && p.avail.unavailable_r1) return false;
         if (state.pos !== "ALL" && !p.positions.includes(state.pos)) return false;
         if (state.club && p.team !== state.club) return false;
         if (q && !p.name.toLowerCase().includes(q) && !p.team.toLowerCase().includes(q) && !p.positions.join("/").toLowerCase().includes(q)) return false;
@@ -922,10 +994,16 @@
       document.getElementById("cntAll").textContent = computed.length;
       document.getElementById("cntSquad").textContent = `${sq.length}/17`;
       document.getElementById("cntDgr").textContent = computed.filter((p) => p.nextGames >= 2).length;
-      document.getElementById("cntCows").textContent = computed.filter((p) => p.projChange >= 8000 || (p.price <= 75000 && p.nextGames >= 2)).length;
+      document.getElementById("cntCows").textContent = computed.filter((p) => p.projChange >= 4000 || (p.price <= 75000 && p.nextGames >= 2)).length;
       document.getElementById("cntDpp").textContent = computed.filter((p) => p.dpp).length;
+      document.getElementById("cntUnavail").textContent = computed.filter((p) => !!p.avail).length;
       document.getElementById("cntMine").textContent = sq.length;
       document.getElementById("cntWatch").textContent = Object.keys(state.watchIds).length;
+      const liveNow = !!(window.SCLabLive && window.SCLabLive.anyLive && window.SCLabLive.anyLive());
+      const ldot = document.getElementById("sbLiveDot");
+      if (ldot) ldot.style.display = liveNow ? "inline-block" : "none";
+      const huBtn = document.getElementById("hideUnavailBtn");
+      if (huBtn) huBtn.classList.toggle("on", !!state.hideUnavail);
 
       document.querySelectorAll("[data-nav]").forEach((b) => {
         b.classList.toggle("active", b.dataset.nav === state.nav && (b.dataset.nav !== "market" || (state.view === "all" && !state.club)));
@@ -955,13 +1033,16 @@
       const sq = getSquadPlayers();
       const cap = (data.rules && data.rules.salary_cap) || 2000000;
       const capLeft = cap - sq.reduce((s, p) => s + p.price, 0);
-      const topCow = [...computed].sort((a, b) => b.projChange - a.projChange)[0];
       const activeRound = data.status.live_round ?? data.status.upcoming_round ?? 1;
       const rObj = (data.rounds || []).find((r) => r.round === activeRound) || data.rounds[0];
 
-      const viewLabels = { all: "BBL|16 Market", dgr: `Round ${activeRound} Doubles (DGR)`, cows: "Cash Cows", dpp: "Dual-Position Players", squad: "My Players", watch: "Watchlist" };
+      const viewLabels = { all: "BBL|16 Market", dgr: `Round ${activeRound} Doubles (DGR)`, cows: "Cash Cows", dpp: "Dual-Position Players", unavail: "Test Duty, Injuries & Watchlist", squad: "My Players", watch: "Watchlist" };
       document.getElementById("mktTitle").textContent = state.club ? `${data.teams[state.club].name} · Market` : (viewLabels[state.view] || "BBL|16 Market");
       document.getElementById("mktShowing").textContent = `${list.length} players`;
+
+      if (window.SCLabCaptains) window.SCLabCaptains.render();
+
+      const topCow = [...computed].filter((p) => !(p.avail && p.avail.unavailable_r1)).sort((a, b) => b.projChange - a.projChange)[0];
 
       document.getElementById("mktSummaryStrip").innerHTML = `
         <div class="sum-chip">R${activeRound} Doubles <b class="pos-text">${(rObj.dgr || []).join(" · ")}</b></div>
@@ -987,15 +1068,18 @@
           ? `<div class="tip-h">R${activeRound} Breakeven</div><div class="tip-row"><span>Round total (${p.nextGames}G)</span><b>${p.beRound}</b></div><div class="tip-row"><span>Per match</span><b>${p.bePerGame}</b></div>${p.atFloor ? `<div class="tip-dim">At $39.5K floor — can't drop further</div>` : ""}`
           : `<div class="tip-h">Breakeven</div><div class="tip-dim">Bye this round — price holds</div>`;
 
+        const av = p.avail;
+        const avPill = av ? `<span class="avail-tag ${av.unavailable_r1 ? "out" : "warn"}" data-tip="${esc(`<div class="tip-h">${av.tag}</div><div class="tip-dim">${av.note || ""}</div>`)}">${esc(av.tag)}</span>` : "";
+
         return `
-          <tr class="${inSq ? "in-sq" : ""} ${state.inspectorId === p.id ? "row-sel" : ""}" data-pid="${p.id}">
+          <tr class="${inSq ? "in-sq" : ""} ${av && av.unavailable_r1 ? "row-unavail" : ""} ${state.inspectorId === p.id ? "row-sel" : ""}" data-pid="${p.id}">
             <td>
               <div class="pl-cell">
                 <button type="button" class="star-btn ${watched ? "on" : ""}" data-watch="${p.id}" title="Watchlist">${watched ? "★" : "☆"}</button>
                 <button type="button" class="add-btn ${inSq ? "on" : ""}" data-toggle-sq="${p.id}" title="${inSq ? "Remove from squad" : "Add to squad"}">${inSq ? "SQ" : "+"}</button>
                 ${teamBadgeHtml(p.team, true)}
                 <div>
-                  <div class="pl-name">${esc(p.name)}</div>
+                  <div class="pl-name">${esc(p.name)} ${avPill}</div>
                   <div class="pl-sub">
                     <span>${esc(p.positions.join("/"))}</span>
                     ${p.dpp ? `<span class="dpp-tag">DPP</span>` : ""}
@@ -1029,12 +1113,13 @@
       document.getElementById("mobMarketCards").innerHTML = list.map((p) => {
         const inSq = !!state.squad.ids[p.id];
         const chgCls = p.projChange > 0 ? "pos-text" : p.projChange < 0 ? "neg-text" : "muted-text";
+        const av = p.avail;
         return `
           <div class="mob-card ${inSq ? "in-sq" : ""}" data-pid="${p.id}">
             <div class="mob-card-l">
               <button type="button" class="add-btn ${inSq ? "on" : ""}" data-toggle-sq="${p.id}">${inSq ? "SQ" : "+"}</button>
               <div style="min-width:0;">
-                <div class="pl-name">${esc(p.name)} ${p.nextGames >= 2 ? `<span class="mini-dgr">2G</span>` : ""}</div>
+                <div class="pl-name">${esc(p.name)} ${p.nextGames >= 2 ? `<span class="mini-dgr">2G</span>` : ""} ${av ? `<span class="avail-tag ${av.unavailable_r1 ? "out" : "warn"}">${esc(av.tag)}</span>` : ""}</div>
                 <div class="pl-sub">${esc(p.team)} · ${esc(p.positions.join("/"))} · <span class="mono">${fmtPrice(p.price)}</span></div>
               </div>
             </div>
@@ -1098,6 +1183,7 @@
           <button type="button" class="ghost-btn sm" id="inspCloseBtn">Close</button>
         </div>
         <div class="insp-body">
+          ${p.avail ? `<div class="insp-avail-banner ${p.avail.unavailable_r1 ? "out" : "warn"}"><span class="avail-tag ${p.avail.unavailable_r1 ? "out" : "warn"}">${esc(p.avail.tag)}</span><span>${esc(p.avail.note || "Availability flagged")}</span></div>` : ""}
           <div class="insp-actions">
             <button type="button" class="${inSq ? "ghost-btn danger-btn" : "primary-btn"}" id="inspSqBtn">${inSq ? "Remove from Squad" : "+ Add to Squad"}</button>
             <button type="button" class="ghost-btn" id="inspWatchBtn">${watched ? "★ Watching" : "☆ Watchlist"}</button>
@@ -1139,9 +1225,11 @@
       document.getElementById("marketView").style.display = state.nav === "market" ? "flex" : "none";
       document.getElementById("scheduleViewRoot").style.display = state.nav === "schedule" ? "block" : "none";
       document.getElementById("squadViewRoot").style.display = state.nav === "squad" ? "block" : "none";
+      document.getElementById("liveViewRoot").style.display = state.nav === "live" ? "block" : "none";
       if (state.nav === "market") renderMarket();
       if (state.nav === "schedule") window.SCLabSchedule.render();
       if (state.nav === "squad") window.SCLabSquad.render();
+      if (state.nav === "live" && window.SCLabLive) window.SCLabLive.render();
     }
 
     // Tooltip hover handling
@@ -1193,12 +1281,17 @@
       });
     });
 
-    // Settings modal
+    // Settings modal & availability toggle
     const openSettings = () => { document.getElementById("settingsModal").style.display = "flex"; };
     const closeSettings = () => { document.getElementById("settingsModal").style.display = "none"; };
     document.getElementById("openSettingsBtn").addEventListener("click", openSettings);
-    document.getElementById("mobSettingsBtn").addEventListener("click", openSettings);
+    const mobTopSet = document.getElementById("mobTopSettingsBtn");
+    if (mobTopSet) mobTopSet.addEventListener("click", openSettings);
     document.getElementById("closeSettingsBtn").addEventListener("click", closeSettings);
+    document.getElementById("hideUnavailBtn").addEventListener("click", () => {
+      state.hideUnavail = !state.hideUnavail;
+      renderAll();
+    });
     document.getElementById("settingsModal").addEventListener("click", (e) => { if (e.target.id === "settingsModal") closeSettings(); });
     document.querySelectorAll("[data-theme-pick]").forEach((b) => {
       b.addEventListener("click", () => {
@@ -1229,6 +1322,7 @@
       esc,
       fmtPrice,
       fmtCash,
+      showToast,
       teamBadgeHtml,
       openInspector,
       saveState,
@@ -1242,13 +1336,17 @@
 
     function applyHashNav() {
       const h = (location.hash || "").replace(/^#/, "");
-      if (h === "schedule" || h === "squad" || h === "market") state.nav = h;
+      if (h === "schedule" || h === "squad" || h === "market" || h === "live") state.nav = h;
     }
 
     loadState();
     applyTheme();
     applyHashNav();
-    window.addEventListener("hashchange", () => { applyHashNav(); renderAll(); });
+    window.addEventListener("hashchange", () => {
+      applyHashNav();
+      if (window.SCLabShare) window.SCLabShare.checkPendingImport();
+      renderAll();
+    });
 
     fetch(`${DATA_URL}?cb=${Date.now()}`, { cache: "no-store" })
       .then((r) => r.json())
@@ -1258,6 +1356,7 @@
         if (data.pricing && data.pricing.calibrated_on) document.getElementById("settingsPricingNote").textContent = data.pricing.calibrated_on;
         computePlayers();
         renderAll();
+        if (window.SCLabShare) window.SCLabShare.checkPendingImport();
       })
       .catch((err) => {
         document.getElementById("mktBody").innerHTML = `<tr><td colspan="9" style="text-align:center;padding:30px;">Could not load bbl_data.json (${esc(err.message)})</td></tr>`;

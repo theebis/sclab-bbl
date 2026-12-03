@@ -3,8 +3,8 @@
  "season": "2026-27",
  "competition": "BBL|16",
  "source": "SuperCoach BBL public player feed",
- "lastUpdated": "2026-12-03T19:13:36+11:00",
- "scUpdated": "2026-12-03T19:13:36+11:00",
+ "lastUpdated": "2026-12-03T20:04:41+11:00",
+ "scUpdated": "2026-12-03T20:04:41+11:00",
  "status": {
   "current_round": 0,
   "next_round": 1,
@@ -1208,7 +1208,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 4.65,
-   "own_raw": 1389,
+   "own_raw": 1393,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -1256,7 +1256,22 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "601069",
-   "notes": []
+   "notes": [],
+   "avail": {
+    "status": "test",
+    "tag": "TEST",
+    "unavailable_r1": true,
+    "out_rounds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "note": "Australia Test squad vs NZ (Dec 9–Jan 8)",
+    "verified": true
+   }
   },
   {
    "id": 2,
@@ -1322,7 +1337,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": null,
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 3,
@@ -1340,8 +1356,8 @@
    "start_price": 69400,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 14.1,
-   "own_raw": 4214,
+   "owned": 14.06,
+   "own_raw": 4211,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -1389,7 +1405,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603433",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 4,
@@ -1455,7 +1472,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "604421",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 5,
@@ -1472,8 +1490,8 @@
    "start_price": 121500,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 5.61,
-   "own_raw": 1675,
+   "owned": 5.6,
+   "own_raw": 1676,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -1521,7 +1539,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603282",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 6,
@@ -1538,8 +1557,8 @@
    "start_price": 58500,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 5.48,
-   "own_raw": 1638,
+   "owned": 5.49,
+   "own_raw": 1643,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -1587,7 +1606,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603198",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 7,
@@ -1605,8 +1625,8 @@
    "start_price": 157900,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 11.31,
-   "own_raw": 3379,
+   "owned": 11.29,
+   "own_raw": 3382,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -1654,7 +1674,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "604080",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 8,
@@ -1672,8 +1693,8 @@
    "start_price": 178000,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 51.72,
-   "own_raw": 15456,
+   "owned": 51.71,
+   "own_raw": 15488,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -1721,7 +1742,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "602561",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 9,
@@ -1739,8 +1761,8 @@
    "start_price": 175400,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 55.5,
-   "own_raw": 16585,
+   "owned": 55.55,
+   "own_raw": 16638,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -1788,7 +1810,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": null,
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 10,
@@ -1806,7 +1829,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 5.02,
-   "own_raw": 1499,
+   "own_raw": 1503,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -1854,7 +1877,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": null,
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 11,
@@ -1871,8 +1895,8 @@
    "start_price": 90700,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 3.07,
-   "own_raw": 917,
+   "owned": 3.08,
+   "own_raw": 923,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -1920,7 +1944,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603014",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 12,
@@ -1938,8 +1963,8 @@
    "start_price": 90500,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 4.63,
-   "own_raw": 1384,
+   "owned": 4.61,
+   "own_raw": 1382,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -1987,7 +2012,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "606565",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 13,
@@ -2005,7 +2031,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 17.09,
-   "own_raw": 5107,
+   "own_raw": 5119,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -2053,7 +2079,20 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603223",
-   "notes": []
+   "notes": [],
+   "avail": {
+    "status": "out",
+    "tag": "OUT",
+    "unavailable_r1": true,
+    "out_rounds": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "note": "Knee surgery (~6 weeks from Nov 25); late-season return possible",
+    "verified": true
+   }
   },
   {
    "id": 14,
@@ -2071,7 +2110,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 3.98,
-   "own_raw": 1190,
+   "own_raw": 1193,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -2119,7 +2158,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603394",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 15,
@@ -2137,8 +2177,8 @@
    "start_price": 188600,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 21.16,
-   "own_raw": 6323,
+   "owned": 21.15,
+   "own_raw": 6335,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -2186,7 +2226,18 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603303",
-   "notes": []
+   "notes": [],
+   "avail": {
+    "status": "out",
+    "tag": "MISS R1",
+    "unavailable_r1": true,
+    "out_rounds": [
+     1,
+     2
+    ],
+    "note": "Misses first 3 matches (all of Round 1 and Heat's Round 2 game)",
+    "verified": false
+   }
   },
   {
    "id": 16,
@@ -2252,7 +2303,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "604125",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 17,
@@ -2269,8 +2321,8 @@
    "start_price": 85000,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 6.81,
-   "own_raw": 2034,
+   "owned": 6.8,
+   "own_raw": 2038,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -2318,7 +2370,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": null,
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 18,
@@ -2335,8 +2388,8 @@
    "start_price": 155000,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 17.49,
-   "own_raw": 5226,
+   "owned": 17.53,
+   "own_raw": 5249,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -2384,7 +2437,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603390",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 19,
@@ -2401,8 +2455,8 @@
    "start_price": 131400,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 6.91,
-   "own_raw": 2065,
+   "owned": 6.9,
+   "own_raw": 2067,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -2450,7 +2504,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "600421",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 20,
@@ -2467,8 +2522,8 @@
    "start_price": 116700,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 5.12,
-   "own_raw": 1530,
+   "owned": 5.11,
+   "own_raw": 1531,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -2516,7 +2571,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603296",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 21,
@@ -2534,7 +2590,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 8.11,
-   "own_raw": 2424,
+   "own_raw": 2429,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -2582,7 +2638,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603443",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 22,
@@ -2600,8 +2657,8 @@
    "start_price": 132300,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 31.45,
-   "own_raw": 9397,
+   "owned": 31.43,
+   "own_raw": 9413,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -2649,7 +2706,22 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "601724",
-   "notes": []
+   "notes": [],
+   "avail": {
+    "status": "test",
+    "tag": "TEST",
+    "unavailable_r1": true,
+    "out_rounds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "note": "Australia Test squad vs NZ (Dec 9–Jan 8)",
+    "verified": true
+   }
   },
   {
    "id": 23,
@@ -2668,7 +2740,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 20.81,
-   "own_raw": 6218,
+   "own_raw": 6233,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -2716,7 +2788,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "602029",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 24,
@@ -2734,8 +2807,8 @@
    "start_price": 179100,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 11.81,
-   "own_raw": 3530,
+   "owned": 11.82,
+   "own_raw": 3539,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -2783,7 +2856,22 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "602843",
-   "notes": []
+   "notes": [],
+   "avail": {
+    "status": "test",
+    "tag": "TEST",
+    "unavailable_r1": true,
+    "out_rounds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "note": "Australia Test squad vs NZ (Dec 9–Jan 8)",
+    "verified": true
+   }
   },
   {
    "id": 25,
@@ -2800,8 +2888,8 @@
    "start_price": 130200,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 2.98,
-   "own_raw": 891,
+   "owned": 2.99,
+   "own_raw": 895,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -2849,7 +2937,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": null,
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 26,
@@ -2866,8 +2955,8 @@
    "start_price": 39500,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 8.98,
-   "own_raw": 2684,
+   "owned": 8.97,
+   "own_raw": 2688,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -2915,7 +3004,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "605976",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 27,
@@ -2933,8 +3023,8 @@
    "start_price": 85000,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 7.9,
-   "own_raw": 2361,
+   "owned": 7.89,
+   "own_raw": 2364,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -2982,7 +3072,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "605661",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 28,
@@ -3000,8 +3091,8 @@
    "start_price": 174700,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 9.23,
-   "own_raw": 2758,
+   "owned": 9.22,
+   "own_raw": 2761,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -3049,7 +3140,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "602224",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 29,
@@ -3115,7 +3207,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "606262",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 30,
@@ -3133,7 +3226,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 1.76,
-   "own_raw": 527,
+   "own_raw": 528,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -3181,7 +3274,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": null,
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 31,
@@ -3199,8 +3293,8 @@
    "start_price": 129000,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 26.02,
-   "own_raw": 7775,
+   "owned": 26.03,
+   "own_raw": 7797,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -3248,7 +3342,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "605922",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 32,
@@ -3265,8 +3360,8 @@
    "start_price": 95100,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 14.55,
-   "own_raw": 4348,
+   "owned": 14.53,
+   "own_raw": 4352,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -3314,7 +3409,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603412",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 33,
@@ -3331,8 +3427,8 @@
    "start_price": 119700,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 10.44,
-   "own_raw": 3119,
+   "owned": 10.42,
+   "own_raw": 3122,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -3380,7 +3476,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603980",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 34,
@@ -3398,7 +3495,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 2.1,
-   "own_raw": 627,
+   "own_raw": 628,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -3446,7 +3543,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603020",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 35,
@@ -3465,7 +3563,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 5.49,
-   "own_raw": 1641,
+   "own_raw": 1645,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -3513,7 +3611,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "602952",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 36,
@@ -3530,8 +3629,8 @@
    "start_price": 119600,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 1.13,
-   "own_raw": 339,
+   "owned": 1.14,
+   "own_raw": 340,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -3579,7 +3678,17 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "604096",
-   "notes": []
+   "notes": [],
+   "avail": {
+    "status": "early_exit",
+    "tag": "DEPARTS R8",
+    "unavailable_r1": false,
+    "out_rounds": [
+     9
+    ],
+    "note": "Available for Hurricanes' first 8 games; leaves during Round 8 (misses its 2nd game)",
+    "verified": false
+   }
   },
   {
    "id": 37,
@@ -3597,8 +3706,8 @@
    "start_price": 111600,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 12.44,
-   "own_raw": 3716,
+   "owned": 12.45,
+   "own_raw": 3729,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -3646,7 +3755,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "602556",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 38,
@@ -3663,8 +3773,8 @@
    "start_price": 97300,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 9.17,
-   "own_raw": 2740,
+   "owned": 9.16,
+   "own_raw": 2743,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -3712,7 +3822,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603016",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 39,
@@ -3730,8 +3841,8 @@
    "start_price": 120900,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 28.01,
-   "own_raw": 8369,
+   "owned": 28.02,
+   "own_raw": 8391,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -3779,7 +3890,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "604422",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 40,
@@ -3796,8 +3908,8 @@
    "start_price": 76100,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 1.62,
-   "own_raw": 483,
+   "owned": 1.61,
+   "own_raw": 482,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -3845,7 +3957,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "604587",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 41,
@@ -3863,7 +3976,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 1.35,
-   "own_raw": 403,
+   "own_raw": 405,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -3911,7 +4024,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "602677",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 42,
@@ -3977,7 +4091,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "604423",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 43,
@@ -3994,8 +4109,8 @@
    "start_price": 58500,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 11.64,
-   "own_raw": 3478,
+   "owned": 11.65,
+   "own_raw": 3490,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -4043,7 +4158,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603118",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 44,
@@ -4061,8 +4177,8 @@
    "start_price": 120300,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 9.74,
-   "own_raw": 2910,
+   "owned": 9.76,
+   "own_raw": 2923,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -4110,7 +4226,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "602212",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 45,
@@ -4127,8 +4244,8 @@
    "start_price": 150900,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 5.55,
-   "own_raw": 1658,
+   "owned": 5.56,
+   "own_raw": 1665,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -4176,7 +4293,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "601738",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 46,
@@ -4193,8 +4311,8 @@
    "start_price": 58500,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 0.54,
-   "own_raw": 161,
+   "owned": 0.53,
+   "own_raw": 159,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -4242,7 +4360,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "606749",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 47,
@@ -4261,7 +4380,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 6.66,
-   "own_raw": 1989,
+   "own_raw": 1995,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -4309,7 +4428,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": null,
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 48,
@@ -4327,7 +4447,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 5.06,
-   "own_raw": 1513,
+   "own_raw": 1517,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -4375,7 +4495,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "600973",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 49,
@@ -4393,8 +4514,8 @@
    "start_price": 117500,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 5.05,
-   "own_raw": 1508,
+   "owned": 5.03,
+   "own_raw": 1507,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -4442,7 +4563,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": null,
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 50,
@@ -4460,7 +4582,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 4.92,
-   "own_raw": 1470,
+   "own_raw": 1474,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -4508,7 +4630,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "605507",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 51,
@@ -4574,7 +4697,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "605816",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 52,
@@ -4591,7 +4715,7 @@
    "start_price": 87100,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 3.61,
+   "owned": 3.6,
    "own_raw": 1078,
    "games": 0,
    "total_points": 0,
@@ -4640,7 +4764,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603220",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 53,
@@ -4658,7 +4783,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 0.62,
-   "own_raw": 186,
+   "own_raw": 187,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -4706,7 +4831,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603959",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 54,
@@ -4723,8 +4849,8 @@
    "start_price": 93100,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 18.26,
-   "own_raw": 5458,
+   "owned": 18.24,
+   "own_raw": 5462,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -4772,7 +4898,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603844",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 55,
@@ -4789,8 +4916,8 @@
    "start_price": 58500,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 0.96,
-   "own_raw": 286,
+   "owned": 0.97,
+   "own_raw": 290,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -4838,7 +4965,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "602933",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 56,
@@ -4856,8 +4984,8 @@
    "start_price": 58500,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 20.74,
-   "own_raw": 6197,
+   "owned": 20.75,
+   "own_raw": 6214,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -4905,7 +5033,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603843",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 57,
@@ -4922,8 +5051,8 @@
    "start_price": 126300,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 7.62,
-   "own_raw": 2276,
+   "owned": 7.61,
+   "own_raw": 2278,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -4971,7 +5100,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "606278",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 58,
@@ -5037,7 +5167,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603381",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 59,
@@ -5055,7 +5186,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 0.88,
-   "own_raw": 262,
+   "own_raw": 263,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -5103,7 +5234,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "606258",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 60,
@@ -5121,8 +5253,8 @@
    "start_price": 113000,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 32.39,
-   "own_raw": 9679,
+   "owned": 32.37,
+   "own_raw": 9696,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -5170,7 +5302,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603284",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 61,
@@ -5188,7 +5321,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 15.4,
-   "own_raw": 4603,
+   "own_raw": 4611,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -5236,7 +5369,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603493",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 62,
@@ -5253,8 +5387,8 @@
    "start_price": 39500,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 2.38,
-   "own_raw": 711,
+   "owned": 2.36,
+   "own_raw": 708,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -5302,7 +5436,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "606115",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 63,
@@ -5320,7 +5455,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 5.64,
-   "own_raw": 1685,
+   "own_raw": 1690,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -5368,7 +5503,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "602381",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 64,
@@ -5386,8 +5522,8 @@
    "start_price": 184900,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 17.27,
-   "own_raw": 5162,
+   "owned": 17.26,
+   "own_raw": 5170,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -5435,7 +5571,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603018",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 65,
@@ -5452,8 +5589,8 @@
    "start_price": 58500,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 1.77,
-   "own_raw": 530,
+   "owned": 1.78,
+   "own_raw": 534,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -5501,7 +5638,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603024",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 66,
@@ -5518,8 +5656,8 @@
    "start_price": 84600,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 3.76,
-   "own_raw": 1125,
+   "owned": 3.77,
+   "own_raw": 1128,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -5567,7 +5705,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "604872",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 67,
@@ -5586,7 +5725,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 15.39,
-   "own_raw": 4599,
+   "own_raw": 4609,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -5634,7 +5773,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "601079",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 68,
@@ -5651,8 +5791,8 @@
    "start_price": 70500,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 7.71,
-   "own_raw": 2304,
+   "owned": 7.72,
+   "own_raw": 2313,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -5700,7 +5840,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "604128",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 69,
@@ -5719,7 +5860,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 2.11,
-   "own_raw": 630,
+   "own_raw": 632,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -5767,7 +5908,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": null,
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 70,
@@ -5785,8 +5927,8 @@
    "start_price": 169200,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 9.22,
-   "own_raw": 2754,
+   "owned": 9.23,
+   "own_raw": 2765,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -5834,7 +5976,15 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "602163",
-   "notes": []
+   "notes": [],
+   "avail": {
+    "status": "early_exit",
+    "tag": "6+ GAMES",
+    "unavailable_r1": false,
+    "out_rounds": [],
+    "note": "Signed for at least 6 games; may leave before the last rounds",
+    "verified": false
+   }
   },
   {
    "id": 71,
@@ -5852,7 +6002,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 3.64,
-   "own_raw": 1088,
+   "own_raw": 1091,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -5900,7 +6050,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "600525",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 72,
@@ -5918,8 +6069,8 @@
    "start_price": 232900,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 19.96,
-   "own_raw": 5966,
+   "owned": 19.95,
+   "own_raw": 5974,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -5967,7 +6118,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "600983",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 73,
@@ -5984,8 +6136,8 @@
    "start_price": 90700,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 7.19,
-   "own_raw": 2150,
+   "owned": 7.2,
+   "own_raw": 2157,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -6033,7 +6185,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603025",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 74,
@@ -6051,7 +6204,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 3.59,
-   "own_raw": 1074,
+   "own_raw": 1075,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -6099,7 +6252,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "602217",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 75,
@@ -6116,8 +6270,8 @@
    "start_price": 87600,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 20.83,
-   "own_raw": 6226,
+   "owned": 20.85,
+   "own_raw": 6245,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -6165,7 +6319,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "605665",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 76,
@@ -6183,8 +6338,8 @@
    "start_price": 209400,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 15.9,
-   "own_raw": 4751,
+   "owned": 15.89,
+   "own_raw": 4759,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -6232,7 +6387,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "604124",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 77,
@@ -6249,8 +6405,8 @@
    "start_price": 77600,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 2.86,
-   "own_raw": 854,
+   "owned": 2.85,
+   "own_raw": 855,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -6298,7 +6454,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "604424",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 78,
@@ -6315,8 +6472,8 @@
    "start_price": 117500,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 2.87,
-   "own_raw": 857,
+   "owned": 2.86,
+   "own_raw": 856,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -6364,7 +6521,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603982",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 79,
@@ -6383,7 +6541,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 4.92,
-   "own_raw": 1470,
+   "own_raw": 1473,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -6431,7 +6589,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "605935",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 80,
@@ -6450,7 +6609,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 10.64,
-   "own_raw": 3181,
+   "own_raw": 3186,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -6498,7 +6657,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603413",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 81,
@@ -6516,8 +6676,8 @@
    "start_price": 117500,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 0.57,
-   "own_raw": 171,
+   "owned": 0.58,
+   "own_raw": 173,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -6565,7 +6725,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": null,
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 82,
@@ -6583,8 +6744,8 @@
    "start_price": 39500,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 38.18,
-   "own_raw": 11409,
+   "owned": 38.16,
+   "own_raw": 11430,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -6632,7 +6793,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": null,
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 83,
@@ -6650,8 +6812,8 @@
    "start_price": 121500,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 30.27,
-   "own_raw": 9045,
+   "owned": 30.37,
+   "own_raw": 9095,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -6699,7 +6861,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "600999",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 84,
@@ -6717,7 +6880,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 1.3,
-   "own_raw": 387,
+   "own_raw": 388,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -6765,7 +6928,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603415",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 85,
@@ -6783,7 +6947,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 1.14,
-   "own_raw": 340,
+   "own_raw": 341,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -6831,7 +6995,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "602039",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 86,
@@ -6849,7 +7014,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 4.88,
-   "own_raw": 1459,
+   "own_raw": 1463,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -6897,7 +7062,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603023",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 87,
@@ -6915,7 +7081,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 2.06,
-   "own_raw": 615,
+   "own_raw": 617,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -6963,7 +7129,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "602219",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 88,
@@ -6980,8 +7147,8 @@
    "start_price": 108300,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 21.79,
-   "own_raw": 6510,
+   "owned": 21.8,
+   "own_raw": 6528,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -7029,7 +7196,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "601742",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 89,
@@ -7095,7 +7263,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "605791",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 90,
@@ -7113,8 +7282,8 @@
    "start_price": 151600,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 19.44,
-   "own_raw": 5808,
+   "owned": 19.45,
+   "own_raw": 5826,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -7162,7 +7331,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "605514",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 91,
@@ -7179,8 +7349,8 @@
    "start_price": 58500,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 12.45,
-   "own_raw": 3720,
+   "owned": 12.44,
+   "own_raw": 3727,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -7228,7 +7398,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603974",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 92,
@@ -7247,7 +7418,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 35.65,
-   "own_raw": 10654,
+   "own_raw": 10677,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -7295,7 +7466,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "602554",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 93,
@@ -7313,8 +7485,8 @@
    "start_price": 172200,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 43.89,
-   "own_raw": 13116,
+   "owned": 43.88,
+   "own_raw": 13144,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -7362,7 +7534,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603440",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 94,
@@ -7380,8 +7553,8 @@
    "start_price": 94200,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 26.32,
-   "own_raw": 7864,
+   "owned": 26.27,
+   "own_raw": 7868,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -7429,7 +7602,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "601630",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 95,
@@ -7448,7 +7622,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 4.46,
-   "own_raw": 1334,
+   "own_raw": 1337,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -7496,7 +7670,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "604076",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 96,
@@ -7514,7 +7689,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 3.07,
-   "own_raw": 916,
+   "own_raw": 920,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -7562,7 +7737,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "606441",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 97,
@@ -7580,7 +7756,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 3.19,
-   "own_raw": 954,
+   "own_raw": 956,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -7628,7 +7804,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "604588",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 98,
@@ -7646,8 +7823,8 @@
    "start_price": 121300,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 47.18,
-   "own_raw": 14099,
+   "owned": 47.19,
+   "own_raw": 14135,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -7695,7 +7872,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603416",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 99,
@@ -7713,7 +7891,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 6.03,
-   "own_raw": 1803,
+   "own_raw": 1807,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -7761,7 +7939,22 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "604427",
-   "notes": []
+   "notes": [],
+   "avail": {
+    "status": "test",
+    "tag": "TEST",
+    "unavailable_r1": true,
+    "out_rounds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "note": "Australia Test squad vs NZ (Dec 9–Jan 8)",
+    "verified": true
+   }
   },
   {
    "id": 100,
@@ -7779,8 +7972,8 @@
    "start_price": 39500,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 15.67,
-   "own_raw": 4684,
+   "owned": 15.65,
+   "own_raw": 4687,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -7828,7 +8021,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "606442",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 101,
@@ -7847,7 +8041,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 20.18,
-   "own_raw": 6030,
+   "own_raw": 6043,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -7895,7 +8089,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "602641",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 102,
@@ -7913,7 +8108,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 4.44,
-   "own_raw": 1328,
+   "own_raw": 1329,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -7961,7 +8156,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "604875",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 103,
@@ -7979,7 +8175,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 6.25,
-   "own_raw": 1867,
+   "own_raw": 1873,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -8027,7 +8223,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "602210",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 104,
@@ -8045,7 +8242,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 6.42,
-   "own_raw": 1919,
+   "own_raw": 1924,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -8093,7 +8290,22 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "600572",
-   "notes": []
+   "notes": [],
+   "avail": {
+    "status": "test",
+    "tag": "TEST",
+    "unavailable_r1": true,
+    "out_rounds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "note": "Australia Test squad vs NZ (Dec 9–Jan 8)",
+    "verified": true
+   }
   },
   {
    "id": 105,
@@ -8111,8 +8323,8 @@
    "start_price": 58500,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 52.35,
-   "own_raw": 15643,
+   "owned": 52.36,
+   "own_raw": 15682,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -8160,7 +8372,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "602071",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 106,
@@ -8178,8 +8391,8 @@
    "start_price": 108600,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 11.31,
-   "own_raw": 3380,
+   "owned": 11.3,
+   "own_raw": 3383,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -8227,7 +8440,15 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "601898",
-   "notes": []
+   "notes": [],
+   "avail": {
+    "status": "doubt",
+    "tag": "ILT20?",
+    "unavailable_r1": false,
+    "out_rounds": [],
+    "note": "Early ILT20 overlap risk",
+    "verified": false
+   }
   },
   {
    "id": 107,
@@ -8244,8 +8465,8 @@
    "start_price": 152000,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 7.57,
-   "own_raw": 2263,
+   "owned": 7.59,
+   "own_raw": 2272,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -8293,7 +8514,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": null,
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 108,
@@ -8310,8 +8532,8 @@
    "start_price": 124400,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 5.63,
-   "own_raw": 1681,
+   "owned": 5.64,
+   "own_raw": 1688,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -8359,7 +8581,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603252",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 109,
@@ -8378,7 +8601,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 3.9,
-   "own_raw": 1166,
+   "own_raw": 1169,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -8426,7 +8649,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603295",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 110,
@@ -8445,7 +8669,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 27.82,
-   "own_raw": 8313,
+   "own_raw": 8331,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -8493,7 +8717,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "602847",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 111,
@@ -8510,7 +8735,7 @@
    "start_price": 58500,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 0.68,
+   "owned": 0.67,
    "own_raw": 202,
    "games": 0,
    "total_points": 0,
@@ -8559,7 +8784,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603444",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 112,
@@ -8577,7 +8803,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 45.58,
-   "own_raw": 13621,
+   "own_raw": 13652,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -8625,7 +8851,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "605921",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 113,
@@ -8643,7 +8870,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 1.46,
-   "own_raw": 436,
+   "own_raw": 437,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -8691,7 +8918,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "601735",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 114,
@@ -8709,8 +8937,8 @@
    "start_price": 58500,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 2.83,
-   "own_raw": 847,
+   "owned": 2.84,
+   "own_raw": 852,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -8758,7 +8986,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "605801",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 115,
@@ -8776,8 +9005,8 @@
    "start_price": 39500,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 25.22,
-   "own_raw": 7537,
+   "owned": 25.21,
+   "own_raw": 7551,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -8825,7 +9054,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "604874",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 116,
@@ -8844,7 +9074,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 34.72,
-   "own_raw": 10375,
+   "own_raw": 10398,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -8892,7 +9122,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603430",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 117,
@@ -8909,8 +9140,8 @@
    "start_price": 58500,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 20.64,
-   "own_raw": 6167,
+   "owned": 20.65,
+   "own_raw": 6185,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -8958,7 +9189,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "604075",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 118,
@@ -8975,8 +9207,8 @@
    "start_price": 199100,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 13.07,
-   "own_raw": 3905,
+   "owned": 13.05,
+   "own_raw": 3910,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -9024,7 +9256,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "600435",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 119,
@@ -9041,7 +9274,7 @@
    "start_price": 95300,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 2.69,
+   "owned": 2.68,
    "own_raw": 803,
    "games": 0,
    "total_points": 0,
@@ -9090,7 +9323,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603079",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 120,
@@ -9107,8 +9341,8 @@
    "start_price": 39500,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 9.91,
-   "own_raw": 2962,
+   "owned": 9.9,
+   "own_raw": 2964,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -9156,7 +9390,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 123,
@@ -9174,8 +9409,8 @@
    "start_price": 130200,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 8.75,
-   "own_raw": 2616,
+   "owned": 8.77,
+   "own_raw": 2626,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -9223,7 +9458,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "111111",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 124,
@@ -9241,7 +9477,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 10.3,
-   "own_raw": 3077,
+   "own_raw": 3085,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -9289,7 +9525,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "604105",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 126,
@@ -9307,7 +9544,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 0.77,
-   "own_raw": 229,
+   "own_raw": 231,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -9355,7 +9592,17 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "222222",
-   "notes": []
+   "notes": [],
+   "avail": {
+    "status": "miss_g1",
+    "tag": "MISS G1",
+    "unavailable_r1": true,
+    "out_rounds": [
+     1
+    ],
+    "note": "Misses Chennai opener (Renegades' only Round 1 match); available from Game 2",
+    "verified": true
+   }
   },
   {
    "id": 127,
@@ -9372,8 +9619,8 @@
    "start_price": 130200,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 8.91,
-   "own_raw": 2663,
+   "owned": 8.9,
+   "own_raw": 2667,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -9421,7 +9668,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "602874",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 128,
@@ -9438,8 +9686,8 @@
    "start_price": 39500,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 4.26,
-   "own_raw": 1272,
+   "owned": 4.27,
+   "own_raw": 1278,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -9487,7 +9735,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "Hennig",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 129,
@@ -9505,7 +9754,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 1.93,
-   "own_raw": 576,
+   "own_raw": 578,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -9553,7 +9802,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "Esterhuysen",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 130,
@@ -9570,8 +9820,8 @@
    "start_price": 115200,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 0.72,
-   "own_raw": 216,
+   "owned": 0.73,
+   "own_raw": 219,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -9619,7 +9869,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603221",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 131,
@@ -9636,8 +9887,8 @@
    "start_price": 39500,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 3.33,
-   "own_raw": 995,
+   "owned": 3.34,
+   "own_raw": 1001,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -9685,7 +9936,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "606734",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 132,
@@ -9751,7 +10003,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603616",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 133,
@@ -9817,7 +10070,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "602223",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 134,
@@ -9835,7 +10089,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 0.21,
-   "own_raw": 62,
+   "own_raw": 63,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -9883,7 +10137,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "604877",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 135,
@@ -9901,8 +10156,8 @@
    "start_price": 39500,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 3.88,
-   "own_raw": 1158,
+   "owned": 3.89,
+   "own_raw": 1165,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -9950,7 +10205,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "Bangs",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 136,
@@ -9968,7 +10224,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 0.58,
-   "own_raw": 172,
+   "own_raw": 173,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -10016,7 +10272,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "606252",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 137,
@@ -10034,7 +10291,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 0.83,
-   "own_raw": 247,
+   "own_raw": 249,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -10082,7 +10339,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "606671",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 138,
@@ -10099,8 +10357,8 @@
    "start_price": 67000,
    "price_change": 0,
    "season_price_change": 0,
-   "owned": 5.95,
-   "own_raw": 1778,
+   "owned": 5.96,
+   "own_raw": 1784,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -10148,7 +10406,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "601063",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 139,
@@ -10166,7 +10425,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 0.97,
-   "own_raw": 290,
+   "own_raw": 292,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -10214,7 +10473,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "604834",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 140,
@@ -10232,7 +10492,7 @@
    "price_change": 0,
    "season_price_change": 0,
    "owned": 0.44,
-   "own_raw": 132,
+   "own_raw": 133,
    "games": 0,
    "total_points": 0,
    "avg": null,
@@ -10280,7 +10540,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "604847",
-   "notes": []
+   "notes": [],
+   "avail": null
   },
   {
    "id": 141,
@@ -10346,7 +10607,8 @@
    "injury": null,
    "injury_text": null,
    "feed_id": "603380",
-   "notes": []
+   "notes": [],
+   "avail": null
   }
  ]
 }

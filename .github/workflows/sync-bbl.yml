@@ -1,0 +1,54 @@
+# Refresh bbl_data.json from the SuperCoach BBL feed 3x a day and commit it only when it changed.
+# Lean on purpose (private repo Actions minutes): one Python job, pip cached, ~1-2 min a run,
+# about 90 runs a month = ~120-160 min/month. "Run workflow" on the Actions tab runs it now.
+name: Sync BBL data
+
+on:
+  schedule:
+    # GitHub cron is UTC. AEDT = UTC+11 (Dec-Jan, the whole BBL season).
+    - cron: "15 21 * * *"   # 8:15 AM AEDT
+    - cron: "15 5 * * *"    # 4:15 PM AEDT
+    - cron: "15 11 * * *"   # 10:15 PM AEDT (after the night match)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-bbl
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: .github/workflows/sync-bbl.yml
+
+      - name: Install
+        run: pip install curl_cffi
+
+      - name: Read the SuperCoach feed
+        run: python update_bbl.py
+
+      - name: Check the data (never commit a file that fails)
+        run: python scripts/check_data.py
+
+      - name: Commit if changed
+        run: |
+          git add bbl_data.json history/
+          if git diff --cached --quiet; then
+            echo "No data changes."
+            exit 0
+          fi
+          git config user.name "sclab-bot"
+          git config user.email "357652161+theebis@users.noreply.github.com"
+          git commit -m "Data sync $(TZ=Australia/Sydney date '+%Y-%m-%d %H:%M %Z')"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

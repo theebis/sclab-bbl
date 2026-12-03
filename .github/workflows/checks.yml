@@ -1,0 +1,48 @@
+# Tests + data check on code/test changes. Data-only syncs, docs and Markdown don't trigger it
+# (the sync workflow runs check_data.py itself before committing).
+name: Checks
+
+on:
+  push:
+    paths-ignore:
+      - "bbl_data.json"
+      - "history/**"
+      - "docs/**"
+      - "*.md"
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: .github/workflows/checks.yml
+
+      - name: Install
+        run: pip install pytest
+
+      - name: Python tests
+        run: python -m pytest -q tests
+
+      - name: JS tests
+        run: node --test tests/
+        env:
+          PYTHON: python
+
+      - name: Data check
+        run: python scripts/check_data.py
