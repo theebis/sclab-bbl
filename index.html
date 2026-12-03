@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SCLab · BBL|16 SuperCoach Analytics</title>
+  <meta name="description" content="SCLab BBL|16 SuperCoach terminal: exact breakevens, Double-Game Round & Bye planner, 17-player squad builder and rolling lockout VC loophole helper." />
+  <meta name="theme-color" content="#0A0A0B" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23059669'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='14' fill='white'%3ESC%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <script>
+    (function () {
+      try {
+        var raw = JSON.parse(localStorage.getItem("sclab_bbl_v1") || "{}");
+        var pref = raw && raw.theme;
+        var light = pref === "light" || (pref === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches);
+        if (light) {
+          document.documentElement.dataset.theme = "light";
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", "#F7F8FA");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-shell: #0A0A0B;
+      --bg-sidebar: #0F0F12;
+      --bg-surface: #131317;
+      --bg-card: #16161B;
+      --bg-elev: #1C1C23;
+      --bg-hover: rgba(255, 255, 255, 0.04);
+      --bg-active: rgba(255, 255, 255, 0.075);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text-primary: #F2F2F5;
+      --text-secondary: #9CA3B2;
+      --text-tertiary: #6B7280;
+      --accent: #6366F1;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --accent-ink: #A5B4FC;
+      --pos: #34D399;
+      --pos-bg: rgba(52, 211, 153, 0.13);
+      --pos-border: rgba(52, 211, 153, 0.30);
+      --neg: #F87171;
+      --neg-bg: rgba(248, 113, 113, 0.13);
+      --neg-border: rgba(248, 113, 113, 0.30);
+      --warn: #FBBF24;
+      --warn-bg: rgba(251, 191, 36, 0.13);
+      --warn-border: rgba(251, 191, 36, 0.32);
+      --pitch-bg: radial-gradient(ellipse at 50% 45%, rgba(52, 211, 153, 0.065), rgba(16, 185, 129, 0.015) 62%, transparent 78%);
+      --pitch-line: rgba(255, 255, 255, 0.07);
+      --shadow: 0 18px 48px rgba(0, 0, 0, 0.48);
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --radius: 10px;
+      --sidebar-w: 242px;
+    }
+
+    :root[data-theme="light"] {
+      --bg-shell: #F7F8FA;
+      --bg-sidebar: #EFEFF3;
+      --bg-surface: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-elev: #F3F4F7;
+      --bg-hover: rgba(15, 18, 28, 0.035);
+      --bg-active: rgba(15, 18, 28, 0.07);
+      --border: rgba(15, 18, 28, 0.085);
+      --border-strong: rgba(15, 18, 28, 0.16);
+      --text-primary: #111318;
+      --text-secondary: #525866;
+      --text-tertiary: #7E8594;
+      --accent: #4F46E5;
+      --accent-soft: rgba(79, 70, 229, 0.11);
+      --accent-ink: #4338CA;
+      --pos: #059669;
+      --pos-bg: rgba(5, 150, 105, 0.10);
+      --pos-border: rgba(5, 150, 105, 0.28);
+      --neg: #DC2626;
+      --neg-bg: rgba(220, 38, 38, 0.09);
+      --neg-border: rgba(220, 38, 38, 0.25);
+      --warn: #B45309;
+      --warn-bg: rgba(217, 119, 6, 0.11);
+      --warn-border: rgba(217, 119, 6, 0.28);
+      --pitch-bg: radial-gradient(ellipse at 50% 45%, rgba(5, 150, 105, 0.06), rgba(5, 150, 105, 0.015) 62%, transparent 78%);
+      --pitch-line: rgba(15, 18, 28, 0.085);
+      --shadow: 0 18px 42px rgba(15, 18, 28, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: var(--bg-shell); color: var(--text-primary); font-family: var(--sans); font-size: 13px; -webkit-font-smoothing: antialiased; }
+    button { font-family: inherit; color: inherit; cursor: pointer; background: none; border: none; }
+    input { font-family: inherit; color: inherit; }
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .pos-text { color: var(--pos) !important; }
+    .neg-text { color: var(--neg) !important; }
+    .warn-text { color: var(--warn) !important; }
+    .muted-text { color: var(--text-secondary) !important; }
+    .dim-text { color: var(--text-tertiary) !important; }
+
+    /* App Shell */
+    .app-shell { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: var(--sidebar-w); flex-shrink: 0;
+      background: var(--bg-sidebar); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+      padding: 14px 10px 12px;
+    }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px 14px; }
+    .brand-left { display: flex; align-items: center; gap: 8px; }
+    .brand-mark {
+      width: 24px; height: 24px; border-radius: 6px;
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #fff; font-weight: 800; font-size: 12px; display: grid; place-items: center; letter-spacing: -0.04em;
+    }
+    .brand-name { font-weight: 700; font-size: 14.5px; letter-spacing: -0.02em; }
+    .brand-pill {
+      font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 5px;
+      background: var(--accent-soft); color: var(--accent-ink); letter-spacing: 0.03em;
+    }
+    .icon-btn {
+      width: 28px; height: 28px; border-radius: 7px; display: grid; place-items: center;
+      color: var(--text-secondary); border: 1px solid transparent;
+    }
+    .icon-btn:hover { background: var(--bg-hover); color: var(--text-primary); border-color: var(--border); }
+
+    .nav-group { display: flex; flex-direction: column; gap: 2px; margin-bottom: 14px; }
+    .nav-label { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-tertiary); padding: 6px 10px 4px; }
+    .nav-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 7px 10px; border-radius: 7px; font-size: 13px; font-weight: 500;
+      color: var(--text-secondary); transition: background 110ms, color 110ms;
+    }
+    .nav-item:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .nav-item.active { background: var(--bg-active); color: var(--text-primary); font-weight: 600; }
+    .nav-item-l { display: flex; align-items: center; gap: 8px; }
+    .nav-cnt { font-family: var(--mono); font-size: 11px; color: var(--text-tertiary); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .dot.pos { background: var(--pos); }
+    .dot.acc { background: var(--accent); }
+    .dot.warn { background: var(--warn); }
+    .dot.neg { background: var(--neg); }
+
+    .sb-club-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 2px 6px; }
+    .sb-club-btn {
+      font-family: var(--mono); font-size: 10.5px; font-weight: 600; padding: 5px 0;
+      border-radius: 6px; border: 1px solid var(--border); background: var(--bg-card);
+      color: var(--text-secondary); text-align: center;
+    }
+    .sb-club-btn:hover { border-color: var(--border-strong); color: var(--text-primary); }
+    .sb-club-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
+
+    .sb-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+    .lock-pill {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 7px 9px; border-radius: 8px; background: var(--bg-card); border: 1px solid var(--border);
+      font-size: 11.5px;
+    }
+    .sb-legal { font-size: 10.5px; color: var(--text-tertiary); line-height: 1.45; padding: 0 6px; }
+
+    /* Main Content */
+    .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 20px; background: var(--bg-shell); border-bottom: 1px solid var(--border);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar-title { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; }
+    .topbar-cnt { font-family: var(--mono); font-size: 12px; color: var(--text-tertiary); }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .search-box {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 0 10px; height: 32px;
+      width: 220px;
+    }
+    .search-box:focus-within { border-color: var(--accent); }
+    .search-box input { border: none; outline: none; background: transparent; width: 100%; font-size: 12.5px; }
+    .seg { display: inline-flex; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 2px; gap: 2px; }
+    .seg-btn { padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+    .seg-btn.active { background: var(--bg-active); color: var(--text-primary); font-weight: 600; }
+
+    .ghost-btn {
+      padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg-card); font-size: 12px; font-weight: 500; color: var(--text-primary);
+    }
+    .ghost-btn:hover { border-color: var(--border-strong); background: var(--bg-elev); }
+    .ghost-btn.sm { padding: 4px 8px; font-size: 11px; }
+    .ghost-btn.danger-btn { color: var(--neg); }
+    .primary-btn {
+      padding: 6px 12px; border-radius: 8px; background: var(--accent); color: #fff;
+      font-size: 12px; font-weight: 600;
+    }
+    .primary-btn:hover { filter: brightness(1.08); }
+    .primary-btn.sm { padding: 4px 9px; font-size: 11.5px; }
+
+    /* Summary strip above Market */
+    .summary-strip {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 10px 20px; border-bottom: 1px solid var(--border); background: var(--bg-surface);
+    }
+    .sum-chip {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 10px; border-radius: 8px; background: var(--bg-card); border: 1px solid var(--border);
+      font-size: 12px; color: var(--text-secondary);
+    }
+    .sum-chip b { color: var(--text-primary); font-family: var(--mono); font-weight: 600; }
+    .v0-pill {
+      font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 4px;
+      background: var(--accent-soft); color: var(--accent-ink); font-family: var(--sans); vertical-align: middle;
+    }
+
+    /* Market Table */
+    .table-wrap { flex: 1; overflow-x: auto; }
+    .mkt-table { width: 100%; border-collapse: collapse; }
+    .mkt-table thead th {
+      position: sticky; top: 0; z-index: 5;
+      background: var(--bg-surface); border-bottom: 1px solid var(--border);
+      padding: 9px 10px; font-size: 11px; font-weight: 600; color: var(--text-tertiary);
+      text-align: right; white-space: nowrap; user-select: none; cursor: pointer;
+    }
+    .mkt-table thead th:first-child { text-align: left; padding-left: 16px; }
+    .mkt-table thead th.center { text-align: center; }
+    .mkt-table thead th.sort-on { color: var(--text-primary); }
+    .mkt-table tbody tr { border-bottom: 1px solid var(--border); transition: background 90ms; cursor: pointer; }
+    .mkt-table tbody tr:hover { background: var(--bg-hover); }
+    .mkt-table tbody tr.in-sq { background: rgba(52, 211, 153, 0.045); }
+    .mkt-table tbody tr.row-sel { background: var(--accent-soft); }
+    .mkt-table tbody td { padding: 8px 10px; text-align: right; white-space: nowrap; vertical-align: middle; }
+    .mkt-table tbody td:first-child { text-align: left; padding-left: 14px; }
+    .mkt-table tbody td.center { text-align: center; }
+
+    .pl-cell { display: flex; align-items: center; gap: 8px; }
+    .star-btn, .add-btn {
+      width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--bg-card); color: var(--text-tertiary); font-size: 12px; font-weight: 700;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .star-btn:hover, .add-btn:hover { border-color: var(--border-strong); color: var(--text-primary); }
+    .star-btn.on { color: var(--warn); border-color: var(--warn-border); background: var(--warn-bg); }
+    .add-btn.on { background: var(--text-primary); color: var(--bg-surface); border-color: var(--text-primary); font-size: 10px; }
+
+    .t-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 2px 6px; border-radius: 5px; font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--bg-elev);
+    }
+    .t-badge.compact { padding: 2px 5px; font-size: 10px; }
+    .t-logo { width: 16px; height: 16px; object-fit: contain; flex-shrink: 0; }
+    .t-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+    .pl-name { font-weight: 600; font-size: 13px; color: var(--text-primary); }
+    .pl-sub { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-tertiary); margin-top: 1px; }
+    .dpp-tag {
+      font-size: 9.5px; font-weight: 700; padding: 1px 4px; border-radius: 4px;
+      background: var(--accent-soft); color: var(--accent-ink); font-family: var(--mono);
+    }
+    .mini-dgr {
+      font-size: 9.5px; font-weight: 700; padding: 1px 4px; border-radius: 4px;
+      background: var(--pos-bg); color: var(--pos); border: 1px solid var(--pos-border); font-family: var(--mono);
+    }
+    .mini-bye {
+      font-size: 9.5px; font-weight: 700; padding: 1px 4px; border-radius: 4px;
+      background: var(--neg-bg); color: var(--neg); border: 1px solid var(--neg-border); font-family: var(--mono);
+    }
+
+    .sched-strip { display: inline-flex; gap: 4px; }
+    .sched-pill {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 24px; height: 20px; padding: 0 5px; border-radius: 5px;
+      font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+    }
+    .sched-pill.dgr { background: var(--pos-bg); color: var(--pos); border: 1px solid var(--pos-border); }
+    .sched-pill.sgl { background: var(--bg-elev); color: var(--text-secondary); border: 1px solid var(--border); font-weight: 500; }
+    .sched-pill.bye { background: var(--neg-bg); color: var(--neg); border: 1px solid var(--neg-border); }
+    .sched-pill.warn-ring { box-shadow: 0 0 0 2px var(--neg); }
+
+    .be-gap { font-size: 11px; margin-left: 4px; }
+    .proj-rng { display: block; font-size: 10px; color: var(--text-tertiary); font-weight: 400; }
+
+    /* Shared Inner Pages (Schedule & Squad) */
+    .bbl-page { max-width: 1460px; width: 100%; margin: 0 auto; padding: 18px 22px 44px; display: flex; flex-direction: column; gap: 16px; }
+    .bbl-hero-bar { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .bbl-h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.025em; }
+    .bbl-sub { font-size: 12.5px; color: var(--text-secondary); margin-top: 3px; }
+    .bbl-kpi-strip { display: flex; gap: 10px; flex-wrap: wrap; }
+    .bbl-kpi {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 9px;
+      padding: 8px 12px; display: flex; flex-direction: column; gap: 2px;
+    }
+    .bbl-kpi-l { font-size: 10.5px; color: var(--text-tertiary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .bbl-kpi-v { font-family: var(--mono); font-size: 13px; font-weight: 700; }
+
+    .bbl-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .bbl-card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 13px 16px; border-bottom: 1px solid var(--border);
+    }
+    .bbl-card-title { font-weight: 700; font-size: 13.5px; }
+    .bbl-card-note { font-size: 11.5px; color: var(--text-tertiary); margin-top: 2px; }
+    .bbl-legend { display: flex; gap: 6px; }
+
+    /* Schedule Matrix */
+    .matrix-wrap { overflow-x: auto; }
+    .matrix-table { width: 100%; border-collapse: collapse; }
+    .matrix-table th, .matrix-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: center; }
+    .matrix-table th.m-team-col, .matrix-table td.m-team-cell { text-align: left; padding-left: 16px; }
+    .matrix-table th.m-rd { cursor: pointer; min-width: 68px; }
+    .matrix-table th.m-rd:hover { background: var(--bg-hover); }
+    .matrix-table th.m-rd.sel, .matrix-table td.m-cell.sel { background: var(--accent-soft); }
+    .m-rd-n { font-family: var(--mono); font-weight: 700; font-size: 12px; }
+    .m-rd-d { font-size: 10px; color: var(--text-tertiary); margin-top: 1px; white-space: nowrap; }
+    .m-row { cursor: pointer; }
+    .m-row:hover { background: var(--bg-hover); }
+    .m-team-cell { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+    .m-team-dot { width: 4px; height: 26px; border-radius: 4px; flex-shrink: 0; }
+    .m-team-logo { width: 22px; height: 22px; object-fit: contain; }
+    .m-team-code { font-family: var(--mono); font-weight: 700; font-size: 12.5px; }
+    .m-team-name { font-size: 11px; color: var(--text-tertiary); }
+    .sq-count-pill { display: inline-grid; place-items: center; min-width: 22px; height: 20px; border-radius: 5px; background: var(--accent-soft); color: var(--accent-ink); font-weight: 700; font-size: 11px; }
+    .m-foot td { background: var(--bg-surface); font-size: 11px; font-weight: 600; }
+    .m-foot-l { text-align: left !important; padding-left: 16px !important; color: var(--text-secondary); }
+    .m-foot-dgr, .m-foot-bye, .m-foot-tot { font-family: var(--mono); font-size: 10.5px; }
+
+    .bbl-split-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
+    .rd-pills { display: flex; gap: 4px; flex-wrap: wrap; }
+    .rd-pill { font-family: var(--mono); font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border); color: var(--text-secondary); }
+    .rd-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .fx-list, .lock-list { display: flex; flex-direction: column; }
+    .fx-row, .lock-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 16px; border-bottom: 1px solid var(--border);
+    }
+    .fx-row:last-child, .lock-row:last-child { border-bottom: none; }
+    .fx-idx { width: 22px; font-size: 11px; }
+    .fx-when { width: 92px; flex-shrink: 0; }
+    .fx-day { font-weight: 600; font-size: 12px; }
+    .fx-time { font-size: 11px; color: var(--text-tertiary); }
+    .fx-match { flex: 1; min-width: 0; }
+    .fx-teams { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .fx-t { display: inline-flex; align-items: center; gap: 4px; }
+    .fx-vs { font-size: 11px; color: var(--text-tertiary); }
+    .fx-venue { font-size: 11px; color: var(--text-tertiary); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fx-cd { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: var(--bg-elev); border: 1px solid var(--border); flex-shrink: 0; }
+    .fx-cd.locked { background: var(--neg-bg); color: var(--neg); border-color: var(--neg-border); }
+
+    .lock-row { cursor: pointer; }
+    .lock-row:hover { background: var(--bg-hover); }
+    .lock-left { display: flex; align-items: center; gap: 8px; }
+    .lock-mid { font-size: 11.5px; color: var(--text-secondary); }
+    .lock-tag { font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+    .lock-tag.early { background: var(--pos-bg); color: var(--pos); }
+    .lock-tag.late { background: var(--accent-soft); color: var(--accent-ink); }
+    .lock-tag.bye { background: var(--warn-bg); color: var(--warn); }
+    .lock-tag.mid { background: var(--bg-elev); color: var(--text-secondary); }
+
+    /* Squad Builder */
+    .sq-head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .sq-summary-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .sq-stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 11px; padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; }
+    .sq-stat-l { font-size: 11px; font-weight: 600; color: var(--text-tertiary); }
+    .sq-stat-v { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+    .sq-stat-s { font-size: 11px; color: var(--text-tertiary); }
+
+    .sq-layout { display: grid; grid-template-columns: 1fr 340px; gap: 16px; align-items: start; }
+    .sq-pitch-board {
+      background: var(--bg-card); background-image: var(--pitch-bg);
+      border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .sq-swap-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 12px; border-radius: 9px; background: var(--accent-soft); border: 1px solid var(--accent);
+      font-size: 12px; color: var(--accent-ink);
+    }
+    .sq-line-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .sq-line-title { font-weight: 700; font-size: 12.5px; }
+    .sq-line-cnt { font-size: 11px; }
+    .sq-pos-tag {
+      font-family: var(--mono); font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 5px;
+      background: var(--bg-elev); border: 1px solid var(--border);
+    }
+    .sq-pos-tag.wkp { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+    .sq-pos-tag.bat { background: var(--accent-soft); color: var(--accent-ink); border-color: var(--accent); }
+    .sq-pos-tag.bwl { background: var(--pos-bg); color: var(--pos); border-color: var(--pos-border); }
+    .sq-pos-tag.flx { background: rgba(217, 70, 239, 0.14); color: #e879f9; border-color: rgba(217, 70, 239, 0.35); }
+    :root[data-theme="light"] .sq-pos-tag.flx { color: #a21caf; }
+
+    .sq-grid { display: grid; gap: 10px; }
+    .sq-grid.cols-1 { grid-template-columns: minmax(250px, 340px); justify-content: center; }
+    .sq-grid.cols-5 { grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); }
+    .sq-bench-list { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+
+    .sq-card {
+      position: relative; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px 10px; display: flex; flex-direction: column; gap: 7px; cursor: pointer; transition: border-color 110ms, transform 110ms;
+    }
+    .sq-card:hover { border-color: var(--border-strong); }
+    .sq-card.empty { min-height: 76px; border-style: dashed; justify-content: center; align-items: center; background: transparent; }
+    .sq-empty-top { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .sq-empty-hint { font-size: 11.5px; color: var(--text-tertiary); font-weight: 500; }
+    .sq-card.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .sq-card.swappable { border-color: var(--pos); background: var(--pos-bg); }
+    .sq-card.is-cap { border-color: var(--warn-border); }
+    .sq-card.is-drop { opacity: 0.72; border-style: dashed; }
+    .sq-drop-ribbon {
+      font-size: 9.5px; font-weight: 700; color: var(--warn); background: var(--warn-bg);
+      padding: 2px 6px; border-radius: 4px; align-self: flex-start;
+    }
+    .sq-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+    .sq-card-left { display: flex; align-items: flex-start; gap: 7px; min-width: 0; }
+    .sq-name-wrap { min-width: 0; }
+    .sq-name { font-weight: 600; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sq-name:hover { text-decoration: underline; }
+    .sq-meta { display: flex; align-items: center; gap: 4px; font-size: 10.5px; color: var(--text-tertiary); margin-top: 2px; flex-wrap: wrap; }
+    .sq-card-right { text-align: right; flex-shrink: 0; }
+    .sq-proj { font-weight: 700; font-size: 15px; }
+    .sq-proj.cap-num { color: var(--warn); }
+    .sq-be { font-size: 10.5px; }
+    .sq-card-actions { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 6px; }
+    .sq-badges { display: flex; align-items: center; gap: 4px; }
+    .sq-role-btn {
+      font-family: var(--mono); font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 5px;
+      border: 1px solid var(--border); color: var(--text-tertiary);
+    }
+    .sq-role-btn.on-c { background: var(--warn); color: #111; border-color: var(--warn); }
+    .sq-role-btn.on-vc { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .sq-role-btn.on-e { background: var(--pos); color: #052e16; border-color: var(--pos); }
+    .sq-mini-btn { font-size: 10.5px; padding: 2px 6px; border-radius: 5px; color: var(--text-secondary); border: 1px solid var(--border); }
+    .sq-mini-btn:hover { color: var(--text-primary); border-color: var(--border-strong); }
+    .sq-rm-btn { font-size: 14px; color: var(--text-tertiary); padding: 0 4px; line-height: 1; }
+    .sq-rm-btn:hover { color: var(--neg); }
+
+    .sq-side-col { display: flex; flex-direction: column; gap: 14px; }
+    .loop-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+    .loop-status { font-size: 12px; line-height: 1.45; padding: 10px 11px; border-radius: 8px; }
+    .loop-status.good { background: var(--pos-bg); border: 1px solid var(--pos-border); color: var(--text-primary); }
+    .loop-status.warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--text-primary); }
+    .loop-sub-h { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-tertiary); }
+    .loop-chips { display: flex; flex-direction: column; gap: 5px; }
+    .loop-chip {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 9px; border-radius: 7px; border: 1px solid var(--border); background: var(--bg-surface);
+      font-size: 11.5px; text-align: left;
+    }
+    .loop-chip:not(.static):hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    /* Picker & Settings Modals */
+    .sq-modal-back, .modal-back {
+      position: fixed; inset: 0; z-index: 80; background: rgba(0, 0, 0, 0.56);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .sq-modal, .modal-card {
+      width: 100%; max-width: 520px; max-height: 82vh; overflow: hidden;
+      background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: 14px;
+      box-shadow: var(--shadow); display: flex; flex-direction: column;
+    }
+    .sq-modal-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--border); }
+    .sq-modal-title { font-weight: 700; font-size: 14.5px; }
+    .sq-modal-sub { font-size: 11.5px; color: var(--text-secondary); margin-top: 2px; }
+    .sq-picker-inp {
+      margin: 12px 16px 8px; padding: 9px 11px; border-radius: 8px;
+      border: 1px solid var(--border-strong); background: var(--bg-surface); font-size: 13px; outline: none;
+    }
+    .sq-picker-inp:focus { border-color: var(--accent); }
+    .sq-picker-list { overflow-y: auto; padding: 4px 12px 12px; display: flex; flex-direction: column; gap: 4px; }
+    .sq-pick-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 10px; border-radius: 8px; border: 1px solid transparent;
+    }
+    .sq-pick-row:hover { background: var(--bg-hover); border-color: var(--border); }
+    .sq-pick-row.over { opacity: 0.55; }
+    .sq-pick-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .sq-pick-name { font-weight: 600; font-size: 12.5px; }
+    .sq-pick-sub { font-size: 11px; color: var(--text-tertiary); margin-top: 1px; }
+    .sq-pick-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    /* Player Inspector Drawer */
+    .inspector {
+      position: fixed; top: 0; right: 0; bottom: 0; width: 380px; max-width: 94vw; z-index: 60;
+      background: var(--bg-card); border-left: 1px solid var(--border-strong); box-shadow: var(--shadow);
+      transform: translateX(102%); transition: transform 180ms ease; display: flex; flex-direction: column; overflow-y: auto;
+    }
+    .inspector.open { transform: translateX(0); }
+    .insp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 16px; border-bottom: 1px solid var(--border); }
+    .insp-body { padding: 14px 16px 24px; display: flex; flex-direction: column; gap: 14px; }
+    .insp-prop-list { display: flex; flex-direction: column; }
+    .insp-prop { display: flex; align-items: center; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 12.5px; }
+    .insp-prop:last-child { border-bottom: none; }
+    .insp-k { color: var(--text-secondary); }
+    .insp-v { font-weight: 600; }
+    .insp-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    /* Tooltip */
+    .tip-pop {
+      position: fixed; z-index: 120; pointer-events: none; max-width: 260px;
+      background: var(--bg-elev); color: var(--text-primary); border: 1px solid var(--border-strong);
+      border-radius: 9px; padding: 8px 10px; box-shadow: var(--shadow); font-size: 11.5px; display: none;
+    }
+    .tip-h { font-weight: 700; margin-bottom: 4px; }
+    .tip-row { display: flex; justify-content: space-between; gap: 12px; margin-top: 2px; }
+    .tip-dim { color: var(--text-secondary); margin-top: 3px; line-height: 1.35; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 130;
+      background: var(--text-primary); color: var(--bg-surface); padding: 8px 14px;
+      border-radius: 9px; font-size: 12.5px; font-weight: 600; box-shadow: var(--shadow); display: none;
+    }
+
+    /* Mobile Layer (<= 760px) */
+    .mobile-bar { display: none; }
+    .mob-cards { display: none; }
+    @media (max-width: 1120px) {
+      .sq-layout { grid-template-columns: 1fr; }
+      .bbl-split-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .sidebar { display: none; }
+      .topbar { padding: 10px 12px; flex-direction: column; align-items: stretch; gap: 8px; }
+      .topbar-right { justify-content: space-between; }
+      .search-box { flex: 1; min-width: 120px; width: auto; }
+      .summary-strip { padding: 8px 12px; gap: 6px; }
+      .sum-chip { font-size: 11px; padding: 4px 8px; }
+      .table-wrap { display: none; }
+      .mob-cards { display: flex; flex-direction: column; padding: 8px 12px 76px; gap: 8px; }
+      .mob-card {
+        background: var(--bg-card); border: 1px solid var(--border); border-radius: 11px;
+        padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      }
+      .mob-card.in-sq { border-color: var(--pos-border); }
+      .mob-card-l { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
+      .mob-card-l .pl-sub { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .mob-card-r { text-align: right; flex-shrink: 0; }
+      .bbl-page { padding: 14px 12px 84px; }
+      .sq-summary-bar { grid-template-columns: repeat(2, 1fr); }
+      .mobile-bar {
+        display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+        background: var(--bg-sidebar); border-top: 1px solid var(--border); padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      }
+      .mob-tab { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; font-weight: 600; color: var(--text-tertiary); padding: 4px 0; }
+      .mob-tab.active { color: var(--accent-ink); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-row">
+        <div class="brand-left">
+          <div class="brand-mark">SC</div>
+          <span class="brand-name">SCLab</span>
+          <span class="brand-pill">BBL|16</span>
+        </div>
+        <button type="button" class="icon-btn" id="openSettingsBtn" title="Settings &amp; Appearance">⚙</button>
+      </div>
+
+      <div class="nav-group">
+        <button type="button" class="nav-item active" data-nav="market"><span class="nav-item-l">≡ Market</span><span class="nav-cnt" id="cntAll">—</span></button>
+        <button type="button" class="nav-item" data-nav="schedule"><span class="nav-item-l">▦ DGR &amp; Bye Planner</span><span class="nav-cnt">9R</span></button>
+        <button type="button" class="nav-item" data-nav="squad"><span class="nav-item-l">◎ My Squad</span><span class="nav-cnt" id="cntSquad">0/17</span></button>
+      </div>
+
+      <div class="nav-label">Market Views</div>
+      <div class="nav-group">
+        <button type="button" class="nav-item" data-view="dgr"><span class="nav-item-l"><span class="dot pos"></span>R1 Doubles (DGR)</span><span class="nav-cnt" id="cntDgr">—</span></button>
+        <button type="button" class="nav-item" data-view="cows"><span class="nav-item-l"><span class="dot warn"></span>Cash Cows</span><span class="nav-cnt" id="cntCows">—</span></button>
+        <button type="button" class="nav-item" data-view="dpp"><span class="nav-item-l"><span class="dot acc"></span>Dual-Position (DPP)</span><span class="nav-cnt" id="cntDpp">—</span></button>
+        <button type="button" class="nav-item" data-view="squad"><span class="nav-item-l"><span class="dot pos"></span>My Players</span><span class="nav-cnt" id="cntMine">0</span></button>
+        <button type="button" class="nav-item" data-view="watch"><span class="nav-item-l"><span class="dot warn"></span>Watchlist</span><span class="nav-cnt" id="cntWatch">0</span></button>
+      </div>
+
+      <div class="nav-label">Filter Club</div>
+      <div class="sb-club-grid" id="sbClubGrid"></div>
+
+      <div class="sb-footer">
+        <div class="lock-pill">
+          <span class="muted-text" id="sbRoundLabel">R1 Lockout</span>
+          <b class="mono pos-text" id="sbLockCountdown">—</b>
+        </div>
+        <div class="sb-legal">
+          <b>SCLab · @sclabhq</b><br />
+          Independent fan analytics. Not affiliated with SuperCoach, BBL or News Corp.
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- MARKET VIEW -->
+      <section id="marketView" style="display:flex;flex-direction:column;flex:1;">
+        <header class="topbar">
+          <div class="topbar-left">
+            <span class="topbar-title" id="mktTitle">BBL|16 Market</span>
+            <span class="topbar-cnt" id="mktShowing"></span>
+          </div>
+          <div class="topbar-right">
+            <div class="seg" id="posFilterSeg">
+              <button type="button" class="seg-btn active" data-pos="ALL">All</button>
+              <button type="button" class="seg-btn" data-pos="WKP">WKP</button>
+              <button type="button" class="seg-btn" data-pos="BAT">BAT</button>
+              <button type="button" class="seg-btn" data-pos="BWL">BWL</button>
+            </div>
+            <div class="search-box">
+              <span class="dim-text">⌕</span>
+              <input type="text" id="mktSearch" placeholder="Search player or club..." />
+            </div>
+          </div>
+        </header>
+
+        <div class="summary-strip" id="mktSummaryStrip"></div>
+
+        <div class="table-wrap">
+          <table class="mkt-table">
+            <thead>
+              <tr>
+                <th data-sort="name">Player</th>
+                <th data-sort="price">Price</th>
+                <th data-sort="owned">Own %</th>
+                <th data-sort="lastAvg">BBL|15 Avg</th>
+                <th class="center" data-sort="nextGames">R1–R5 Sched</th>
+                <th data-sort="beRound">R1 BE</th>
+                <th data-sort="projRound">R1 Proj <span class="v0-pill" id="modelBadge">SCLab v0</span></th>
+                <th data-sort="projChange">Proj Cash</th>
+                <th data-sort="estPrice">Est. Price</th>
+              </tr>
+            </thead>
+            <tbody id="mktBody"></tbody>
+          </table>
+        </div>
+        <div class="mob-cards" id="mobMarketCards"></div>
+      </section>
+
+      <!-- SCHEDULE VIEW -->
+      <section id="scheduleViewRoot" style="display:none;flex:1;"></section>
+
+      <!-- SQUAD VIEW -->
+      <section id="squadViewRoot" style="display:none;flex:1;"></section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Tab Bar -->
+  <nav class="mobile-bar">
+    <button type="button" class="mob-tab active" data-nav="market"><span>≡</span><span>Market</span></button>
+    <button type="button" class="mob-tab" data-nav="schedule"><span>▦</span><span>Planner</span></button>
+    <button type="button" class="mob-tab" data-nav="squad"><span>◎</span><span>Squad</span></button>
+    <button type="button" class="mob-tab" id="mobSettingsBtn"><span>⚙</span><span>Settings</span></button>
+  </nav>
+
+  <!-- Player Profile Inspector -->
+  <aside class="inspector" id="inspectorDrawer"></aside>
+
+  <!-- Settings Modal -->
+  <div class="modal-back" id="settingsModal" style="display:none;">
+    <div class="modal-card" style="max-width:420px;">
+      <div class="sq-modal-head">
+        <div>
+          <div class="sq-modal-title">SCLab Settings</div>
+          <div class="sq-modal-sub">BBL|16 · @sclabhq</div>
+        </div>
+        <button type="button" class="ghost-btn" id="closeSettingsBtn">Close</button>
+      </div>
+      <div style="padding:16px;display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="font-weight:600;">Appearance</div>
+            <div class="dim-text" style="font-size:11.5px;">Dark default, crisp daylight Light Mode, or match device</div>
+          </div>
+          <div class="seg" id="themeSeg">
+            <button type="button" class="seg-btn" data-theme-pick="dark">Dark</button>
+            <button type="button" class="seg-btn" data-theme-pick="light">Light</button>
+            <button type="button" class="seg-btn" data-theme-pick="system">Match</button>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;align-items:center;justify-content:space-between;">
+          <div>
+            <div style="font-weight:600;">Pricing Model</div>
+            <div class="dim-text" style="font-size:11.5px;" id="settingsPricingNote">Exact BBL|15 fit (729/729)</div>
+          </div>
+          <span class="mono muted-text" id="settingsMagicK">K 2755.75</span>
+        </div>
+        <div style="border-top:1px solid var(--border);padding-top:12px;">
+          <button type="button" class="ghost-btn danger-btn" id="resetAllBtn" style="width:100%;">Reset Saved Squad &amp; Watchlist</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-pop" id="tipPop"></div>
+  <div class="toast" id="toast"></div>
+
+  <script src="pricing_bbl.js?v=1"></script>
+  <script src="schedule_bbl.js?v=1"></script>
+  <script src="squad_bbl.js?v=1"></script>
+  <script>
+  (function () {
+    "use strict";
+
+    const STORAGE_KEY = "sclab_bbl_v1";
+    const DATA_URL = new URL("bbl_data.json", location.href).href;
+
+    const state = {
+      nav: "market", // market | schedule | squad
+      view: "all",   // all | dgr | cows | dpp | squad | watch
+      pos: "ALL",    // ALL | WKP | BAT | BWL
+      club: null,    // null or team code
+      search: "",
+      sortCol: "projRound",
+      sortDir: "desc",
+      theme: "dark",
+      inspectorId: null,
+      watchIds: {},
+      squad: { ids: {}, slots: {}, captainId: null, vcId: null, emergencies: {} }
+    };
+
+    let data = null;
+    let computed = [];
+    let byId = {};
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function fmtPrice(v) {
+      const n = Number(v) || 0;
+      const sign = n < 0 ? "-" : "";
+      const a = Math.abs(n);
+      if (a >= 1000000) return `${sign}$${(a / 1000000).toFixed(2)}M`;
+      return `${sign}$${(a / 1000).toFixed(1)}K`;
+    }
+
+    function fmtCash(v) {
+      const n = Math.round(Number(v) || 0);
+      if (n === 0) return "$0";
+      const sign = n > 0 ? "+" : "-";
+      const a = Math.abs(n);
+      if (a >= 1000000) return `${sign}$${(a / 1000000).toFixed(2)}M`;
+      return `${sign}$${(a / 1000).toFixed(1)}K`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { el.style.display = "none"; }, 2200);
+    }
+
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        if (raw.theme === "dark" || raw.theme === "light" || raw.theme === "system") state.theme = raw.theme;
+        if (raw.watchIds && typeof raw.watchIds === "object") state.watchIds = raw.watchIds;
+        if (raw.squad && typeof raw.squad === "object") {
+          state.squad = {
+            ids: raw.squad.ids || {},
+            slots: raw.squad.slots || {},
+            captainId: raw.squad.captainId || null,
+            vcId: raw.squad.vcId || null,
+            emergencies: raw.squad.emergencies || {}
+          };
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          theme: state.theme,
+          watchIds: state.watchIds,
+          squad: state.squad
+        }));
+      } catch (e) {}
+    }
+
+    function applyTheme() {
+      const sysLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+      const isLight = state.theme === "light" || (state.theme === "system" && sysLight);
+      if (isLight) document.documentElement.dataset.theme = "light";
+      else delete document.documentElement.dataset.theme;
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", isLight ? "#F7F8FA" : "#0A0A0B");
+      document.querySelectorAll("[data-theme-pick]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.themePick === state.theme);
+      });
+    }
+
+    function teamBadgeHtml(code, compact) {
+      const t = data && data.teams && data.teams[code];
+      const logo = t && t.espn && t.espn.logo;
+      const col = (t && t.espn && t.espn.color) || "#6366f1";
+      return `<span class="t-badge ${compact ? "compact" : ""}">${logo ? `<img class="t-logo" src="${esc(logo)}" alt="" loading="lazy" />` : `<span class="t-dot" style="background:${esc(col)}"></span>`}${esc(code)}</span>`;
+    }
+
+    function computePlayers() {
+      const P = window.SCLAB_PRICING;
+      const K = (data.pricing && data.pricing.K) || P.PRICING.K;
+      const activeRound = data.status.live_round ?? data.status.upcoming_round ?? 1;
+      const rounds = data.rounds || [];
+
+      computed = (data.players || []).map((p) => {
+        const formHistory = (p.rounds || [])
+          .filter((r) => r.final && r.round < activeRound)
+          .map((r) => [r.round, r.points, r.games, r.price]);
+        const nextGames = Number(p.next_games ?? 0);
+        const projRound = p.proj && p.proj.round !== null && p.proj.round !== undefined ? Number(p.proj.round) : 0;
+        const projPpg = p.proj && p.proj.ppg !== null && p.proj.ppg !== undefined ? Number(p.proj.ppg) : 0;
+        const projLo = p.proj && (p.proj.round_lo ?? p.proj.lo) != null ? Number(p.proj.round_lo ?? p.proj.lo) : null;
+        const projHi = p.proj && (p.proj.round_hi ?? p.proj.hi) != null ? Number(p.proj.round_hi ?? p.proj.hi) : null;
+        const modelTag = (p.proj && p.proj.model) || "v0-shrink";
+
+        const beObj = P.calcBreakeven({ price: p.price, games: nextGames, formHistory, K });
+        const estPrice = nextGames > 0 ? P.projectPrice({ price: p.price, points: projRound, games: nextGames, formHistory, K }) : p.price;
+        const projChange = estPrice - p.price;
+        const sched5 = rounds
+          .filter((r) => r.round >= activeRound && r.round < activeRound + 5)
+          .map((r) => ({ round: r.round, games: (r.team_games && r.team_games[p.team]) || 0 }));
+
+        return {
+          ...p,
+          nextGames,
+          nextLock: p.next_lock || null,
+          lastAvg: p.last_season && p.last_season.games > 0 && p.last_season.avg != null ? Number(p.last_season.avg) : null,
+          lastGames: p.last_season && p.last_season.games != null ? Number(p.last_season.games) : 0,
+          beRound: beObj && beObj.round !== null ? beObj.round : null,
+          bePerGame: beObj && beObj.perGame !== null ? beObj.perGame : null,
+          atFloor: !!(beObj && beObj.atFloor),
+          projRound,
+          projPpg,
+          projLo,
+          projHi,
+          modelTag,
+          estPrice,
+          projChange,
+          beDist: beObj && beObj.round !== null ? Math.round(projRound - beObj.round) : null,
+          sched5
+        };
+      });
+      byId = Object.fromEntries(computed.map((p) => [p.id, p]));
+
+      // Update model badge if Opus shipped v1-hist!
+      const anyV1 = computed.some((p) => p.modelTag && p.modelTag.startsWith("v1"));
+      const mb = document.getElementById("modelBadge");
+      if (mb) mb.textContent = anyV1 ? "SCLab v1" : "SCLab v0";
+    }
+
+    function getSquadPlayers() {
+      return Object.keys(state.squad.ids).map((k) => byId[Number(k)]).filter(Boolean);
+    }
+
+    function addPlayerToSquad(pid, preferredSlotKey) {
+      const p = byId[pid];
+      if (!p) return;
+      const cur = getSquadPlayers();
+      const check = window.SCLabSquad.isLegalAdd(cur, p);
+      if (!check.ok) { showToast(check.reason); return; }
+      state.squad.ids[pid] = true;
+      const pref = { ...(state.squad.slots || {}) };
+      if (preferredSlotKey && !pref[preferredSlotKey] && window.SCLabSquad.canFill(p, window.SCLabSquad.ALL_SLOTS.find((s) => s.key === preferredSlotKey).need)) {
+        pref[preferredSlotKey] = pid;
+      }
+      state.squad.slots = window.SCLabSquad.solveAssignment(getSquadPlayers(), pref).slots;
+      saveState();
+      showToast(`Added ${p.name} to squad`);
+      renderAll();
+    }
+
+    function removePlayerFromSquad(pid) {
+      const p = byId[pid];
+      delete state.squad.ids[pid];
+      Object.keys(state.squad.slots || {}).forEach((k) => {
+        if (state.squad.slots[k] === pid) delete state.squad.slots[k];
+      });
+      if (state.squad.captainId === pid) state.squad.captainId = null;
+      if (state.squad.vcId === pid) state.squad.vcId = null;
+      if (state.squad.emergencies) delete state.squad.emergencies[pid];
+      saveState();
+      if (p) showToast(`Removed ${p.name}`);
+      renderAll();
+    }
+
+    function setNav(navName) {
+      state.nav = navName;
+      const wantHash = navName === "market" ? "" : `#${navName}`;
+      try {
+        if ((location.hash || "") !== wantHash) history.replaceState(null, "", location.pathname + location.search + wantHash);
+      } catch (e) {}
+      renderAll();
+    }
+
+    function getFilteredMarket() {
+      const q = state.search.trim().toLowerCase();
+      let list = computed.filter((p) => {
+        if (state.view === "dgr" && p.nextGames < 2) return false;
+        if (state.view === "cows" && !(p.projChange >= 8000 || (p.price <= 75000 && p.nextGames >= 2))) return false;
+        if (state.view === "dpp" && !p.dpp) return false;
+        if (state.view === "squad" && !state.squad.ids[p.id]) return false;
+        if (state.view === "watch" && !state.watchIds[p.id]) return false;
+        if (state.pos !== "ALL" && !p.positions.includes(state.pos)) return false;
+        if (state.club && p.team !== state.club) return false;
+        if (q && !p.name.toLowerCase().includes(q) && !p.team.toLowerCase().includes(q) && !p.positions.join("/").toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const dir = state.sortDir === "asc" ? 1 : -1;
+      const col = state.sortCol;
+      list.sort((a, b) => {
+        const va = a[col], vb = b[col];
+        if (col === "name") return dir * a.name.localeCompare(b.name);
+        const na = va === null || va === undefined ? -1e12 : Number(va);
+        const nb = vb === null || vb === undefined ? -1e12 : Number(vb);
+        if (na !== nb) return dir * (na - nb);
+        return b.projRound - a.projRound;
+      });
+      return list;
+    }
+
+    function renderSidebar() {
+      const sq = getSquadPlayers();
+      document.getElementById("cntAll").textContent = computed.length;
+      document.getElementById("cntSquad").textContent = `${sq.length}/17`;
+      document.getElementById("cntDgr").textContent = computed.filter((p) => p.nextGames >= 2).length;
+      document.getElementById("cntCows").textContent = computed.filter((p) => p.projChange >= 8000 || (p.price <= 75000 && p.nextGames >= 2)).length;
+      document.getElementById("cntDpp").textContent = computed.filter((p) => p.dpp).length;
+      document.getElementById("cntMine").textContent = sq.length;
+      document.getElementById("cntWatch").textContent = Object.keys(state.watchIds).length;
+
+      document.querySelectorAll("[data-nav]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.nav === state.nav && (b.dataset.nav !== "market" || (state.view === "all" && !state.club)));
+      });
+      document.querySelectorAll("[data-view]").forEach((b) => {
+        b.classList.toggle("active", state.nav === "market" && b.dataset.view === state.view);
+      });
+
+      const grid = document.getElementById("sbClubGrid");
+      const clubs = Object.keys((data && data.teams) || {}).sort();
+      grid.innerHTML = clubs.map((c) => `<button type="button" class="sb-club-btn ${state.nav === "market" && state.club === c ? "active" : ""}" data-club="${c}">${c}</button>`).join("");
+      grid.querySelectorAll("[data-club]").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.club = state.club === b.dataset.club ? null : b.dataset.club;
+          state.nav = "market";
+          renderAll();
+        });
+      });
+
+      const activeRound = data.status.live_round ?? data.status.upcoming_round ?? 1;
+      document.getElementById("sbRoundLabel").textContent = `R${activeRound} Lockout`;
+      document.getElementById("sbLockCountdown").textContent = window.SCLabSchedule.fmtCountdown(data.status.lockout_start);
+    }
+
+    function renderMarket() {
+      const list = getFilteredMarket();
+      const sq = getSquadPlayers();
+      const cap = (data.rules && data.rules.salary_cap) || 2000000;
+      const capLeft = cap - sq.reduce((s, p) => s + p.price, 0);
+      const topCow = [...computed].sort((a, b) => b.projChange - a.projChange)[0];
+      const activeRound = data.status.live_round ?? data.status.upcoming_round ?? 1;
+      const rObj = (data.rounds || []).find((r) => r.round === activeRound) || data.rounds[0];
+
+      const viewLabels = { all: "BBL|16 Market", dgr: `Round ${activeRound} Doubles (DGR)`, cows: "Cash Cows", dpp: "Dual-Position Players", squad: "My Players", watch: "Watchlist" };
+      document.getElementById("mktTitle").textContent = state.club ? `${data.teams[state.club].name} · Market` : (viewLabels[state.view] || "BBL|16 Market");
+      document.getElementById("mktShowing").textContent = `${list.length} players`;
+
+      document.getElementById("mktSummaryStrip").innerHTML = `
+        <div class="sum-chip">R${activeRound} Doubles <b class="pos-text">${(rObj.dgr || []).join(" · ")}</b></div>
+        <div class="sum-chip">Squad <b>${sq.length}/17</b> · Cap left <b class="${capLeft < 0 ? "neg-text" : "pos-text"}">${fmtPrice(capLeft)}</b></div>
+        ${topCow ? `<div class="sum-chip">Top R${activeRound} cash riser <b>${esc(topCow.name)}</b> <b class="pos-text">${fmtCash(topCow.projChange)}</b></div>` : ""}
+        ${state.club ? `<button type="button" class="ghost-btn sm" id="clearClubChip">Club: ${esc(state.club)} ×</button>` : ""}
+      `;
+      const cc = document.getElementById("clearClubChip");
+      if (cc) cc.addEventListener("click", () => { state.club = null; renderAll(); });
+
+      document.querySelectorAll(".mkt-table thead th[data-sort]").forEach((th) => {
+        const on = th.dataset.sort === state.sortCol;
+        th.classList.toggle("sort-on", on);
+      });
+
+      const tbody = document.getElementById("mktBody");
+      tbody.innerHTML = list.map((p) => {
+        const inSq = !!state.squad.ids[p.id];
+        const watched = !!state.watchIds[p.id];
+        const chgCls = p.projChange > 0 ? "pos-text" : p.projChange < 0 ? "neg-text" : "muted-text";
+        const distCls = p.beDist > 0 ? "pos-text" : p.beDist < 0 ? "neg-text" : "muted-text";
+        const beTip = p.beRound !== null
+          ? `<div class="tip-h">R${activeRound} Breakeven</div><div class="tip-row"><span>Round total (${p.nextGames}G)</span><b>${p.beRound}</b></div><div class="tip-row"><span>Per match</span><b>${p.bePerGame}</b></div>${p.atFloor ? `<div class="tip-dim">At $39.5K floor — can't drop further</div>` : ""}`
+          : `<div class="tip-h">Breakeven</div><div class="tip-dim">Bye this round — price holds</div>`;
+
+        return `
+          <tr class="${inSq ? "in-sq" : ""} ${state.inspectorId === p.id ? "row-sel" : ""}" data-pid="${p.id}">
+            <td>
+              <div class="pl-cell">
+                <button type="button" class="star-btn ${watched ? "on" : ""}" data-watch="${p.id}" title="Watchlist">${watched ? "★" : "☆"}</button>
+                <button type="button" class="add-btn ${inSq ? "on" : ""}" data-toggle-sq="${p.id}" title="${inSq ? "Remove from squad" : "Add to squad"}">${inSq ? "SQ" : "+"}</button>
+                ${teamBadgeHtml(p.team, true)}
+                <div>
+                  <div class="pl-name">${esc(p.name)}</div>
+                  <div class="pl-sub">
+                    <span>${esc(p.positions.join("/"))}</span>
+                    ${p.dpp ? `<span class="dpp-tag">DPP</span>` : ""}
+                    ${p.nextGames >= 2 ? `<span class="mini-dgr">2G</span>` : ""}
+                  </div>
+                </div>
+              </div>
+            </td>
+            <td class="mono">${fmtPrice(p.price)}</td>
+            <td class="mono muted-text">${p.owned.toFixed(1)}%</td>
+            <td class="mono muted-text">${p.lastAvg !== null ? `${p.lastAvg.toFixed(1)} <span class="dim-text">(${p.lastGames}g)</span>` : "—"}</td>
+            <td class="center">
+              <div class="sched-strip">
+                ${p.sched5.map((x) => `<span class="sched-pill ${x.games >= 2 ? "dgr" : x.games === 0 ? "bye" : "sgl"}" title="Round ${x.round}: ${x.games === 0 ? "BYE" : x.games + "G"}">${x.games >= 2 ? "2G" : x.games === 0 ? "B" : "1"}</span>`).join("")}
+              </div>
+            </td>
+            <td class="mono" data-tip="${esc(beTip)}">
+              ${p.beRound === null ? `<span class="dim-text">—</span>` : `<b>${p.beRound}</b>${p.atFloor && p.beDist < 0 ? `<span class="be-gap muted-text">floor</span>` : p.beDist !== null ? `<span class="be-gap ${distCls}">${p.beDist > 0 ? "+" : ""}${p.beDist}</span>` : ""}`}
+            </td>
+            <td class="mono" style="font-weight:700;">
+              ${Math.round(p.projRound)}
+              ${p.projLo !== null && p.projHi !== null ? `<span class="proj-rng">${Math.round(p.projLo)}–${Math.round(p.projHi)}</span>` : ""}
+            </td>
+            <td class="mono ${chgCls}" style="font-weight:700;">${fmtCash(p.projChange)}</td>
+            <td class="mono muted-text">${fmtPrice(p.estPrice)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      // Mobile cards
+      document.getElementById("mobMarketCards").innerHTML = list.map((p) => {
+        const inSq = !!state.squad.ids[p.id];
+        const chgCls = p.projChange > 0 ? "pos-text" : p.projChange < 0 ? "neg-text" : "muted-text";
+        return `
+          <div class="mob-card ${inSq ? "in-sq" : ""}" data-pid="${p.id}">
+            <div class="mob-card-l">
+              <button type="button" class="add-btn ${inSq ? "on" : ""}" data-toggle-sq="${p.id}">${inSq ? "SQ" : "+"}</button>
+              <div style="min-width:0;">
+                <div class="pl-name">${esc(p.name)} ${p.nextGames >= 2 ? `<span class="mini-dgr">2G</span>` : ""}</div>
+                <div class="pl-sub">${esc(p.team)} · ${esc(p.positions.join("/"))} · <span class="mono">${fmtPrice(p.price)}</span></div>
+              </div>
+            </div>
+            <div class="mob-card-r">
+              <div class="mono ${chgCls}" style="font-weight:700;font-size:13.5px;">${fmtCash(p.projChange)}</div>
+              <div class="mono muted-text" style="font-size:11px;">BE ${p.beRound === null ? "—" : p.beRound} · Proj ${Math.round(p.projRound)}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Row & button listeners
+      document.querySelectorAll("#mktBody tr[data-pid], #mobMarketCards .mob-card[data-pid]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          if (e.target.closest("button")) return;
+          openInspector(Number(el.dataset.pid));
+        });
+      });
+      document.querySelectorAll("[data-watch]").forEach((b) => {
+        b.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const id = Number(b.dataset.watch);
+          if (state.watchIds[id]) delete state.watchIds[id];
+          else state.watchIds[id] = true;
+          saveState();
+          renderAll();
+        });
+      });
+      document.querySelectorAll("[data-toggle-sq]").forEach((b) => {
+        b.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const id = Number(b.dataset.toggleSq);
+          if (state.squad.ids[id]) removePlayerFromSquad(id);
+          else addPlayerToSquad(id);
+        });
+      });
+    }
+
+    function openInspector(pid) {
+      state.inspectorId = pid;
+      const p = byId[pid];
+      const drawer = document.getElementById("inspectorDrawer");
+      if (!p) { drawer.classList.remove("open"); return; }
+      const inSq = !!state.squad.ids[p.id];
+      const watched = !!state.watchIds[p.id];
+      const activeRound = data.status.live_round ?? data.status.upcoming_round ?? 1;
+      const all9 = (data.rounds || []).map((r) => ({ round: r.round, games: (r.team_games && r.team_games[p.team]) || 0 }));
+      const chgCls = p.projChange > 0 ? "pos-text" : p.projChange < 0 ? "neg-text" : "muted-text";
+
+      drawer.innerHTML = `
+        <div class="insp-head">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              ${teamBadgeHtml(p.team)}
+              <span class="mono muted-text" style="font-size:11.5px;">${esc(p.positions.join(" / "))}</span>
+              ${p.dpp ? `<span class="dpp-tag">DPP</span>` : ""}
+            </div>
+            <div style="font-size:18px;font-weight:700;margin-top:6px;">${esc(p.name)}</div>
+            <div class="muted-text mono" style="font-size:12px;margin-top:2px;">${fmtPrice(p.price)} · ${p.owned.toFixed(1)}% owned (${(p.own_raw || 0).toLocaleString()} teams)</div>
+          </div>
+          <button type="button" class="ghost-btn sm" id="inspCloseBtn">Close</button>
+        </div>
+        <div class="insp-body">
+          <div class="insp-actions">
+            <button type="button" class="${inSq ? "ghost-btn danger-btn" : "primary-btn"}" id="inspSqBtn">${inSq ? "Remove from Squad" : "+ Add to Squad"}</button>
+            <button type="button" class="ghost-btn" id="inspWatchBtn">${watched ? "★ Watching" : "☆ Watchlist"}</button>
+          </div>
+          <div class="insp-prop-list">
+            <div class="insp-prop"><span class="insp-k">Round ${activeRound} Matches</span><span class="insp-v">${p.nextGames >= 2 ? `<span class="pos-text">${p.nextGames}G (Double Game Round)</span>` : p.nextGames === 0 ? `<span class="neg-text">BYE</span>` : "1 Match"}</span></div>
+            <div class="insp-prop"><span class="insp-k">Team Lockout</span><span class="insp-v mono">${p.nextLock ? `${esc(window.SCLabSchedule.fmtDateShort(p.nextLock))} · ${esc(window.SCLabSchedule.fmtTimeSyd(p.nextLock))}` : "Bye"}</span></div>
+            <div class="insp-prop"><span class="insp-k">R${activeRound} Breakeven</span><span class="insp-v mono">${p.beRound === null ? "— (holds)" : `${p.beRound} (${p.bePerGame}/game)`}</span></div>
+            <div class="insp-prop"><span class="insp-k">R${activeRound} Projection</span><span class="insp-v mono">${Math.round(p.projRound)} <span class="v0-pill">${esc(p.modelTag.startsWith("v1") ? "SCLab v1" : "SCLab v0")}</span></span></div>
+            ${p.projLo !== null && p.projHi !== null ? `<div class="insp-prop"><span class="insp-k">Likely Range (80%)</span><span class="insp-v mono">${Math.round(p.projLo)}–${Math.round(p.projHi)} pts</span></div>` : ""}
+            <div class="insp-prop"><span class="insp-k">Projected Cash Change</span><span class="insp-v mono ${chgCls}">${fmtCash(p.projChange)} → ${fmtPrice(p.estPrice)}</span></div>
+            <div class="insp-prop"><span class="insp-k">BBL|15 Last Season</span><span class="insp-v mono">${p.lastAvg !== null ? `${p.lastAvg.toFixed(1)} avg (${p.lastGames} games)` : "No BBL|15 games"}</span></div>
+          </div>
+          <div>
+            <div class="nav-label" style="padding:0 0 6px;">Full BBL|16 Schedule (R1–R9)</div>
+            <div class="sched-strip" style="flex-wrap:wrap;gap:5px;">
+              ${all9.map((x) => `<div style="text-align:center;"><div class="dim-text mono" style="font-size:9.5px;margin-bottom:2px;">R${x.round}</div><span class="sched-pill ${x.games >= 2 ? "dgr" : x.games === 0 ? "bye" : "sgl"}">${x.games >= 2 ? "2G" : x.games === 0 ? "B" : "1"}</span></div>`).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+      drawer.classList.add("open");
+      document.getElementById("inspCloseBtn").addEventListener("click", () => { state.inspectorId = null; drawer.classList.remove("open"); renderMarket(); });
+      document.getElementById("inspSqBtn").addEventListener("click", () => {
+        if (inSq) removePlayerFromSquad(p.id); else addPlayerToSquad(p.id);
+        openInspector(p.id);
+      });
+      document.getElementById("inspWatchBtn").addEventListener("click", () => {
+        if (state.watchIds[p.id]) delete state.watchIds[p.id]; else state.watchIds[p.id] = true;
+        saveState();
+        renderAll();
+        openInspector(p.id);
+      });
+    }
+
+    function renderAll() {
+      if (!data) return;
+      renderSidebar();
+      document.getElementById("marketView").style.display = state.nav === "market" ? "flex" : "none";
+      document.getElementById("scheduleViewRoot").style.display = state.nav === "schedule" ? "block" : "none";
+      document.getElementById("squadViewRoot").style.display = state.nav === "squad" ? "block" : "none";
+      if (state.nav === "market") renderMarket();
+      if (state.nav === "schedule") window.SCLabSchedule.render();
+      if (state.nav === "squad") window.SCLabSquad.render();
+    }
+
+    // Tooltip hover handling
+    const tipPop = document.getElementById("tipPop");
+    document.addEventListener("mouseover", (e) => {
+      const t = e.target.closest("[data-tip]");
+      if (!t) { tipPop.style.display = "none"; return; }
+      tipPop.innerHTML = t.dataset.tip;
+      tipPop.style.display = "block";
+      const r = t.getBoundingClientRect();
+      tipPop.style.left = `${Math.min(window.innerWidth - 270, Math.max(8, r.left))}px`;
+      tipPop.style.top = `${Math.min(window.innerHeight - 120, r.bottom + 6)}px`;
+    });
+    document.addEventListener("mouseout", (e) => {
+      if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest("[data-tip]")) tipPop.style.display = "none";
+    });
+
+    // Global UI bindings
+    document.querySelectorAll("[data-nav]").forEach((b) => {
+      b.addEventListener("click", () => {
+        if (b.dataset.nav === "market") { state.view = "all"; state.club = null; }
+        setNav(b.dataset.nav);
+      });
+    });
+    document.querySelectorAll("[data-view]").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.view = b.dataset.view;
+        state.club = null;
+        setNav("market");
+      });
+    });
+    document.querySelectorAll("[data-pos]").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.pos = b.dataset.pos;
+        document.querySelectorAll("[data-pos]").forEach((x) => x.classList.toggle("active", x === b));
+        renderMarket();
+      });
+    });
+    document.getElementById("mktSearch").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderMarket();
+    });
+    document.querySelectorAll(".mkt-table thead th[data-sort]").forEach((th) => {
+      th.addEventListener("click", () => {
+        const col = th.dataset.sort;
+        if (state.sortCol === col) state.sortDir = state.sortDir === "desc" ? "asc" : "desc";
+        else { state.sortCol = col; state.sortDir = col === "name" || col === "beRound" ? "asc" : "desc"; }
+        renderMarket();
+      });
+    });
+
+    // Settings modal
+    const openSettings = () => { document.getElementById("settingsModal").style.display = "flex"; };
+    const closeSettings = () => { document.getElementById("settingsModal").style.display = "none"; };
+    document.getElementById("openSettingsBtn").addEventListener("click", openSettings);
+    document.getElementById("mobSettingsBtn").addEventListener("click", openSettings);
+    document.getElementById("closeSettingsBtn").addEventListener("click", closeSettings);
+    document.getElementById("settingsModal").addEventListener("click", (e) => { if (e.target.id === "settingsModal") closeSettings(); });
+    document.querySelectorAll("[data-theme-pick]").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.theme = b.dataset.themePick;
+        saveState();
+        applyTheme();
+      });
+    });
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      state.watchIds = {};
+      state.squad = { ids: {}, slots: {}, captainId: null, vcId: null, emergencies: {} };
+      saveState();
+      closeSettings();
+      renderAll();
+      showToast("Squad & Watchlist reset");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeSettings();
+        if (state.inspectorId) { state.inspectorId = null; document.getElementById("inspectorDrawer").classList.remove("open"); renderMarket(); }
+      }
+    });
+
+    window.SCLAB = {
+      get data() { return data; },
+      state,
+      esc,
+      fmtPrice,
+      fmtCash,
+      teamBadgeHtml,
+      openInspector,
+      saveState,
+      renderAll,
+      getAllPlayers: () => computed,
+      getSquadPlayers,
+      addPlayerToSquad,
+      removePlayerFromSquad,
+      filterByTeam(code) { state.club = code; state.view = "all"; setNav("market"); }
+    };
+
+    function applyHashNav() {
+      const h = (location.hash || "").replace(/^#/, "");
+      if (h === "schedule" || h === "squad" || h === "market") state.nav = h;
+    }
+
+    loadState();
+    applyTheme();
+    applyHashNav();
+    window.addEventListener("hashchange", () => { applyHashNav(); renderAll(); });
+
+    fetch(`${DATA_URL}?cb=${Date.now()}`, { cache: "no-store" })
+      .then((r) => r.json())
+      .then((json) => {
+        data = json;
+        if (data.pricing && data.pricing.K) document.getElementById("settingsMagicK").textContent = `K ${data.pricing.K}`;
+        if (data.pricing && data.pricing.calibrated_on) document.getElementById("settingsPricingNote").textContent = data.pricing.calibrated_on;
+        computePlayers();
+        renderAll();
+      })
+      .catch((err) => {
+        document.getElementById("mktBody").innerHTML = `<tr><td colspan="9" style="text-align:center;padding:30px;">Could not load bbl_data.json (${esc(err.message)})</td></tr>`;
+      });
+
+    if ("serviceWorker" in navigator && (location.protocol === "https:" && !/localhost|127\.0\.0\.1/.test(location.hostname) || /[?&]sw=1/.test(location.search))) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+  })();
+  </script>
+</body>
+</html>
