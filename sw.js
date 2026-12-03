@@ -1,6 +1,6 @@
 /* SC Lab BBL offline service worker */
-const VERSION = "sclab-bbl-v6";
-const SHELL = ["./", "manifest.webmanifest", "grain_bbl.js?v=3", "importmatch_bbl.js?v=1", "importer_bbl.js?v=1", "model/bbl_player_history.json"];
+const VERSION = "sclab-bbl-v7";
+const SHELL = ["./", "manifest.webmanifest", "grain_bbl.js?v=4", "importmatch_bbl.js?v=1", "importer_bbl.js?v=1", "model/bbl_player_history.json"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

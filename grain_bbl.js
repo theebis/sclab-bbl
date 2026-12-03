@@ -215,16 +215,17 @@
   function spark(vals, opts) {
     const o = opts || {};
     if (!vals || vals.length < 2) return `<span class="spark-none">&ndash;</span>`;
-    const W = o.w || 100, H = o.h || 26, top = 2, bot = H - 2;
+    const W = o.w || 100, H = o.h || 26, top = 3, bot = H - 3, padL = 2, padR = 5;
     const max = SPARK_MAX;
     const y = (v) => bot - (Math.max(0, Math.min(max, v)) / max) * (bot - top);
-    const xs = vals.map((_, i) => (i * W) / (vals.length - 1));
+    const span = Math.max(1, W - padL - padR);
+    const xs = vals.map((_, i) => padL + (i * span) / (vals.length - 1));
     const pts = xs.map((x, i) => `${x.toFixed(1)},${y(vals[i]).toFixed(1)}`).join(" ");
     const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
     const last = vals[vals.length - 1];
     const label = `Last ${vals.length} BBL matches: ${vals.join(", ")} SuperCoach points (average ${Math.round(avg)})`;
     const tip = `<div class="tip-h">Last ${vals.length} BBL matches</div><div class="tip-row"><span>Average</span><b>${Math.round(avg)}</b></div><div class="tip-dim">${vals.join(", ")}</div>`.replace(/"/g, "&quot;");
-    return `<svg class="spark${o.cls ? ` ${o.cls}` : ""}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${label}" data-tip="${tip}"><line x1="0" x2="${W}" y1="${y(avg).toFixed(1)}" y2="${y(avg).toFixed(1)}"/><polyline points="${pts}"/><circle cx="${xs[xs.length - 1].toFixed(1)}" cy="${y(last).toFixed(1)}" r="2.2"/></svg>`;
+    return `<svg class="spark${o.cls ? ` ${o.cls}` : ""}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${label}" data-tip="${tip}"><line x1="${padL}" x2="${(W - padR).toFixed(1)}" y1="${y(avg).toFixed(1)}" y2="${y(avg).toFixed(1)}"/><polyline points="${pts}"/><circle cx="${xs[xs.length - 1].toFixed(1)}" cy="${y(last).toFixed(1)}" r="2.2"/></svg>`;
   }
 
   root.SCLabGrain = { paintEl, paintPlate, applyGrain, loadHistory, last10, histReady, spark, hexToLab, labToRgb, SPARK_MAX };
