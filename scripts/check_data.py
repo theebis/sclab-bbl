@@ -1,0 +1,186 @@
+"""Sanity checks for bbl_data.json (contract sclab-bbl/v1). Exit 1 on any failure.
+
+  python scripts/check_data.py [path]
+
+The data sync must not publish a file that fails these.
+"""
+import datetime as dt
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, HERE)
+import pricing_bbl as pricing  # noqa: E402
+
+TOP_KEYS = ["schema", "season", "competition", "lastUpdated", "scUpdated", "status", "rules", "pricing",
+            "teams", "rounds", "fixtures", "players"]
+PLAYER_KEYS = ["id", "first_name", "last_name", "name", "team", "team_id", "positions", "dpp", "price", "start_price",
+               "price_change", "owned", "games", "total_points", "avg", "last_season", "rounds", "next_round",
+               "next_games", "next_lock", "be", "proj", "locked", "active", "injury"]
+POSITIONS = {"WKP", "BAT", "BWL"}
+
+
+def check(data):
+    errors = []
+    err = errors.append
+
+    for k in TOP_KEYS:
+        if k not in data:
+            err(f"missing top-level key {k!r}")
+    if errors:
+        return errors
+    if data["schema"] != "sclab-bbl/v1":
+        err(f"schema is {data['schema']!r}, expected 'sclab-bbl/v1'")
+    for k in ("lastUpdated", "scUpdated"):
+        try:
+            dt.datetime.fromisoformat(data[k])
+        except Exception:
+            err(f"{k} is not an ISO time: {data[k]!r}")
+
+    rules = data["rules"]
+    if rules.get("salary_cap", 0) <= 0:
+        err("rules.salary_cap missing")
+    squad = sum(p["squad"] for p in rules["positions"].values())
+    field = sum(p["field"] for p in rules["positions"].values())
+    if squad != rules["squad_size"]:
+        err(f"positions add to {squad} squad spots, squad_size says {rules['squad_size']}")
+    if field != rules["field_size"]:
+        err(f"positions add to {field} field spots, field_size says {rules['field_size']}")
+    if not 0 < rules["scoring_players"] <= rules["field_size"]:
+        err("scoring_players out of range")
+    if set(rules["positions"]) - POSITIONS != {"FLX"}:
+        err(f"unexpected positions {sorted(rules['positions'])}")
+
+    pr = data["pricing"]
+    if abs(pr["K"] - pricing.K) > 1e-9 or pr["min_price"] != pricing.MIN_PRICE:
+        err("pricing block disagrees with pricing_bbl.py")
+
+    teams = data["teams"]
+    if len(teams) != 8:
+        err(f"expected 8 BBL teams, got {len(teams)}")
+    ids = {t["id"] for t in teams.values()}
+    if len(ids) != len(teams):
+        err("duplicate team ids")
+
+    fixtures = data["fixtures"]
+    fx_ids = set()
+    for f in fixtures:
+        if f["id"] in fx_ids:
+            err(f"duplicate fixture id {f['id']}")
+        fx_ids.add(f["id"])
+        if f["home"] not in teams or f["away"] not in teams or f["home"] == f["away"]:
+            err(f"fixture {f['id']} has bad teams {f['home']} v {f['away']}")
+        try:
+            dt.datetime.fromisoformat(f["start"])
+        except Exception:
+            err(f"fixture {f['id']} start is not ISO: {f['start']!r}")
+        if not 1 <= f["round"] <= rules["scoring_rounds"]:
+            err(f"fixture {f['id']} round {f['round']} outside 1..{rules['scoring_rounds']}")
+    starts = [f["start"] for f in fixtures]
+    if starts != sorted(starts, key=lambda s: dt.datetime.fromisoformat(s)):
+        err("fixtures not sorted by start time")
+
+    rounds = data["rounds"]
+    if [r["round"] for r in rounds] != list(range(1, rules["scoring_rounds"] + 1)):
+        err("rounds must be 1..scoring_rounds in order")
+    per_team_total = {t: 0 for t in teams}
+    prev_end = None
+    for r in rounds:
+        fx = [f for f in fixtures if f["round"] == r["round"]]
+        if sorted(r["matches"]) != sorted(f["id"] for f in fx):
+            err(f"round {r['round']} match list disagrees with fixtures")
+        if sum(r["team_games"].values()) != 2 * len(fx):
+            err(f"round {r['round']} team_games don't add to 2 x matches")
+        if set(r["team_games"]) != set(teams):
+            err(f"round {r['round']} team_games missing teams")
+        for t, n in r["team_games"].items():
+            per_team_total[t] += n
+            if (n >= 2) != (t in r["dgr"]) or (n == 0) != (t in r["byes"]):
+                err(f"round {r['round']} DGR/bye list wrong for {t}")
+            lock = r["team_lock"].get(t)
+            if n and not lock:
+                err(f"round {r['round']} {t} plays but has no lock time")
+            if not n and lock:
+                err(f"round {r['round']} {t} has a bye but a lock time")
+        if r["start"] and prev_end and dt.datetime.fromisoformat(r["start"]) < dt.datetime.fromisoformat(prev_end) - dt.timedelta(hours=4):
+            err(f"round {r['round']} starts before round {r['round'] - 1} ends")
+        prev_end = r["end"] or prev_end
+        if r["status"] not in ("upcoming", "live", "finished", "empty"):
+            err(f"round {r['round']} bad status {r['status']!r}")
+    if len(set(per_team_total.values())) != 1:
+        err(f"teams play different numbers of matches: {per_team_total}")
+
+    players = data["players"]
+    if len(players) < 100:
+        err(f"only {len(players)} players (expected 100+)")
+    seen = set()
+    for p in players:
+        tag = f"player {p.get('id')} {p.get('name')}"
+        for k in PLAYER_KEYS:
+            if k not in p:
+                err(f"{tag}: missing {k!r}")
+        if errors and len(errors) > 50:
+            break
+        if p["id"] in seen:
+            err(f"{tag}: duplicate id")
+        seen.add(p["id"])
+        if p["team"] not in teams:
+            err(f"{tag}: unknown team {p['team']}")
+        if not p["positions"] or set(p["positions"]) - POSITIONS:
+            err(f"{tag}: bad positions {p['positions']}")
+        if p["dpp"] != (len(p["positions"]) > 1):
+            err(f"{tag}: dpp flag wrong")
+        if p["price"] % 100 or not pricing.MIN_PRICE <= p["price"] <= 400000:
+            err(f"{tag}: price {p['price']} not a $100 step in range")
+        if not 0 <= p["owned"] <= 100:
+            err(f"{tag}: owned {p['owned']}")
+        rs = [h["round"] for h in p["rounds"]]
+        if rs != sorted(set(rs)):
+            err(f"{tag}: rounds not unique/sorted")
+        prev_price = p["start_price"]
+        for h in p["rounds"]:
+            if h["games"] == 0 and h["final"] and prev_price and h["price"] != prev_price:
+                err(f"{tag}: price moved in round {h['round']} without a game")
+            prev_price = h["price"]
+        if sum(h["games"] for h in p["rounds"] if h["final"]) != p["games"]:
+            err(f"{tag}: games total disagrees with rounds")
+        if p["next_round"]:
+            exp = next(r["team_games"][p["team"]] for r in rounds if r["round"] == p["next_round"])
+            if p["next_games"] != exp:
+                err(f"{tag}: next_games {p['next_games']} but team plays {exp}")
+            form = [[h["round"], h["points"], h["games"], h["price"]] for h in p["rounds"] if h["final"] and h["round"] < p["next_round"]]
+            want = pricing.calc_breakeven(p["price"], p["next_games"], form)
+            if p["be"] != want:
+                err(f"{tag}: be {p['be']} != recomputed {want}")
+    by_team = {}
+    for p in players:
+        by_team[p["team"]] = by_team.get(p["team"], 0) + 1
+    for t in teams:
+        if by_team.get(t, 0) < 11:
+            err(f"team {t} has only {by_team.get(t, 0)} players (needs 11+)")
+    # a legal squad must be affordable: the cheapest 17 that fill the positions
+    cheapest = sorted(p["price"] for p in players)[: rules["squad_size"]]
+    if sum(cheapest) > rules["salary_cap"]:
+        err("even the 17 cheapest players exceed the salary cap")
+    return errors
+
+
+def main(argv):
+    path = argv[0] if argv else os.path.join(HERE, "bbl_data.json")
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    errors = check(data)
+    if errors:
+        print(f"check_data: {len(errors)} problem(s) in {path}")
+        for e in errors[:60]:
+            print("  -", e)
+        return 1
+    r1 = data["rounds"][0]
+    print(f"check_data OK: {len(data['players'])} players, {len(data['fixtures'])} matches, {len(data['rounds'])} rounds, "
+          f"Round 1 DGR {', '.join(r1['dgr']) or 'none'}, first lock {r1['start']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -1,0 +1,8 @@
+# local exploration + raw feed copies (never published)
+debug/
+.private/
+node_modules/
+__pycache__/
+.pytest_cache/
+*.pyc
+.checks/

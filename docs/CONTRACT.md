@@ -1,0 +1,256 @@
+# SCLab BBL: data contract v1 (`sclab-bbl/v1`)
+
+This is the agreement between the data side (`update_bbl.py`, `pricing_bbl.js`) and the
+frontend (`index.html`, Market, DGR/Bye Planner, Squad Builder, VC Loophole Helper).
+Build straight against the real `bbl_data.json` in the repo root. **Fields listed here won't
+be renamed or removed in v1.** New fields may be added. A breaking change bumps `schema` to `sclab-bbl/v2`.
+
+- Data file: `bbl_data.json` (UTF-8 JSON, ~180 KB, pretty-printed). On localhost read `./bbl_data.json`.
+- Pricing: `pricing_bbl.js` (works in the browser as `window.SCLAB_PRICING` and in Node via `require`).
+- Refresh: `python update_bbl.py && python scripts/check_data.py` (never publish data that fails the check).
+- Season: BBL|16 = SuperCoach season `2026-27` (URL year `2026`), 9 scoring rounds, 40 matches,
+  12 Dec 2026 to 17 Jan 2027. The finals are not part of SuperCoach.
+
+---
+
+## 1. Game rules (all read from the live feed: `data.rules`)
+
+| Rule | Value | Field |
+|---|---|---|
+| Salary cap | **$2,000,000** | `rules.salary_cap` |
+| Squad | **17 players**: 2 WKP, 7 BAT, 7 BWL, 1 FLX | `rules.squad_size`, `rules.positions[*].squad` |
+| On field | **12**: 1 WKP, 5 BAT, 5 BWL, 1 FLX (Flex = any position) | `rules.field_size`, `rules.positions[*].field` |
+| Bench | 5: 1 WKP, 2 BAT, 2 BWL | `rules.positions[*].bench` |
+| Scoring | **best 11 of the 12 on field** (lowest on-field score drops out) | `rules.scoring_players = 11` |
+| Captain / VC | captain's score doubled; VC is doubled only if the captain doesn't play | `rules.captains`, `rules.vice_captains` |
+| Emergencies | 3, max 1 per position, **no auto-emergency** (`auto_emergency: false`) | `rules.emergencies*` |
+| Trades | 3 per round, 26 for the season | `rules.trades_per_round`, `rules.trades_total` |
+| Boosts | 2 (SuperCoach's season boosts; details not in the feed) | `rules.boosts` |
+| Lockout | **rolling**: each player locks when his team's first match of the round starts | `rules.rolling_lockout` |
+| Dual position (DPP) | yes: 49 of 138 players have two positions | `players[].positions`, `players[].dpp` |
+| Prices | multiples of $100; rookies from $39,500 | `rules.price_rounding`, `pricing.min_price` |
+
+Position codes are SuperCoach's: **`WKP`** (wicketkeeper; every keeper is also `BAT`), **`BAT`**, **`BWL`**,
+and **`FLX`** (a squad slot, never a player position). Positions are ordered as SuperCoach sorts them.
+
+Scoring stats (`rules.scoring`, points per unit; ranges are banded bonuses whose bands aren't in the feed):
+runs 1, strike-rate bonus 5-25, runs bonus 10-20, wicket 20, wickets bonus 10, maiden 15, dot ball 1,
+extras conceded -1, economy bonus 5-25, catch 10, run-out 20, stumping 15.
+
+Display: show prices as `$137.2K`, the cap as `$2.0M` (keep full integers in state).
+
+---
+
+## 2. `bbl_data.json` top level
+
+```jsonc
+{
+  "schema": "sclab-bbl/v1",
+  "season": "2026-27",
+  "competition": "BBL|16",
+  "source": "SuperCoach BBL public player feed",
+  "lastUpdated": "2026-12-03T18:47:34+11:00",  // last save of any kind (AEDT ISO)
+  "scUpdated":   "2026-12-03T18:47:28+11:00",  // when SuperCoach was last read
+  "status":  { ... },   // §3
+  "rules":   { ... },   // §1
+  "pricing": { ... },   // §8
+  "teams":   { "ADL": {...}, ... },   // §4, keyed by team code
+  "rounds":  [ ... ],   // §5, rounds 1..9 in order
+  "fixtures":[ ... ],   // §6, 40 matches sorted by start
+  "players": [ ... ]    // §7, sorted by id
+}
+```
+
+All times are ISO 8601 with offset, in Sydney time (`+11:00` in summer). Compare with `new Date(s)`.
+
+## 3. `status`
+
+| Field | Type | Meaning |
+|---|---|---|
+| `current_round` / `next_round` | int | SuperCoach's own counters (0 / 1 before the season). **They lag**, so prefer the two below |
+| `live_round` | int or null | the round whose matches are under way now (by the fixture clock) |
+| `upcoming_round` | int or null | the next round that hasn't started |
+| `is_lockout`, `is_partial_lockout` | bool | SuperCoach's flags at the last read |
+| `lockout_start` | ISO | SuperCoach's next lockout (= Round 1's first match before the season) |
+| `season_status` | string | `"active"` / `"closed"` |
+
+The round to plan for = `live_round ?? upcoming_round`. Every player's `next_round` is that round.
+
+## 4. `teams` (8, keyed by SuperCoach code)
+
+`ADL` Adelaide Strikers (1) · `BNE` Brisbane Heat (2) · `HOB` Hobart Hurricanes (3) · `MLR` Melbourne Renegades (4) ·
+`MLS` Melbourne Stars (5) · `PER` Perth Scorchers (6) · `SY6` Sydney Sixers (7) · `SYT` Sydney Thunder (8).
+
+```jsonc
+"ADL": { "id": 1, "abbrev": "ADL", "name": "Adelaide Strikers",
+         "espn": { "id": "509667", "abbrev": "AS", "color": "#5086ce",
+                   "logo": "https://a.espncdn.com/i/teamlogos/cricket/500/509667.png" } }
+```
+`espn` can be `null` if ESPN was unreachable at the last sync. Treat the colour/logo as optional.
+
+## 5. `rounds`: the DGR / bye matrix
+
+```jsonc
+{
+  "round": 1,
+  "status": "upcoming",                         // upcoming | live | finished (by the clock) | empty
+  "start": "2026-12-12T20:10:00+11:00",         // first match start = first lockout of the round
+  "end":   "2026-12-19T22:45:00+11:00",         // last match start + 3.5 h
+  "matches": [1, 2, 3, 4, 5, 6],                // fixture ids
+  "team_games": { "ADL": 2, "BNE": 2, "HOB": 1, "MLR": 1, "MLS": 1, "PER": 1, "SY6": 2, "SYT": 2 },
+  "dgr":  ["ADL", "BNE", "SY6", "SYT"],         // teams with 2+ matches (Double Game Round)
+  "byes": [],                                   // teams with 0 matches
+  "team_lock": { "ADL": "2026-12-16T19:15:00+11:00", ..., "PER": "2026-12-12T20:10:00+11:00" }
+                                                // each team's first start this round (null on a bye)
+}
+```
+
+**Planner matrix** = `rounds.map(r => r.team_games[team])`. BBL|16 as it stands in the feed:
+
+| Team | R1 | R2 | R3 | R4 | R5 | R6 | R7 | R8 | R9 | Total |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ADL | **2** | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 10 |
+| BNE | **2** | 1 | **2** | 1 | 1 | 1 | 1 | *0* | 1 | 10 |
+| HOB | 1 | **2** | 1 | 1 | *0* | 1 | 1 | **2** | 1 | 10 |
+| MLR | 1 | **2** | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 10 |
+| MLS | 1 | 1 | **2** | 1 | 1 | 1 | 1 | 1 | 1 | 10 |
+| PER | 1 | 1 | 1 | 1 | **2** | 1 | 1 | 1 | 1 | 10 |
+| SY6 | **2** | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 10 |
+| SYT | **2** | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 10 |
+
+Round dates: R1 12-19 Dec (6 matches) · R2 20-24 Dec · R3 26-29 Dec · R4 30 Dec-1 Jan · R5 2-4 Jan ·
+R6 5-8 Jan · R7 9-11 Jan · R8 12-15 Jan · R9 16-17 Jan. Always derive from the data; the schedule can change.
+
+## 6. `fixtures`
+
+```jsonc
+{ "id": 1, "round": 1, "start": "2026-12-12T20:10:00+11:00",
+  "home": "MLR", "away": "PER",
+  "venue": "MA Chidambaram Stadium, Chennai", "venue_short": "MA Chidambaram Stadium, Chennai",
+  "status": "pre",            // SuperCoach's status; "live" / "post_unconfirmed" are inferred from the clock
+  "home_score": null, "away_score": null,     // filled once SuperCoach has a result
+  "home_odds": 2.45, "away_odds": 1.55,       // decimal odds when SuperCoach has them, else null
+  "espn_event_id": "1545498" }                // for live scoring (§10); null if no match was found
+```
+
+## 7. `players` (138 now; the pool grows as clubs name squads)
+
+```jsonc
+{
+  "id": 1, "first_name": "Alex", "last_name": "Carey", "name": "Alex Carey",
+  "team": "ADL", "team_id": 1,
+  "positions": ["WKP", "BAT"], "dpp": true,
+  "price": 137200,                 // current price (after the last priced round)
+  "start_price": 137200,           // Round 1 price
+  "price_change": 0,               // last round's change
+  "season_price_change": 0,
+  "owned": 4.65,                   // % of SuperCoach teams
+  "own_raw": 1389,                 // raw count of teams (SuperCoach's number)
+  "games": 0, "total_points": 0, "avg": null,     // this season, finished rounds only
+  "avg3": null, "avg5": null,                     // SuperCoach's own rolling averages
+  "last_season": { "games": 3, "avg": 55.33, "total": 166 },
+  "rounds": [                                     // one row per round SuperCoach has published
+    { "round": 1, "games": 0, "points": 0, "price": 137200, "price_change": 0, "final": false }
+  ],
+  "next_round": 1,                 // the round to plan for (= status.live_round ?? upcoming_round)
+  "next_games": 2,                 // his team's matches that round (0 = bye)
+  "next_lock": "2026-12-16T19:15:00+11:00",       // when he locks (his team's first start); null on a bye
+  "be": { "round": 100, "perGame": 49.8, "G": 2, "prevPts": 0, "atFloor": false },
+  "proj": { "ppg": 55.3, "round": 110.7, "model": "v0-shrink" },
+  "locked": false, "active": true, "played_status": "pre",
+  "injury": null, "injury_text": null,            // SuperCoach's injury/suspension fields (often empty)
+  "feed_id": "601069", "notes": []
+}
+```
+
+- `rounds[].price` is the price **after** that round. Price **during** round N = `price - price_change` of row N.
+  `final: true` once the round is over by the clock (used for averages, breakevens, history).
+- `be` = breakeven for `next_round` (see §8): `round` = total score over all his matches that round
+  to hold his price, `perGame` = the same per match. `null` values on a bye. **A breakeven can be negative**
+  (his price lags his recent scores, so he rises even on a duck). `atFloor` = he's at $39,500 and can't drop.
+- `proj` is a **placeholder** (this season's average shrunk toward last season's, or price ÷ K for new players,
+  × his matches). Label it "SCLab v0"; a fitted model replaces it later with the same fields.
+- Squad legality: 17 players fitting 2/7/7/1 with FLX taking any position, DPP players counted in one
+  position at a time, total ≤ `rules.salary_cap`.
+
+## 8. Pricing (`pricing_bbl.js`)
+
+### The formula (exact on BBL|15: 729 of 729 real price changes to the $100)
+
+```
+window  = this round's games + earlier rounds walked back (0-game rounds skipped) until 3+ games
+G, pts  = games and SuperCoach points in that window
+step1   = round100( max(39,500, price × (1 − G/12) + K/12 × pts) )
+new     = max(39,500, round100(step1 × A))
+```
+
+- **K** = the season's magic number = starting price ÷ last season's average. BBL|16: **2755.75**
+  (estimated from the starting prices; BBL|15 was 2637.1, BBL|14 2953.9).
+- **A** = a market-wide scale SuperCoach sets each round (BBL|15: 0.980 to 1.020). It isn't known until
+  prices move, so projections use `BASE_SCALE = 1.0`.
+- No game in a round = no price change. Prices move from a player's first game.
+- In plain words: each match moves the price 1/12 of the way to "K × his recent scoring",
+  and a Double Game Round moves it twice as far. That's why DGR players move so much.
+
+### API
+
+```js
+const { PRICING, projectPrice, calcBreakeven, priceChange, windowFor } = window.SCLAB_PRICING;
+
+// form history = completed earlier rounds, any order: [[round, points, games, priceAfter], ...]
+// (from a player: p.rounds.filter(r => r.final && r.round < roundBeingPriced)
+//                           .map(r => [r.round, r.points, r.games, r.price]))
+
+calcBreakeven({ price: 137200, games: 2, formHistory: [] })
+// -> { round: 100, perGame: 49.8, G: 2, prevPts: 0, atFloor: false }
+
+projectPrice({ price: 137200, points: 160, games: 2, formHistory: [] })   // -> new price
+priceChange({ price: 137200, points: 160, games: 2, formHistory: [] })    // -> +/- dollars
+windowFor(formHistory, games)  // -> { G, prevPts, prevGames }
+// optional on every call: scale (A, default 1.0), K (default PRICING.K)
+```
+
+`PRICING` = `{ K, WINDOW_GAMES: 3, DIVISOR: 12, MIN_PRICE: 39500, ROUNDING: 100, BASE_SCALE: 1.0, ... }`.
+`data.pricing` carries the same constants (`K`, `window_games`, `divisor`, `min_price`, `base_scale`,
+`calibrated_on`, `verified_this_season`). `pricing_bbl.py` is a line-for-line Python port; the tests
+recompute every `be` in the data with the JS version.
+
+### To verify after Round 1's first real price move (~20 Dec 2026)
+1. `python update_bbl.py` then `python scripts/fit_price.py`: expect ~100% exact with one A for the round.
+   If not, run `python scripts/fit_price.py --fit-k` to re-fit K.
+2. Set `pricing.verified_this_season` to true in the scraper once it passes.
+
+## 9. Lockout + VC loophole data
+
+- A player locks at `next_lock` (his team's first match start in the round). A DGR player locks at
+  his first match and plays both.
+- Round-level: `rounds[i].team_lock[team]`; match-level: `fixtures[].start`.
+- VC Loophole Helper needs: captain and VC candidates' `next_lock`, the remaining fixtures, and which
+  of your players won't play (a bye: `next_games == 0`, or a player not named, which comes later
+  from team lists). SuperCoach rule: captain doubled; if the captain plays no match, the VC's score is doubled.
+  With `auto_emergency: false`, nobody is subbed in automatically.
+- "Locked now" in the browser = `Date.now() >= new Date(p.next_lock)`. Don't trust `p.locked`
+  between syncs: it's SuperCoach's flag at the last read.
+
+## 10. Live scoring sources (for later)
+
+- **ESPN cricket (free, CORS open, works from the browser)**, BBL league id `8044`:
+  - Scoreboard: `https://site.api.espn.com/apis/site/v2/sports/cricket/8044/scoreboard?dates=2026&season=2026&limit=200`
+    (all BBL|16 events dated 2026; `dates=2027` for January). Event ids are already in `fixtures[].espn_event_id`.
+  - Match: `https://site.web.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=<id>`:
+    `matchcards` (batting: runs, balls, 4s, 6s, dismissal; bowling: overs, maidens, conceded, wickets, economy)
+    and `rosters[].roster[].linescores` with per-player stats including **dots, caught, maidens, run-outs, stumped**.
+    Player ids are ESPNcricinfo ids; match to SuperCoach players by name + team.
+- ESPNcricinfo's own API refuses scripts (403). Cricket Australia's old public endpoint is gone (404).
+- The SuperCoach feed itself updates during matches (`players-cf` round rows, `real_fixture` scores).
+- The bonus bands (strike rate, runs bonus, economy) aren't published in the feed. They can be fitted from
+  last season's per-match stat rows (SuperCoach's `player_match_stats`) before live scoring ships.
+
+## 11. Known gaps (v1)
+
+- No SuperCoach projection or breakeven in the feed (we compute both). No injury data yet
+  (SuperCoach's fields exist but are empty pre-season); team lists arrive about an hour before each match.
+- `proj` is a placeholder (§7).
+- K (2755.75) is an estimate until Round 1 prices move (§8).
+- `rounds[].status` / `final` go by the clock (last start + 3.5 h). SuperCoach prices the round a little later,
+  so for a short window after a round a breakeven can use the old price. The next sync fixes it.

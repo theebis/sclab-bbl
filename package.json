@@ -1,0 +1,14 @@
+{
+  "name": "sclab-bbl",
+  "private": true,
+  "description": "SCLab BBL: SuperCoach BBL breakeven terminal",
+  "scripts": {
+    "test": "node --test tests/ && python -m pytest -q tests",
+    "test:js": "node --test tests/",
+    "test:py": "python -m pytest -q tests",
+    "check:data": "python scripts/check_data.py",
+    "check:price": "python scripts/fit_price.py",
+    "sync": "python update_bbl.py && python scripts/check_data.py",
+    "serve": "python -m http.server 8766"
+  }
+}

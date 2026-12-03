@@ -1,0 +1,9514 @@
+{
+ "schema": "sclab-bbl/v1",
+ "season": "2026-27",
+ "competition": "BBL|16",
+ "source": "SuperCoach BBL public player feed",
+ "lastUpdated": "2026-12-03T18:51:48+11:00",
+ "scUpdated": "2026-12-03T18:51:48+11:00",
+ "status": {
+  "current_round": 0,
+  "next_round": 1,
+  "is_lockout": false,
+  "is_partial_lockout": false,
+  "lockout_start": "2026-12-12T20:10:00+11:00",
+  "season_status": "active",
+  "live_round": null,
+  "upcoming_round": 1
+ },
+ "rules": {
+  "salary_cap": 2000000,
+  "currency": "AUD",
+  "squad_size": 17,
+  "field_size": 12,
+  "scoring_players": 11,
+  "layout": "1-5-5-1/5 | 17 Players",
+  "positions": {
+   "WKP": {
+    "name": "Wicketkeeper",
+    "squad": 2,
+    "field": 1,
+    "bench": 1
+   },
+   "BAT": {
+    "name": "Batsman",
+    "squad": 7,
+    "field": 5,
+    "bench": 2
+   },
+   "BWL": {
+    "name": "Bowler",
+    "squad": 7,
+    "field": 5,
+    "bench": 2
+   },
+   "FLX": {
+    "name": "Flex",
+    "squad": 1,
+    "field": 1,
+    "bench": 0
+   }
+  },
+  "flex_eligible": [
+   "WKP",
+   "BAT",
+   "BWL"
+  ],
+  "dual_position_players": true,
+  "captains": true,
+  "vice_captains": true,
+  "rolling_lockout": true,
+  "emergencies": 3,
+  "emergencies_per_position": 1,
+  "auto_emergency": false,
+  "trades_per_round": 3,
+  "trades_total": 26,
+  "boosts": 2,
+  "scoring_rounds": 9,
+  "league_finals_round": 8,
+  "price_rounding": 100,
+  "price_change_games": 1,
+  "scoring": [
+   {
+    "id": "runs",
+    "abbrev": "RU",
+    "name": "Runs Scored",
+    "pts": 1
+   },
+   {
+    "id": "runs_bonus",
+    "abbrev": "SR",
+    "name": "Strike Rate Bonus",
+    "pts": "5-25"
+   },
+   {
+    "id": "fours",
+    "abbrev": "RB",
+    "name": "Runs Bonus",
+    "pts": "10-20"
+   },
+   {
+    "id": "wickets",
+    "abbrev": "WI",
+    "name": "Wickets",
+    "pts": 20
+   },
+   {
+    "id": "wickets_bonus",
+    "abbrev": "WB",
+    "name": "Wickets Bonus",
+    "pts": 10
+   },
+   {
+    "id": "maiden_overs",
+    "abbrev": "MO",
+    "name": "Maiden Overs Bowled",
+    "pts": 15
+   },
+   {
+    "id": "dotballs",
+    "abbrev": "DB",
+    "name": "Dot Balls",
+    "pts": 1
+   },
+   {
+    "id": "extras_conceded",
+    "abbrev": "EC",
+    "name": "Extras Conceded",
+    "pts": -1
+   },
+   {
+    "id": "economy_rate",
+    "abbrev": "ER",
+    "name": "Economy Rate Bonus",
+    "pts": "5-25"
+   },
+   {
+    "id": "catches",
+    "abbrev": "CA",
+    "name": "Catches",
+    "pts": 10
+   },
+   {
+    "id": "runouts",
+    "abbrev": "RO",
+    "name": "Runouts",
+    "pts": 20
+   },
+   {
+    "id": "stumpings",
+    "abbrev": "ST",
+    "name": "Stumpings",
+    "pts": 15
+   }
+  ],
+  "score_breakpoints": [
+   30,
+   60,
+   90
+  ]
+ },
+ "pricing": {
+  "K": 2755.75,
+  "window_games": 3,
+  "divisor": 12,
+  "min_price": 39500,
+  "base_scale": 1.0,
+  "observed_min_price": 39500,
+  "calibrated_on": "BBL|15 (2025-26) Rounds 1-9: 729/729 exact; BBL|14 (2024-25): 673/710",
+  "verified_this_season": false
+ },
+ "teams": {
+  "ADL": {
+   "id": 1,
+   "abbrev": "ADL",
+   "name": "Adelaide Strikers",
+   "espn": {
+    "id": "509667",
+    "abbrev": "AS",
+    "color": "#5086ce",
+    "logo": "https://a.espncdn.com/i/teamlogos/cricket/500/509667.png"
+   }
+  },
+  "BNE": {
+   "id": 2,
+   "abbrev": "BNE",
+   "name": "Brisbane Heat",
+   "espn": {
+    "id": "509668",
+    "abbrev": "BH",
+    "color": "#14c9e1",
+    "logo": "https://a.espncdn.com/i/teamlogos/cricket/500/509668.png"
+   }
+  },
+  "HOB": {
+   "id": 3,
+   "abbrev": "HOB",
+   "name": "Hobart Hurricanes",
+   "espn": {
+    "id": "509669",
+    "abbrev": "HH",
+    "color": "#a11eb3",
+    "logo": "https://a.espncdn.com/i/teamlogos/cricket/500/509669.png"
+   }
+  },
+  "MLR": {
+   "id": 4,
+   "abbrev": "MLR",
+   "name": "Melbourne Renegades",
+   "espn": {
+    "id": "509671",
+    "abbrev": "MR",
+    "color": "#d51515",
+    "logo": "https://a.espncdn.com/i/teamlogos/cricket/500/509671.png"
+   }
+  },
+  "MLS": {
+   "id": 5,
+   "abbrev": "MLS",
+   "name": "Melbourne Stars",
+   "espn": {
+    "id": "509672",
+    "abbrev": "MS",
+    "color": "#10d55c",
+    "logo": "https://a.espncdn.com/i/teamlogos/cricket/500/509672.png"
+   }
+  },
+  "PER": {
+   "id": 6,
+   "abbrev": "PER",
+   "name": "Perth Scorchers",
+   "espn": {
+    "id": "509670",
+    "abbrev": "PS",
+    "color": "#ef660b",
+    "logo": "https://a.espncdn.com/i/teamlogos/cricket/500/509670.png"
+   }
+  },
+  "SY6": {
+   "id": 7,
+   "abbrev": "SY6",
+   "name": "Sydney Sixers",
+   "espn": {
+    "id": "509673",
+    "abbrev": "SS",
+    "color": "#d917a5",
+    "logo": "https://a.espncdn.com/i/teamlogos/cricket/500/509673.png"
+   }
+  },
+  "SYT": {
+   "id": 8,
+   "abbrev": "SYT",
+   "name": "Sydney Thunder",
+   "espn": {
+    "id": "509674",
+    "abbrev": "ST",
+    "color": "#9ada10",
+    "logo": "https://a.espncdn.com/i/teamlogos/cricket/500/509674.png"
+   }
+  }
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "start": "2026-12-12T20:10:00+11:00",
+   "end": "2026-12-19T22:45:00+11:00",
+   "matches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "team_games": {
+    "ADL": 2,
+    "BNE": 2,
+    "HOB": 1,
+    "MLR": 1,
+    "MLS": 1,
+    "PER": 1,
+    "SY6": 2,
+    "SYT": 2
+   },
+   "dgr": [
+    "ADL",
+    "BNE",
+    "SY6",
+    "SYT"
+   ],
+   "byes": [],
+   "team_lock": {
+    "ADL": "2026-12-16T19:15:00+11:00",
+    "BNE": "2026-12-15T19:15:00+11:00",
+    "HOB": "2026-12-17T19:15:00+11:00",
+    "MLR": "2026-12-12T20:10:00+11:00",
+    "MLS": "2026-12-18T19:15:00+11:00",
+    "PER": "2026-12-12T20:10:00+11:00",
+    "SY6": "2026-12-15T19:15:00+11:00",
+    "SYT": "2026-12-16T19:15:00+11:00"
+   },
+   "status": "upcoming"
+  },
+  {
+   "round": 2,
+   "start": "2026-12-20T19:15:00+11:00",
+   "end": "2026-12-24T22:45:00+11:00",
+   "matches": [
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "team_games": {
+    "ADL": 1,
+    "BNE": 1,
+    "HOB": 2,
+    "MLR": 2,
+    "MLS": 1,
+    "PER": 1,
+    "SY6": 1,
+    "SYT": 1
+   },
+   "dgr": [
+    "HOB",
+    "MLR"
+   ],
+   "byes": [],
+   "team_lock": {
+    "ADL": "2026-12-23T19:15:00+11:00",
+    "BNE": "2026-12-21T19:15:00+11:00",
+    "HOB": "2026-12-20T19:15:00+11:00",
+    "MLR": "2026-12-22T19:15:00+11:00",
+    "MLS": "2026-12-21T19:15:00+11:00",
+    "PER": "2026-12-20T19:15:00+11:00",
+    "SY6": "2026-12-22T19:15:00+11:00",
+    "SYT": "2026-12-23T19:15:00+11:00"
+   },
+   "status": "upcoming"
+  },
+  {
+   "round": 3,
+   "start": "2026-12-26T18:05:00+11:00",
+   "end": "2026-12-29T22:45:00+11:00",
+   "matches": [
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "team_games": {
+    "ADL": 1,
+    "BNE": 2,
+    "HOB": 1,
+    "MLR": 1,
+    "MLS": 2,
+    "PER": 1,
+    "SY6": 1,
+    "SYT": 1
+   },
+   "dgr": [
+    "BNE",
+    "MLS"
+   ],
+   "byes": [],
+   "team_lock": {
+    "ADL": "2026-12-28T19:15:00+11:00",
+    "BNE": "2026-12-26T18:05:00+11:00",
+    "HOB": "2026-12-29T19:15:00+11:00",
+    "MLR": "2026-12-27T19:15:00+11:00",
+    "MLS": "2026-12-26T21:15:00+11:00",
+    "PER": "2026-12-26T21:15:00+11:00",
+    "SY6": "2026-12-26T18:05:00+11:00",
+    "SYT": "2026-12-27T19:15:00+11:00"
+   },
+   "status": "upcoming"
+  },
+  {
+   "round": 4,
+   "start": "2026-12-30T19:15:00+11:00",
+   "end": "2027-01-01T22:45:00+11:00",
+   "matches": [
+    17,
+    18,
+    19,
+    20
+   ],
+   "team_games": {
+    "ADL": 1,
+    "BNE": 1,
+    "HOB": 1,
+    "MLR": 1,
+    "MLS": 1,
+    "PER": 1,
+    "SY6": 1,
+    "SYT": 1
+   },
+   "dgr": [],
+   "byes": [],
+   "team_lock": {
+    "ADL": "2026-12-31T19:15:00+11:00",
+    "BNE": "2027-01-01T19:15:00+11:00",
+    "HOB": "2027-01-01T19:15:00+11:00",
+    "MLR": "2027-01-01T16:00:00+11:00",
+    "MLS": "2026-12-31T19:15:00+11:00",
+    "PER": "2026-12-30T19:15:00+11:00",
+    "SY6": "2027-01-01T16:00:00+11:00",
+    "SYT": "2026-12-30T19:15:00+11:00"
+   },
+   "status": "upcoming"
+  },
+  {
+   "round": 5,
+   "start": "2027-01-02T19:15:00+11:00",
+   "end": "2027-01-05T00:45:00+11:00",
+   "matches": [
+    21,
+    22,
+    23,
+    24
+   ],
+   "team_games": {
+    "ADL": 1,
+    "BNE": 1,
+    "HOB": 0,
+    "MLR": 1,
+    "MLS": 1,
+    "PER": 2,
+    "SY6": 1,
+    "SYT": 1
+   },
+   "dgr": [
+    "PER"
+   ],
+   "byes": [
+    "HOB"
+   ],
+   "team_lock": {
+    "ADL": "2027-01-03T19:15:00+11:00",
+    "BNE": "2027-01-04T21:15:00+11:00",
+    "HOB": null,
+    "MLR": "2027-01-04T18:05:00+11:00",
+    "MLS": "2027-01-04T18:05:00+11:00",
+    "PER": "2027-01-02T19:15:00+11:00",
+    "SY6": "2027-01-03T19:15:00+11:00",
+    "SYT": "2027-01-02T19:15:00+11:00"
+   },
+   "status": "upcoming"
+  },
+  {
+   "round": 6,
+   "start": "2027-01-05T19:15:00+11:00",
+   "end": "2027-01-08T22:45:00+11:00",
+   "matches": [
+    25,
+    26,
+    27,
+    28
+   ],
+   "team_games": {
+    "ADL": 1,
+    "BNE": 1,
+    "HOB": 1,
+    "MLR": 1,
+    "MLS": 1,
+    "PER": 1,
+    "SY6": 1,
+    "SYT": 1
+   },
+   "dgr": [],
+   "byes": [],
+   "team_lock": {
+    "ADL": "2027-01-06T19:15:00+11:00",
+    "BNE": "2027-01-08T19:15:00+11:00",
+    "HOB": "2027-01-05T19:15:00+11:00",
+    "MLR": "2027-01-06T19:15:00+11:00",
+    "MLS": "2027-01-07T19:15:00+11:00",
+    "PER": "2027-01-08T19:15:00+11:00",
+    "SY6": "2027-01-07T19:15:00+11:00",
+    "SYT": "2027-01-05T19:15:00+11:00"
+   },
+   "status": "upcoming"
+  },
+  {
+   "round": 7,
+   "start": "2027-01-09T19:15:00+11:00",
+   "end": "2027-01-11T22:45:00+11:00",
+   "matches": [
+    29,
+    30,
+    31,
+    32
+   ],
+   "team_games": {
+    "ADL": 1,
+    "BNE": 1,
+    "HOB": 1,
+    "MLR": 1,
+    "MLS": 1,
+    "PER": 1,
+    "SY6": 1,
+    "SYT": 1
+   },
+   "dgr": [],
+   "byes": [],
+   "team_lock": {
+    "ADL": "2027-01-09T19:15:00+11:00",
+    "BNE": "2027-01-10T19:15:00+11:00",
+    "HOB": "2027-01-09T19:15:00+11:00",
+    "MLR": "2027-01-10T19:15:00+11:00",
+    "MLS": "2027-01-11T19:15:00+11:00",
+    "PER": "2027-01-10T14:10:00+11:00",
+    "SY6": "2027-01-10T14:10:00+11:00",
+    "SYT": "2027-01-11T19:15:00+11:00"
+   },
+   "status": "upcoming"
+  },
+  {
+   "round": 8,
+   "start": "2027-01-12T19:15:00+11:00",
+   "end": "2027-01-15T22:45:00+11:00",
+   "matches": [
+    33,
+    34,
+    35,
+    36
+   ],
+   "team_games": {
+    "ADL": 1,
+    "BNE": 0,
+    "HOB": 2,
+    "MLR": 1,
+    "MLS": 1,
+    "PER": 1,
+    "SY6": 1,
+    "SYT": 1
+   },
+   "dgr": [
+    "HOB"
+   ],
+   "byes": [
+    "BNE"
+   ],
+   "team_lock": {
+    "ADL": "2027-01-12T19:15:00+11:00",
+    "BNE": null,
+    "HOB": "2027-01-12T19:15:00+11:00",
+    "MLR": "2027-01-13T19:15:00+11:00",
+    "MLS": "2027-01-14T19:15:00+11:00",
+    "PER": "2027-01-13T19:15:00+11:00",
+    "SY6": "2027-01-15T19:15:00+11:00",
+    "SYT": "2027-01-15T19:15:00+11:00"
+   },
+   "status": "upcoming"
+  },
+  {
+   "round": 9,
+   "start": "2027-01-16T16:00:00+11:00",
+   "end": "2027-01-17T22:45:00+11:00",
+   "matches": [
+    37,
+    38,
+    39,
+    40
+   ],
+   "team_games": {
+    "ADL": 1,
+    "BNE": 1,
+    "HOB": 1,
+    "MLR": 1,
+    "MLS": 1,
+    "PER": 1,
+    "SY6": 1,
+    "SYT": 1
+   },
+   "dgr": [],
+   "byes": [],
+   "team_lock": {
+    "ADL": "2027-01-16T16:00:00+11:00",
+    "BNE": "2027-01-17T19:15:00+11:00",
+    "HOB": "2027-01-17T13:40:00+11:00",
+    "MLR": "2027-01-16T19:15:00+11:00",
+    "MLS": "2027-01-16T19:15:00+11:00",
+    "PER": "2027-01-16T16:00:00+11:00",
+    "SY6": "2027-01-17T13:40:00+11:00",
+    "SYT": "2027-01-17T19:15:00+11:00"
+   },
+   "status": "upcoming"
+  }
+ ],
+ "fixtures": [
+  {
+   "id": 1,
+   "round": 1,
+   "start": "2026-12-12T20:10:00+11:00",
+   "home": "MLR",
+   "away": "PER",
+   "venue": "MA Chidambaram Stadium, Chennai",
+   "venue_short": "MA Chidambaram Stadium, Chennai",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": 2.45,
+   "away_odds": 1.55,
+   "espn_event_id": "1545498"
+  },
+  {
+   "id": 2,
+   "round": 1,
+   "start": "2026-12-15T19:15:00+11:00",
+   "home": "BNE",
+   "away": "SY6",
+   "venue": "The Gabba",
+   "venue_short": "The Gabba",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": 1.9,
+   "away_odds": 1.9,
+   "espn_event_id": "1545499"
+  },
+  {
+   "id": 3,
+   "round": 1,
+   "start": "2026-12-16T19:15:00+11:00",
+   "home": "SYT",
+   "away": "ADL",
+   "venue": "Corroboree Group Oval, Manuka",
+   "venue_short": "Corroboree Group Oval, Manuka",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": 1.9,
+   "away_odds": 1.9,
+   "espn_event_id": "1545500"
+  },
+  {
+   "id": 4,
+   "round": 1,
+   "start": "2026-12-17T19:15:00+11:00",
+   "home": "HOB",
+   "away": "BNE",
+   "venue": "Ninja Stadium",
+   "venue_short": "Ninja",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545501"
+  },
+  {
+   "id": 5,
+   "round": 1,
+   "start": "2026-12-18T19:15:00+11:00",
+   "home": "MLS",
+   "away": "ADL",
+   "venue": "MCG",
+   "venue_short": "MCG",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545502"
+  },
+  {
+   "id": 6,
+   "round": 1,
+   "start": "2026-12-19T19:15:00+11:00",
+   "home": "SYT",
+   "away": "SY6",
+   "venue": "ENGIE Stadium",
+   "venue_short": "ENGIE",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545503"
+  },
+  {
+   "id": 7,
+   "round": 2,
+   "start": "2026-12-20T19:15:00+11:00",
+   "home": "PER",
+   "away": "HOB",
+   "venue": "Optus Stadium",
+   "venue_short": "Optus",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545504"
+  },
+  {
+   "id": 8,
+   "round": 2,
+   "start": "2026-12-21T19:15:00+11:00",
+   "home": "MLS",
+   "away": "BNE",
+   "venue": "Junction Oval",
+   "venue_short": "Junction Oval",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545505"
+  },
+  {
+   "id": 9,
+   "round": 2,
+   "start": "2026-12-22T19:15:00+11:00",
+   "home": "SY6",
+   "away": "MLR",
+   "venue": "SCG",
+   "venue_short": "SCG",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545506"
+  },
+  {
+   "id": 10,
+   "round": 2,
+   "start": "2026-12-23T19:15:00+11:00",
+   "home": "ADL",
+   "away": "SYT",
+   "venue": "Adelaide Oval",
+   "venue_short": "Adelaide",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545507"
+  },
+  {
+   "id": 11,
+   "round": 2,
+   "start": "2026-12-24T19:15:00+11:00",
+   "home": "MLR",
+   "away": "HOB",
+   "venue": "Junction Oval",
+   "venue_short": "Junction Oval",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545508"
+  },
+  {
+   "id": 12,
+   "round": 3,
+   "start": "2026-12-26T18:05:00+11:00",
+   "home": "SY6",
+   "away": "BNE",
+   "venue": "SCG",
+   "venue_short": "SCG",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545509"
+  },
+  {
+   "id": 13,
+   "round": 3,
+   "start": "2026-12-26T21:15:00+11:00",
+   "home": "PER",
+   "away": "MLS",
+   "venue": "Optus Stadium",
+   "venue_short": "Optus",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545510"
+  },
+  {
+   "id": 14,
+   "round": 3,
+   "start": "2026-12-27T19:15:00+11:00",
+   "home": "SYT",
+   "away": "MLR",
+   "venue": "ENGIE Stadium",
+   "venue_short": "ENGIE",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545511"
+  },
+  {
+   "id": 15,
+   "round": 3,
+   "start": "2026-12-28T19:15:00+11:00",
+   "home": "BNE",
+   "away": "ADL",
+   "venue": "The Gabba",
+   "venue_short": "The Gabba",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545512"
+  },
+  {
+   "id": 16,
+   "round": 3,
+   "start": "2026-12-29T19:15:00+11:00",
+   "home": "HOB",
+   "away": "MLS",
+   "venue": "Ninja Stadium",
+   "venue_short": "Ninja",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545513"
+  },
+  {
+   "id": 17,
+   "round": 4,
+   "start": "2026-12-30T19:15:00+11:00",
+   "home": "PER",
+   "away": "SYT",
+   "venue": "Optus Stadium",
+   "venue_short": "Optus",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545514"
+  },
+  {
+   "id": 18,
+   "round": 4,
+   "start": "2026-12-31T19:15:00+11:00",
+   "home": "ADL",
+   "away": "MLS",
+   "venue": "Adelaide Oval",
+   "venue_short": "Adelaide",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545515"
+  },
+  {
+   "id": 19,
+   "round": 4,
+   "start": "2027-01-01T16:00:00+11:00",
+   "home": "MLR",
+   "away": "SY6",
+   "venue": "MCG",
+   "venue_short": "MCG",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545516"
+  },
+  {
+   "id": 20,
+   "round": 4,
+   "start": "2027-01-01T19:15:00+11:00",
+   "home": "BNE",
+   "away": "HOB",
+   "venue": "The Gabba",
+   "venue_short": "The Gabba",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545517"
+  },
+  {
+   "id": 21,
+   "round": 5,
+   "start": "2027-01-02T19:15:00+11:00",
+   "home": "SYT",
+   "away": "PER",
+   "venue": "ENGIE Stadium",
+   "venue_short": "ENGIE",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545518"
+  },
+  {
+   "id": 22,
+   "round": 5,
+   "start": "2027-01-03T19:15:00+11:00",
+   "home": "SY6",
+   "away": "ADL",
+   "venue": "Corroboree Group Oval, Manuka",
+   "venue_short": "Corroboree Group Oval, Manuka",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545519"
+  },
+  {
+   "id": 23,
+   "round": 5,
+   "start": "2027-01-04T18:05:00+11:00",
+   "home": "MLS",
+   "away": "MLR",
+   "venue": "MCG",
+   "venue_short": "MCG",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545520"
+  },
+  {
+   "id": 24,
+   "round": 5,
+   "start": "2027-01-04T21:15:00+11:00",
+   "home": "PER",
+   "away": "BNE",
+   "venue": "Optus Stadium",
+   "venue_short": "Optus",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545521"
+  },
+  {
+   "id": 25,
+   "round": 6,
+   "start": "2027-01-05T19:15:00+11:00",
+   "home": "HOB",
+   "away": "SYT",
+   "venue": "Ninja Stadium",
+   "venue_short": "Ninja",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545522"
+  },
+  {
+   "id": 26,
+   "round": 6,
+   "start": "2027-01-06T19:15:00+11:00",
+   "home": "ADL",
+   "away": "MLR",
+   "venue": "Adelaide Oval",
+   "venue_short": "Adelaide",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545523"
+  },
+  {
+   "id": 27,
+   "round": 6,
+   "start": "2027-01-07T19:15:00+11:00",
+   "home": "MLS",
+   "away": "SY6",
+   "venue": "MCG",
+   "venue_short": "MCG",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545524"
+  },
+  {
+   "id": 28,
+   "round": 6,
+   "start": "2027-01-08T19:15:00+11:00",
+   "home": "BNE",
+   "away": "PER",
+   "venue": "The Gabba",
+   "venue_short": "The Gabba",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545525"
+  },
+  {
+   "id": 29,
+   "round": 7,
+   "start": "2027-01-09T19:15:00+11:00",
+   "home": "HOB",
+   "away": "ADL",
+   "venue": "University of Tasmania Stadium",
+   "venue_short": "University of Tasmania Stadium",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545526"
+  },
+  {
+   "id": 30,
+   "round": 7,
+   "start": "2027-01-10T14:10:00+11:00",
+   "home": "SY6",
+   "away": "PER",
+   "venue": "SCG",
+   "venue_short": "SCG",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545527"
+  },
+  {
+   "id": 31,
+   "round": 7,
+   "start": "2027-01-10T19:15:00+11:00",
+   "home": "MLR",
+   "away": "BNE",
+   "venue": "Junction Oval",
+   "venue_short": "Junction Oval",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545528"
+  },
+  {
+   "id": 32,
+   "round": 7,
+   "start": "2027-01-11T19:15:00+11:00",
+   "home": "SYT",
+   "away": "MLS",
+   "venue": "Corroboree Group Oval, Manuka",
+   "venue_short": "Corroboree Group Oval, Manuka",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545529"
+  },
+  {
+   "id": 33,
+   "round": 8,
+   "start": "2027-01-12T19:15:00+11:00",
+   "home": "ADL",
+   "away": "HOB",
+   "venue": "Adelaide Oval",
+   "venue_short": "Adelaide",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545530"
+  },
+  {
+   "id": 34,
+   "round": 8,
+   "start": "2027-01-13T19:15:00+11:00",
+   "home": "PER",
+   "away": "MLR",
+   "venue": "Optus Stadium",
+   "venue_short": "Optus",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545531"
+  },
+  {
+   "id": 35,
+   "round": 8,
+   "start": "2027-01-14T19:15:00+11:00",
+   "home": "MLS",
+   "away": "HOB",
+   "venue": "MCG",
+   "venue_short": "MCG",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545532"
+  },
+  {
+   "id": 36,
+   "round": 8,
+   "start": "2027-01-15T19:15:00+11:00",
+   "home": "SY6",
+   "away": "SYT",
+   "venue": "SCG",
+   "venue_short": "SCG",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545533"
+  },
+  {
+   "id": 37,
+   "round": 9,
+   "start": "2027-01-16T16:00:00+11:00",
+   "home": "ADL",
+   "away": "PER",
+   "venue": "Adelaide Oval",
+   "venue_short": "Adelaide",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545534"
+  },
+  {
+   "id": 38,
+   "round": 9,
+   "start": "2027-01-16T19:15:00+11:00",
+   "home": "MLR",
+   "away": "MLS",
+   "venue": "MCG",
+   "venue_short": "MCG",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545535"
+  },
+  {
+   "id": 39,
+   "round": 9,
+   "start": "2027-01-17T13:40:00+11:00",
+   "home": "HOB",
+   "away": "SY6",
+   "venue": "Ninja Stadium",
+   "venue_short": "Ninja",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545536"
+  },
+  {
+   "id": 40,
+   "round": 9,
+   "start": "2027-01-17T19:15:00+11:00",
+   "home": "BNE",
+   "away": "SYT",
+   "venue": "The Gabba",
+   "venue_short": "The Gabba",
+   "status": "pre",
+   "home_score": null,
+   "away_score": null,
+   "home_odds": null,
+   "away_odds": null,
+   "espn_event_id": "1545537"
+  }
+ ],
+ "players": [
+  {
+   "id": 1,
+   "first_name": "Alex",
+   "last_name": "Carey",
+   "name": "Alex Carey",
+   "team": "ADL",
+   "team_id": 1,
+   "positions": [
+    "WKP",
+    "BAT"
+   ],
+   "dpp": true,
+   "price": 137200,
+   "start_price": 137200,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 4.65,
+   "own_raw": 1389,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 3,
+    "avg": 55.33,
+    "total": 166
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 137200,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 100,
+    "perGame": 49.8,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 55.3,
+    "round": 110.7,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "601069",
+   "notes": []
+  },
+  {
+   "id": 2,
+   "first_name": "Mark",
+   "last_name": "Chapman",
+   "name": "Mark Chapman",
+   "team": "ADL",
+   "team_id": 1,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 130200,
+   "start_price": 130200,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 1.19,
+   "own_raw": 355,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 130200,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 94,
+    "perGame": 47.2,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 47.2,
+    "round": 94.5,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": null,
+   "notes": []
+  },
+  {
+   "id": 3,
+   "first_name": "Mackenzie",
+   "last_name": "Harvey",
+   "name": "Mackenzie Harvey",
+   "team": "ADL",
+   "team_id": 1,
+   "positions": [
+    "WKP",
+    "BAT"
+   ],
+   "dpp": true,
+   "price": 69400,
+   "start_price": 69400,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 14.1,
+   "own_raw": 4214,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 6,
+    "avg": 25.17,
+    "total": 151
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 69400,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 50,
+    "perGame": 25.2,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 25.2,
+    "round": 50.3,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603433",
+   "notes": []
+  },
+  {
+   "id": 4,
+   "first_name": "Thomas",
+   "last_name": "Kelly",
+   "name": "Thomas Kelly",
+   "team": "ADL",
+   "team_id": 1,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 58500,
+   "start_price": 58500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 0.45,
+   "own_raw": 135,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 58500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 42,
+    "perGame": 21.2,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 21.2,
+    "round": 42.5,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "604421",
+   "notes": []
+  },
+  {
+   "id": 5,
+   "first_name": "Lloyd",
+   "last_name": "Pope",
+   "name": "Lloyd Pope",
+   "team": "ADL",
+   "team_id": 1,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 121500,
+   "start_price": 121500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 5.61,
+   "own_raw": 1675,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 44.1,
+    "total": 441
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 121500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 88,
+    "perGame": 44.1,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 44.1,
+    "round": 88.2,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603282",
+   "notes": []
+  },
+  {
+   "id": 6,
+   "first_name": "Jason",
+   "last_name": "Sangha",
+   "name": "Jason Sangha",
+   "team": "ADL",
+   "team_id": 1,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 58500,
+   "start_price": 58500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 5.48,
+   "own_raw": 1638,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 8,
+    "avg": 13.25,
+    "total": 106
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 58500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 42,
+    "perGame": 21.2,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 13.2,
+    "round": 26.5,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603198",
+   "notes": []
+  },
+  {
+   "id": 7,
+   "first_name": "Liam",
+   "last_name": "Scott",
+   "name": "Liam Scott",
+   "team": "ADL",
+   "team_id": 1,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 157900,
+   "start_price": 157900,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 11.31,
+   "own_raw": 3379,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 57.3,
+    "total": 573
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 157900,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 115,
+    "perGame": 57.3,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 57.3,
+    "round": 114.6,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "604080",
+   "notes": []
+  },
+  {
+   "id": 8,
+   "first_name": "Matt",
+   "last_name": "Short",
+   "name": "Matt Short",
+   "team": "ADL",
+   "team_id": 1,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 178000,
+   "start_price": 178000,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 51.72,
+   "own_raw": 15456,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 64.6,
+    "total": 646
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 178000,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 129,
+    "perGame": 64.6,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 64.6,
+    "round": 129.2,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "602561",
+   "notes": []
+  },
+  {
+   "id": 9,
+   "first_name": "Ben",
+   "last_name": "Stokes",
+   "name": "Ben Stokes",
+   "team": "ADL",
+   "team_id": 1,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 175400,
+   "start_price": 175400,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 55.5,
+   "own_raw": 16585,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 175400,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 127,
+    "perGame": 63.6,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 63.6,
+    "round": 127.3,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": null,
+   "notes": []
+  },
+  {
+   "id": 10,
+   "first_name": "Tom",
+   "last_name": "Straker",
+   "name": "Tom Straker",
+   "team": "ADL",
+   "team_id": 1,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 39500,
+   "start_price": 39500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 5.02,
+   "own_raw": 1499,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 39500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 29,
+    "perGame": 14.3,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": true
+   },
+   "proj": {
+    "ppg": 14.3,
+    "round": 28.7,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": null,
+   "notes": []
+  },
+  {
+   "id": 11,
+   "first_name": "Henry",
+   "last_name": "Thornton",
+   "name": "Henry Thornton",
+   "team": "ADL",
+   "team_id": 1,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 90700,
+   "start_price": 90700,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 3.07,
+   "own_raw": 917,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 3,
+    "avg": 25.0,
+    "total": 75
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 90700,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 66,
+    "perGame": 32.9,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 25.0,
+    "round": 50.0,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603014",
+   "notes": []
+  },
+  {
+   "id": 12,
+   "first_name": "Jerrssis",
+   "last_name": "Wadia",
+   "name": "Jerrssis Wadia",
+   "team": "ADL",
+   "team_id": 1,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 90500,
+   "start_price": 90500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 4.63,
+   "own_raw": 1384,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 7,
+    "avg": 32.86,
+    "total": 230
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 90500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 66,
+    "perGame": 32.8,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 32.9,
+    "round": 65.7,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "606565",
+   "notes": []
+  },
+  {
+   "id": 13,
+   "first_name": "Xavier",
+   "last_name": "Bartlett",
+   "name": "Xavier Bartlett",
+   "team": "BNE",
+   "team_id": 2,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 160700,
+   "start_price": 160700,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 17.09,
+   "own_raw": 5107,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 58.3,
+    "total": 583
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 160700,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 117,
+    "perGame": 58.3,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 58.3,
+    "round": 116.6,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603223",
+   "notes": []
+  },
+  {
+   "id": 14,
+   "first_name": "Max",
+   "last_name": "Bryant",
+   "name": "Max Bryant",
+   "team": "BNE",
+   "team_id": 2,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 102500,
+   "start_price": 102500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 3.98,
+   "own_raw": 1190,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 37.2,
+    "total": 372
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 102500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 74,
+    "perGame": 37.2,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 37.2,
+    "round": 74.4,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603394",
+   "notes": []
+  },
+  {
+   "id": 15,
+   "first_name": "Tom",
+   "last_name": "Curran",
+   "name": "Tom Curran",
+   "team": "BNE",
+   "team_id": 2,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 188600,
+   "start_price": 188600,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 21.16,
+   "own_raw": 6323,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 9,
+    "avg": 68.44,
+    "total": 616
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 188600,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 137,
+    "perGame": 68.4,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 68.4,
+    "round": 136.9,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603303",
+   "notes": []
+  },
+  {
+   "id": 16,
+   "first_name": "Lachlan",
+   "last_name": "Hearne",
+   "name": "Lachlan Hearne",
+   "team": "BNE",
+   "team_id": 2,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 58500,
+   "start_price": 58500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 0.38,
+   "own_raw": 114,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 2,
+    "avg": 1.5,
+    "total": 3
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 58500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 42,
+    "perGame": 21.2,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 21.2,
+    "round": 42.5,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "604125",
+   "notes": []
+  },
+  {
+   "id": 17,
+   "first_name": "Bevon",
+   "last_name": "Jacobs",
+   "name": "Bevon Jacobs",
+   "team": "BNE",
+   "team_id": 2,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 85000,
+   "start_price": 85000,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 6.81,
+   "own_raw": 2034,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 85000,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 62,
+    "perGame": 30.8,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 30.8,
+    "round": 61.7,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": null,
+   "notes": []
+  },
+  {
+   "id": 18,
+   "first_name": "Spencer",
+   "last_name": "Johnson",
+   "name": "Spencer Johnson",
+   "team": "BNE",
+   "team_id": 2,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 155000,
+   "start_price": 155000,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 17.49,
+   "own_raw": 5226,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 155000,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 112,
+    "perGame": 56.2,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 56.2,
+    "round": 112.5,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603390",
+   "notes": []
+  },
+  {
+   "id": 19,
+   "first_name": "Usman",
+   "last_name": "Khawaja",
+   "name": "Usman Khawaja",
+   "team": "BNE",
+   "team_id": 2,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 131400,
+   "start_price": 131400,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 6.91,
+   "own_raw": 2065,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 3,
+    "avg": 47.67,
+    "total": 143
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 131400,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 95,
+    "perGame": 47.7,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 47.7,
+    "round": 95.3,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "600421",
+   "notes": []
+  },
+  {
+   "id": 20,
+   "first_name": "Matt",
+   "last_name": "Kuhnemann",
+   "name": "Matt Kuhnemann",
+   "team": "BNE",
+   "team_id": 2,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 116700,
+   "start_price": 116700,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 5.12,
+   "own_raw": 1530,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 9,
+    "avg": 42.33,
+    "total": 381
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 116700,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 85,
+    "perGame": 42.3,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 42.3,
+    "round": 84.7,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603296",
+   "notes": []
+  },
+  {
+   "id": 21,
+   "first_name": "Nathan",
+   "last_name": "McSweeney",
+   "name": "Nathan McSweeney",
+   "team": "BNE",
+   "team_id": 2,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 113800,
+   "start_price": 113800,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 8.11,
+   "own_raw": 2424,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 7,
+    "avg": 41.29,
+    "total": 289
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 113800,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 83,
+    "perGame": 41.3,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 41.3,
+    "round": 82.6,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603443",
+   "notes": []
+  },
+  {
+   "id": 22,
+   "first_name": "Michael",
+   "last_name": "Neser",
+   "name": "Michael Neser",
+   "team": "BNE",
+   "team_id": 2,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 132300,
+   "start_price": 132300,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 31.45,
+   "own_raw": 9397,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 2,
+    "avg": 60.0,
+    "total": 120
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 132300,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 96,
+    "perGame": 48.0,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 48.0,
+    "round": 96.0,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "601724",
+   "notes": []
+  },
+  {
+   "id": 23,
+   "first_name": "Jimmy",
+   "last_name": "Peirson",
+   "name": "Jimmy Peirson",
+   "team": "BNE",
+   "team_id": 2,
+   "positions": [
+    "WKP",
+    "BAT"
+   ],
+   "dpp": true,
+   "price": 62000,
+   "start_price": 62000,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 20.81,
+   "own_raw": 6218,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 22.5,
+    "total": 225
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 62000,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 45,
+    "perGame": 22.5,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 22.5,
+    "round": 45.0,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "602029",
+   "notes": []
+  },
+  {
+   "id": 24,
+   "first_name": "Matt",
+   "last_name": "Renshaw",
+   "name": "Matt Renshaw",
+   "team": "BNE",
+   "team_id": 2,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 179100,
+   "start_price": 179100,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 11.81,
+   "own_raw": 3530,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 65.0,
+    "total": 650
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 179100,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 130,
+    "perGame": 65.0,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 65.0,
+    "round": 130.0,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "602843",
+   "notes": []
+  },
+  {
+   "id": 25,
+   "first_name": "Tim",
+   "last_name": "Robinson",
+   "name": "Tim Robinson",
+   "team": "BNE",
+   "team_id": 2,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 130200,
+   "start_price": 130200,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 2.98,
+   "own_raw": 891,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 130200,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 94,
+    "perGame": 47.2,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 47.2,
+    "round": 94.5,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": null,
+   "notes": []
+  },
+  {
+   "id": 26,
+   "first_name": "Callum",
+   "last_name": "Vidler",
+   "name": "Callum Vidler",
+   "team": "BNE",
+   "team_id": 2,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 39500,
+   "start_price": 39500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 8.98,
+   "own_raw": 2684,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 39500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 29,
+    "perGame": 14.3,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": true
+   },
+   "proj": {
+    "ppg": 14.3,
+    "round": 28.7,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "605976",
+   "notes": []
+  },
+  {
+   "id": 27,
+   "first_name": "Hugh",
+   "last_name": "Weibgen",
+   "name": "Hugh Weibgen",
+   "team": "BNE",
+   "team_id": 2,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 85000,
+   "start_price": 85000,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 7.9,
+   "own_raw": 2361,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 7,
+    "avg": 30.86,
+    "total": 216
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 85000,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 62,
+    "perGame": 30.8,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 30.9,
+    "round": 61.7,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "605661",
+   "notes": []
+  },
+  {
+   "id": 28,
+   "first_name": "Jack",
+   "last_name": "Wildermuth",
+   "name": "Jack Wildermuth",
+   "team": "BNE",
+   "team_id": 2,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 174700,
+   "start_price": 174700,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 9.23,
+   "own_raw": 2758,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 63.4,
+    "total": 634
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 174700,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 127,
+    "perGame": 63.4,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 63.4,
+    "round": 126.8,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "602224",
+   "notes": []
+  },
+  {
+   "id": 29,
+   "first_name": "Marcus",
+   "last_name": "Bean",
+   "name": "Marcus Bean",
+   "team": "HOB",
+   "team_id": 3,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 58500,
+   "start_price": 58500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 0.75,
+   "own_raw": 225,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 58500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-17T19:15:00+11:00",
+   "be": {
+    "round": 21,
+    "perGame": 21.2,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 21.2,
+    "round": 21.2,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "606262",
+   "notes": []
+  },
+  {
+   "id": 30,
+   "first_name": "Iain",
+   "last_name": "Carlisle",
+   "name": "Iain Carlisle",
+   "team": "HOB",
+   "team_id": 3,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 39500,
+   "start_price": 39500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 1.76,
+   "own_raw": 527,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 39500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-17T19:15:00+11:00",
+   "be": {
+    "round": 14,
+    "perGame": 14.3,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": true
+   },
+   "proj": {
+    "ppg": 14.3,
+    "round": 14.3,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": null,
+   "notes": []
+  },
+  {
+   "id": 31,
+   "first_name": "Nikhil",
+   "last_name": "Chaudhary",
+   "name": "Nikhil Chaudhary",
+   "team": "HOB",
+   "team_id": 3,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 129000,
+   "start_price": 129000,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 26.02,
+   "own_raw": 7775,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 46.8,
+    "total": 468
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 129000,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-17T19:15:00+11:00",
+   "be": {
+    "round": 47,
+    "perGame": 46.8,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 46.8,
+    "round": 46.8,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "605922",
+   "notes": []
+  },
+  {
+   "id": 32,
+   "first_name": "Tim",
+   "last_name": "David",
+   "name": "Tim David",
+   "team": "HOB",
+   "team_id": 3,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 95100,
+   "start_price": 95100,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 14.55,
+   "own_raw": 4348,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 4,
+    "avg": 34.5,
+    "total": 138
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 95100,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-17T19:15:00+11:00",
+   "be": {
+    "round": 35,
+    "perGame": 34.5,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 34.5,
+    "round": 34.5,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603412",
+   "notes": []
+  },
+  {
+   "id": 33,
+   "first_name": "Nathan",
+   "last_name": "Ellis",
+   "name": "Nathan Ellis",
+   "team": "HOB",
+   "team_id": 3,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 119700,
+   "start_price": 119700,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 10.44,
+   "own_raw": 3119,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 9,
+    "avg": 43.44,
+    "total": 391
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 119700,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-17T19:15:00+11:00",
+   "be": {
+    "round": 43,
+    "perGame": 43.4,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 43.4,
+    "round": 43.4,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603980",
+   "notes": []
+  },
+  {
+   "id": 34,
+   "first_name": "Nick",
+   "last_name": "Hobson",
+   "name": "Nick Hobson",
+   "team": "HOB",
+   "team_id": 3,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 58500,
+   "start_price": 58500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 2.1,
+   "own_raw": 627,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 7,
+    "avg": 17.57,
+    "total": 123
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 58500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-17T19:15:00+11:00",
+   "be": {
+    "round": 21,
+    "perGame": 21.2,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 17.6,
+    "round": 17.6,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603020",
+   "notes": []
+  },
+  {
+   "id": 35,
+   "first_name": "Shai",
+   "last_name": "Hope",
+   "name": "Shai Hope",
+   "team": "HOB",
+   "team_id": 3,
+   "positions": [
+    "WKP",
+    "BAT"
+   ],
+   "dpp": true,
+   "price": 152000,
+   "start_price": 152000,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 5.49,
+   "own_raw": 1641,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 152000,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-17T19:15:00+11:00",
+   "be": {
+    "round": 55,
+    "perGame": 55.2,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 55.2,
+    "round": 55.2,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "602952",
+   "notes": []
+  },
+  {
+   "id": 36,
+   "first_name": "Rishad",
+   "last_name": "Hossain",
+   "name": "Rishad Hossain",
+   "team": "HOB",
+   "team_id": 3,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 119600,
+   "start_price": 119600,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 1.13,
+   "own_raw": 339,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 43.4,
+    "total": 434
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 119600,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-17T19:15:00+11:00",
+   "be": {
+    "round": 43,
+    "perGame": 43.4,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 43.4,
+    "round": 43.4,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "604096",
+   "notes": []
+  },
+  {
+   "id": 37,
+   "first_name": "Ben",
+   "last_name": "McDermott",
+   "name": "Ben McDermott",
+   "team": "HOB",
+   "team_id": 3,
+   "positions": [
+    "WKP",
+    "BAT"
+   ],
+   "dpp": true,
+   "price": 111600,
+   "start_price": 111600,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 12.44,
+   "own_raw": 3716,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 40.5,
+    "total": 405
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 111600,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-17T19:15:00+11:00",
+   "be": {
+    "round": 40,
+    "perGame": 40.5,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 40.5,
+    "round": 40.5,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "602556",
+   "notes": []
+  },
+  {
+   "id": 38,
+   "first_name": "Riley",
+   "last_name": "Meredith",
+   "name": "Riley Meredith",
+   "team": "HOB",
+   "team_id": 3,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 97300,
+   "start_price": 97300,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 9.17,
+   "own_raw": 2740,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 35.3,
+    "total": 353
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 97300,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-17T19:15:00+11:00",
+   "be": {
+    "round": 35,
+    "perGame": 35.3,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 35.3,
+    "round": 35.3,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603016",
+   "notes": []
+  },
+  {
+   "id": 39,
+   "first_name": "Mitch",
+   "last_name": "Owen",
+   "name": "Mitch Owen",
+   "team": "HOB",
+   "team_id": 3,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 120900,
+   "start_price": 120900,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 28.01,
+   "own_raw": 8369,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 33.4,
+    "total": 334
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 120900,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-17T19:15:00+11:00",
+   "be": {
+    "round": 44,
+    "perGame": 43.9,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 33.4,
+    "round": 33.4,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "604422",
+   "notes": []
+  },
+  {
+   "id": 40,
+   "first_name": "Will",
+   "last_name": "Prestwidge",
+   "name": "Will Prestwidge",
+   "team": "HOB",
+   "team_id": 3,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 76100,
+   "start_price": 76100,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 1.62,
+   "own_raw": 483,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 1,
+    "avg": 46.0,
+    "total": 46
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 76100,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-17T19:15:00+11:00",
+   "be": {
+    "round": 28,
+    "perGame": 27.6,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 27.6,
+    "round": 27.6,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "604587",
+   "notes": []
+  },
+  {
+   "id": 41,
+   "first_name": "Billy",
+   "last_name": "Stanlake",
+   "name": "Billy Stanlake",
+   "team": "HOB",
+   "team_id": 3,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 91900,
+   "start_price": 91900,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 1.35,
+   "own_raw": 403,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 3,
+    "avg": 33.33,
+    "total": 100
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 91900,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-17T19:15:00+11:00",
+   "be": {
+    "round": 33,
+    "perGame": 33.3,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 33.3,
+    "round": 33.3,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "602677",
+   "notes": []
+  },
+  {
+   "id": 42,
+   "first_name": "Tim",
+   "last_name": "Ward",
+   "name": "Tim Ward",
+   "team": "HOB",
+   "team_id": 3,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 83400,
+   "start_price": 83400,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 1.03,
+   "own_raw": 309,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 8,
+    "avg": 30.25,
+    "total": 242
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 83400,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-17T19:15:00+11:00",
+   "be": {
+    "round": 30,
+    "perGame": 30.3,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 30.2,
+    "round": 30.2,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "604423",
+   "notes": []
+  },
+  {
+   "id": 43,
+   "first_name": "Jake",
+   "last_name": "Weatherald",
+   "name": "Jake Weatherald",
+   "team": "HOB",
+   "team_id": 3,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 58500,
+   "start_price": 58500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 11.64,
+   "own_raw": 3478,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 58500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-17T19:15:00+11:00",
+   "be": {
+    "round": 21,
+    "perGame": 21.2,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 21.2,
+    "round": 21.2,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603118",
+   "notes": []
+  },
+  {
+   "id": 44,
+   "first_name": "Beau",
+   "last_name": "Webster",
+   "name": "Beau Webster",
+   "team": "HOB",
+   "team_id": 3,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 120300,
+   "start_price": 120300,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 9.74,
+   "own_raw": 2910,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 3,
+    "avg": 43.67,
+    "total": 131
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 120300,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-17T19:15:00+11:00",
+   "be": {
+    "round": 44,
+    "perGame": 43.7,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 43.7,
+    "round": 43.7,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "602212",
+   "notes": []
+  },
+  {
+   "id": 45,
+   "first_name": "Adam",
+   "last_name": "Zampa",
+   "name": "Adam Zampa",
+   "team": "HOB",
+   "team_id": 3,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 150900,
+   "start_price": 150900,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 5.55,
+   "own_raw": 1658,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 4,
+    "avg": 54.75,
+    "total": 219
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 150900,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-17T19:15:00+11:00",
+   "be": {
+    "round": 55,
+    "perGame": 54.8,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 54.8,
+    "round": 54.8,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "601738",
+   "notes": []
+  },
+  {
+   "id": 46,
+   "first_name": "Michael",
+   "last_name": "Archer",
+   "name": "Michael Archer",
+   "team": "MLR",
+   "team_id": 4,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 58500,
+   "start_price": 58500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 0.54,
+   "own_raw": 161,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 1,
+    "avg": 4.0,
+    "total": 4
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 58500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 21,
+    "perGame": 21.2,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 21.2,
+    "round": 21.2,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "606749",
+   "notes": []
+  },
+  {
+   "id": 47,
+   "first_name": "Jonny",
+   "last_name": "Bairstow",
+   "name": "Jonny Bairstow",
+   "team": "MLR",
+   "team_id": 4,
+   "positions": [
+    "WKP",
+    "BAT"
+   ],
+   "dpp": true,
+   "price": 152000,
+   "start_price": 152000,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 6.66,
+   "own_raw": 1989,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 152000,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 55,
+    "perGame": 55.2,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 55.2,
+    "round": 55.2,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": null,
+   "notes": []
+  },
+  {
+   "id": 48,
+   "first_name": "Jason",
+   "last_name": "Behrendorff",
+   "name": "Jason Behrendorff",
+   "team": "MLR",
+   "team_id": 4,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 92300,
+   "start_price": 92300,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 5.06,
+   "own_raw": 1513,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 8,
+    "avg": 23.5,
+    "total": 188
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 92300,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 33,
+    "perGame": 33.5,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 23.5,
+    "round": 23.5,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "600973",
+   "notes": []
+  },
+  {
+   "id": 49,
+   "first_name": "Michael",
+   "last_name": "Bracewell",
+   "name": "Michael Bracewell",
+   "team": "MLR",
+   "team_id": 4,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 117500,
+   "start_price": 117500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 5.05,
+   "own_raw": 1508,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 117500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 43,
+    "perGame": 42.6,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 42.6,
+    "round": 42.6,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": null,
+   "notes": []
+  },
+  {
+   "id": 50,
+   "first_name": "Josh",
+   "last_name": "Brown",
+   "name": "Josh Brown",
+   "team": "MLR",
+   "team_id": 4,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 131200,
+   "start_price": 131200,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 4.92,
+   "own_raw": 1470,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 47.6,
+    "total": 476
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 131200,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 48,
+    "perGame": 47.6,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 47.6,
+    "round": 47.6,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "605507",
+   "notes": []
+  },
+  {
+   "id": 51,
+   "first_name": "Harry",
+   "last_name": "Dixon",
+   "name": "Harry Dixon",
+   "team": "MLR",
+   "team_id": 4,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 58500,
+   "start_price": 58500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 0.43,
+   "own_raw": 128,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 1,
+    "avg": 1.0,
+    "total": 1
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 58500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 21,
+    "perGame": 21.2,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 21.2,
+    "round": 21.2,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "605816",
+   "notes": []
+  },
+  {
+   "id": 52,
+   "first_name": "Brendan",
+   "last_name": "Doggett",
+   "name": "Brendan Doggett",
+   "team": "MLR",
+   "team_id": 4,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 87100,
+   "start_price": 87100,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 3.61,
+   "own_raw": 1078,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 3,
+    "avg": 18.0,
+    "total": 54
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 87100,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 32,
+    "perGame": 31.6,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 18.0,
+    "round": 18.0,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603220",
+   "notes": []
+  },
+  {
+   "id": 53,
+   "first_name": "Sam",
+   "last_name": "Elliott",
+   "name": "Sam Elliott",
+   "team": "MLR",
+   "team_id": 4,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 120600,
+   "start_price": 120600,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 0.62,
+   "own_raw": 186,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 4,
+    "avg": 43.75,
+    "total": 175
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 120600,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 44,
+    "perGame": 43.8,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 43.8,
+    "round": 43.8,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603959",
+   "notes": []
+  },
+  {
+   "id": 54,
+   "first_name": "Jake",
+   "last_name": "Fraser-McGurk",
+   "name": "Jake Fraser-McGurk",
+   "team": "MLR",
+   "team_id": 4,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 93100,
+   "start_price": 93100,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 18.26,
+   "own_raw": 5458,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 33.8,
+    "total": 338
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 93100,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 34,
+    "perGame": 33.8,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 33.8,
+    "round": 33.8,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603844",
+   "notes": []
+  },
+  {
+   "id": 55,
+   "first_name": "Caleb",
+   "last_name": "Jewell",
+   "name": "Caleb Jewell",
+   "team": "MLR",
+   "team_id": 4,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 58500,
+   "start_price": 58500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 0.96,
+   "own_raw": 286,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 3,
+    "avg": 9.33,
+    "total": 28
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 58500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 21,
+    "perGame": 21.2,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 9.3,
+    "round": 9.3,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "602933",
+   "notes": []
+  },
+  {
+   "id": 56,
+   "first_name": "Ben",
+   "last_name": "Manenti",
+   "name": "Ben Manenti",
+   "team": "MLR",
+   "team_id": 4,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 58500,
+   "start_price": 58500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 20.74,
+   "own_raw": 6197,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 6,
+    "avg": 19.33,
+    "total": 116
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 58500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 21,
+    "perGame": 21.2,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 19.3,
+    "round": 19.3,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603843",
+   "notes": []
+  },
+  {
+   "id": 57,
+   "first_name": "Ollie",
+   "last_name": "Peake",
+   "name": "Ollie Peake",
+   "team": "MLR",
+   "team_id": 4,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 126300,
+   "start_price": 126300,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 7.62,
+   "own_raw": 2276,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 6,
+    "avg": 45.83,
+    "total": 275
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 126300,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 46,
+    "perGame": 45.8,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 45.8,
+    "round": 45.8,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "606278",
+   "notes": []
+  },
+  {
+   "id": 58,
+   "first_name": "Tom",
+   "last_name": "Rogers",
+   "name": "Tom Rogers",
+   "team": "MLR",
+   "team_id": 4,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 138900,
+   "start_price": 138900,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 1.17,
+   "own_raw": 351,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 138900,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 50,
+    "perGame": 50.4,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 50.4,
+    "round": 50.4,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603381",
+   "notes": []
+  },
+  {
+   "id": 59,
+   "first_name": "Callum",
+   "last_name": "Stow",
+   "name": "Callum Stow",
+   "team": "MLR",
+   "team_id": 4,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 63400,
+   "start_price": 63400,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 0.88,
+   "own_raw": 262,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 4,
+    "avg": 23.0,
+    "total": 92
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 63400,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 23,
+    "perGame": 23.0,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 23.0,
+    "round": 23.0,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "606258",
+   "notes": []
+  },
+  {
+   "id": 60,
+   "first_name": "Will",
+   "last_name": "Sutherland",
+   "name": "Will Sutherland",
+   "team": "MLR",
+   "team_id": 4,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 113000,
+   "start_price": 113000,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 32.39,
+   "own_raw": 9679,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 41.0,
+    "total": 410
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 113000,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 41,
+    "perGame": 41.0,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 41.0,
+    "round": 41.0,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603284",
+   "notes": []
+  },
+  {
+   "id": 61,
+   "first_name": "Finn",
+   "last_name": "Allen",
+   "name": "Finn Allen",
+   "team": "MLS",
+   "team_id": 5,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 188600,
+   "start_price": 188600,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 15.4,
+   "own_raw": 4603,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 9,
+    "avg": 68.44,
+    "total": 616
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 188600,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-18T19:15:00+11:00",
+   "be": {
+    "round": 68,
+    "perGame": 68.4,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 68.4,
+    "round": 68.4,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603493",
+   "notes": []
+  },
+  {
+   "id": 62,
+   "first_name": "Austin",
+   "last_name": "Anlezark",
+   "name": "Austin Anlezark",
+   "team": "MLS",
+   "team_id": 5,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 39500,
+   "start_price": 39500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 2.38,
+   "own_raw": 711,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 39500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-18T19:15:00+11:00",
+   "be": {
+    "round": 14,
+    "perGame": 14.3,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": true
+   },
+   "proj": {
+    "ppg": 14.3,
+    "round": 14.3,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "606115",
+   "notes": []
+  },
+  {
+   "id": 63,
+   "first_name": "Hilton",
+   "last_name": "Cartwright",
+   "name": "Hilton Cartwright",
+   "team": "MLS",
+   "team_id": 5,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 58500,
+   "start_price": 58500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 5.64,
+   "own_raw": 1685,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 19.3,
+    "total": 193
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 58500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-18T19:15:00+11:00",
+   "be": {
+    "round": 21,
+    "perGame": 21.2,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 19.3,
+    "round": 19.3,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "602381",
+   "notes": []
+  },
+  {
+   "id": 64,
+   "first_name": "Sam",
+   "last_name": "Harper",
+   "name": "Sam Harper",
+   "team": "MLS",
+   "team_id": 5,
+   "positions": [
+    "WKP",
+    "BAT"
+   ],
+   "dpp": true,
+   "price": 184900,
+   "start_price": 184900,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 17.27,
+   "own_raw": 5162,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 67.1,
+    "total": 671
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 184900,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-18T19:15:00+11:00",
+   "be": {
+    "round": 67,
+    "perGame": 67.1,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 67.1,
+    "round": 67.1,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603018",
+   "notes": []
+  },
+  {
+   "id": 65,
+   "first_name": "Liam",
+   "last_name": "Hatcher",
+   "name": "Liam Hatcher",
+   "team": "MLS",
+   "team_id": 5,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 58500,
+   "start_price": 58500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 1.77,
+   "own_raw": 530,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 1,
+    "avg": 4.0,
+    "total": 4
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 58500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-18T19:15:00+11:00",
+   "be": {
+    "round": 21,
+    "perGame": 21.2,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 21.2,
+    "round": 21.2,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603024",
+   "notes": []
+  },
+  {
+   "id": 66,
+   "first_name": "Campbell",
+   "last_name": "Kellaway",
+   "name": "Campbell Kellaway",
+   "team": "MLS",
+   "team_id": 5,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 84600,
+   "start_price": 84600,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 3.76,
+   "own_raw": 1125,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 30.7,
+    "total": 307
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 84600,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-18T19:15:00+11:00",
+   "be": {
+    "round": 31,
+    "perGame": 30.7,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 30.7,
+    "round": 30.7,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "604872",
+   "notes": []
+  },
+  {
+   "id": 67,
+   "first_name": "Glenn",
+   "last_name": "Maxwell",
+   "name": "Glenn Maxwell",
+   "team": "MLS",
+   "team_id": 5,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 147300,
+   "start_price": 147300,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 15.39,
+   "own_raw": 4599,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 23.1,
+    "total": 231
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 147300,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-18T19:15:00+11:00",
+   "be": {
+    "round": 53,
+    "perGame": 53.5,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 23.1,
+    "round": 23.1,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "601079",
+   "notes": []
+  },
+  {
+   "id": 68,
+   "first_name": "Todd",
+   "last_name": "Murphy",
+   "name": "Todd Murphy",
+   "team": "MLS",
+   "team_id": 5,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 70500,
+   "start_price": 70500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 7.71,
+   "own_raw": 2304,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 2,
+    "avg": 32.0,
+    "total": 64
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 70500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-18T19:15:00+11:00",
+   "be": {
+    "round": 26,
+    "perGame": 25.6,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 25.6,
+    "round": 25.6,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "604128",
+   "notes": []
+  },
+  {
+   "id": 69,
+   "first_name": "Craig",
+   "last_name": "Overton",
+   "name": "Craig Overton",
+   "team": "MLS",
+   "team_id": 5,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 130200,
+   "start_price": 130200,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 2.11,
+   "own_raw": 630,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 130200,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-18T19:15:00+11:00",
+   "be": {
+    "round": 47,
+    "perGame": 47.2,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 47.2,
+    "round": 47.2,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": null,
+   "notes": []
+  },
+  {
+   "id": 70,
+   "first_name": "Jamie",
+   "last_name": "Overton",
+   "name": "Jamie Overton",
+   "team": "MLS",
+   "team_id": 5,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 169200,
+   "start_price": 169200,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 9.22,
+   "own_raw": 2754,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 61.4,
+    "total": 614
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 169200,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-18T19:15:00+11:00",
+   "be": {
+    "round": 61,
+    "perGame": 61.4,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 61.4,
+    "round": 61.4,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "602163",
+   "notes": []
+  },
+  {
+   "id": 71,
+   "first_name": "Peter",
+   "last_name": "Siddle",
+   "name": "Peter Siddle",
+   "team": "MLS",
+   "team_id": 5,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 145800,
+   "start_price": 145800,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 3.64,
+   "own_raw": 1088,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 52.9,
+    "total": 529
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 145800,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-18T19:15:00+11:00",
+   "be": {
+    "round": 53,
+    "perGame": 52.9,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 52.9,
+    "round": 52.9,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "600525",
+   "notes": []
+  },
+  {
+   "id": 72,
+   "first_name": "Marcus",
+   "last_name": "Stoinis",
+   "name": "Marcus Stoinis",
+   "team": "MLS",
+   "team_id": 5,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 232900,
+   "start_price": 232900,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 19.96,
+   "own_raw": 5966,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 84.5,
+    "total": 845
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 232900,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-18T19:15:00+11:00",
+   "be": {
+    "round": 85,
+    "perGame": 84.5,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 84.5,
+    "round": 84.5,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "600983",
+   "notes": []
+  },
+  {
+   "id": 73,
+   "first_name": "Mitch",
+   "last_name": "Swepson",
+   "name": "Mitch Swepson",
+   "team": "MLS",
+   "team_id": 5,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 90700,
+   "start_price": 90700,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 7.19,
+   "own_raw": 2150,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 32.9,
+    "total": 329
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 90700,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-18T19:15:00+11:00",
+   "be": {
+    "round": 33,
+    "perGame": 32.9,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 32.9,
+    "round": 32.9,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603025",
+   "notes": []
+  },
+  {
+   "id": 74,
+   "first_name": "Ashton",
+   "last_name": "Agar",
+   "name": "Ashton Agar",
+   "team": "PER",
+   "team_id": 6,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 101000,
+   "start_price": 101000,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 3.59,
+   "own_raw": 1074,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 6,
+    "avg": 36.67,
+    "total": 220
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 101000,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 37,
+    "perGame": 36.7,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 36.7,
+    "round": 36.7,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "602217",
+   "notes": []
+  },
+  {
+   "id": 75,
+   "first_name": "Mahli",
+   "last_name": "Beardman",
+   "name": "Mahli Beardman",
+   "team": "PER",
+   "team_id": 6,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 87600,
+   "start_price": 87600,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 20.83,
+   "own_raw": 6226,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 9,
+    "avg": 31.78,
+    "total": 286
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 87600,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 32,
+    "perGame": 31.8,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 31.8,
+    "round": 31.8,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "605665",
+   "notes": []
+  },
+  {
+   "id": 76,
+   "first_name": "Cooper",
+   "last_name": "Connolly",
+   "name": "Cooper Connolly",
+   "team": "PER",
+   "team_id": 6,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 209400,
+   "start_price": 209400,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 15.9,
+   "own_raw": 4751,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 76.0,
+    "total": 760
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 209400,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 76,
+    "perGame": 76.0,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 76.0,
+    "round": 76.0,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "604124",
+   "notes": []
+  },
+  {
+   "id": 77,
+   "first_name": "Brody",
+   "last_name": "Couch",
+   "name": "Brody Couch",
+   "team": "PER",
+   "team_id": 6,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 77600,
+   "start_price": 77600,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 2.86,
+   "own_raw": 854,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 6,
+    "avg": 28.17,
+    "total": 169
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 77600,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 28,
+    "perGame": 28.2,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 28.2,
+    "round": 28.2,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "604424",
+   "notes": []
+  },
+  {
+   "id": 78,
+   "first_name": "Zak",
+   "last_name": "Crawley",
+   "name": "Zak Crawley",
+   "team": "PER",
+   "team_id": 6,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 117500,
+   "start_price": 117500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 2.87,
+   "own_raw": 857,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 117500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 43,
+    "perGame": 42.6,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 42.6,
+    "round": 42.6,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603982",
+   "notes": []
+  },
+  {
+   "id": 79,
+   "first_name": "Joel",
+   "last_name": "Curtis",
+   "name": "Joel Curtis",
+   "team": "PER",
+   "team_id": 6,
+   "positions": [
+    "WKP",
+    "BAT"
+   ],
+   "dpp": true,
+   "price": 58500,
+   "start_price": 58500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 4.92,
+   "own_raw": 1470,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 1,
+    "avg": 11.0,
+    "total": 11
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 58500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 21,
+    "perGame": 21.2,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 21.2,
+    "round": 21.2,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "605935",
+   "notes": []
+  },
+  {
+   "id": 80,
+   "first_name": "Aaron",
+   "last_name": "Hardie",
+   "name": "Aaron Hardie",
+   "team": "PER",
+   "team_id": 6,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 202300,
+   "start_price": 202300,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 10.64,
+   "own_raw": 3181,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 73.4,
+    "total": 734
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 202300,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 73,
+    "perGame": 73.4,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 73.4,
+    "round": 73.4,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603413",
+   "notes": []
+  },
+  {
+   "id": 81,
+   "first_name": "Calvin",
+   "last_name": "Harrison",
+   "name": "Calvin Harrison",
+   "team": "PER",
+   "team_id": 6,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 117500,
+   "start_price": 117500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 0.57,
+   "own_raw": 171,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 117500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 43,
+    "perGame": 42.6,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 42.6,
+    "round": 42.6,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": null,
+   "notes": []
+  },
+  {
+   "id": 82,
+   "first_name": "Will",
+   "last_name": "Malajczuk",
+   "name": "Will Malajczuk",
+   "team": "PER",
+   "team_id": 6,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 39500,
+   "start_price": 39500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 38.18,
+   "own_raw": 11409,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 39500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 14,
+    "perGame": 14.3,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": true
+   },
+   "proj": {
+    "ppg": 14.3,
+    "round": 14.3,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": null,
+   "notes": []
+  },
+  {
+   "id": 83,
+   "first_name": "Mitch",
+   "last_name": "Marsh",
+   "name": "Mitch Marsh",
+   "team": "PER",
+   "team_id": 6,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 121500,
+   "start_price": 121500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 30.27,
+   "own_raw": 9045,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 44.1,
+    "total": 441
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 121500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 44,
+    "perGame": 44.1,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 44.1,
+    "round": 44.1,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "600999",
+   "notes": []
+  },
+  {
+   "id": 84,
+   "first_name": "Lance",
+   "last_name": "Morris",
+   "name": "Lance Morris",
+   "team": "PER",
+   "team_id": 6,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 152000,
+   "start_price": 152000,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 1.3,
+   "own_raw": 387,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 152000,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 55,
+    "perGame": 55.2,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 55.2,
+    "round": 55.2,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603415",
+   "notes": []
+  },
+  {
+   "id": 85,
+   "first_name": "Joel",
+   "last_name": "Paris",
+   "name": "Joel Paris",
+   "team": "PER",
+   "team_id": 6,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 144500,
+   "start_price": 144500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 1.14,
+   "own_raw": 340,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 7,
+    "avg": 52.43,
+    "total": 367
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 144500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 52,
+    "perGame": 52.4,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 52.4,
+    "round": 52.4,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "602039",
+   "notes": []
+  },
+  {
+   "id": 86,
+   "first_name": "Jhye",
+   "last_name": "Richardson",
+   "name": "Jhye Richardson",
+   "team": "PER",
+   "team_id": 6,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 144900,
+   "start_price": 144900,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 4.88,
+   "own_raw": 1459,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 5,
+    "avg": 52.6,
+    "total": 263
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 144900,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 53,
+    "perGame": 52.6,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 52.6,
+    "round": 52.6,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603023",
+   "notes": []
+  },
+  {
+   "id": 87,
+   "first_name": "Ashton",
+   "last_name": "Turner",
+   "name": "Ashton Turner",
+   "team": "PER",
+   "team_id": 6,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 123200,
+   "start_price": 123200,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 2.06,
+   "own_raw": 615,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 44.7,
+    "total": 447
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 123200,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 45,
+    "perGame": 44.7,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 44.7,
+    "round": 44.7,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "602219",
+   "notes": []
+  },
+  {
+   "id": 88,
+   "first_name": "Sean",
+   "last_name": "Abbott",
+   "name": "Sean Abbott",
+   "team": "SY6",
+   "team_id": 7,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 108300,
+   "start_price": 108300,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 21.79,
+   "own_raw": 6510,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 7,
+    "avg": 39.29,
+    "total": 275
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 108300,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 79,
+    "perGame": 39.3,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 39.3,
+    "round": 78.6,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "601742",
+   "notes": []
+  },
+  {
+   "id": 89,
+   "first_name": "Jafer",
+   "last_name": "Chohan",
+   "name": "Jafer Chohan",
+   "team": "SY6",
+   "team_id": 7,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 58500,
+   "start_price": 58500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 1.73,
+   "own_raw": 517,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 2,
+    "avg": 21.5,
+    "total": 43
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 58500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 42,
+    "perGame": 21.2,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 21.2,
+    "round": 42.5,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "605791",
+   "notes": []
+  },
+  {
+   "id": 90,
+   "first_name": "Joel",
+   "last_name": "Davies",
+   "name": "Joel Davies",
+   "team": "SY6",
+   "team_id": 7,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 151600,
+   "start_price": 151600,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 19.44,
+   "own_raw": 5808,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 55.0,
+    "total": 550
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 151600,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 110,
+    "perGame": 55.0,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 55.0,
+    "round": 110.0,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "605514",
+   "notes": []
+  },
+  {
+   "id": 91,
+   "first_name": "Ollie",
+   "last_name": "Davies",
+   "name": "Ollie Davies",
+   "team": "SY6",
+   "team_id": 7,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 58500,
+   "start_price": 58500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 12.45,
+   "own_raw": 3720,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 1,
+    "avg": 2.0,
+    "total": 2
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 58500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 42,
+    "perGame": 21.2,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 21.2,
+    "round": 42.5,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603974",
+   "notes": []
+  },
+  {
+   "id": 92,
+   "first_name": "Ben",
+   "last_name": "Dwarshuis",
+   "name": "Ben Dwarshuis",
+   "team": "SY6",
+   "team_id": 7,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 125500,
+   "start_price": 125500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 35.65,
+   "own_raw": 10654,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 9,
+    "avg": 45.56,
+    "total": 410
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 125500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 91,
+    "perGame": 45.5,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 45.6,
+    "round": 91.1,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "602554",
+   "notes": []
+  },
+  {
+   "id": 93,
+   "first_name": "Jack",
+   "last_name": "Edwards",
+   "name": "Jack Edwards",
+   "team": "SY6",
+   "team_id": 7,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 172200,
+   "start_price": 172200,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 43.89,
+   "own_raw": 13116,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 62.5,
+    "total": 625
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 172200,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 125,
+    "perGame": 62.5,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 62.5,
+    "round": 125.0,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603440",
+   "notes": []
+  },
+  {
+   "id": 94,
+   "first_name": "Chris",
+   "last_name": "Jordan",
+   "name": "Chris Jordan",
+   "team": "SY6",
+   "team_id": 7,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 94200,
+   "start_price": 94200,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 26.32,
+   "own_raw": 7864,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 34.2,
+    "total": 342
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 94200,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 68,
+    "perGame": 34.2,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 34.2,
+    "round": 68.4,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "601630",
+   "notes": []
+  },
+  {
+   "id": 95,
+   "first_name": "Hayden",
+   "last_name": "Kerr",
+   "name": "Hayden Kerr",
+   "team": "SY6",
+   "team_id": 7,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 139700,
+   "start_price": 139700,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 4.46,
+   "own_raw": 1334,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 3,
+    "avg": 56.33,
+    "total": 169
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 139700,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 101,
+    "perGame": 50.7,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 56.3,
+    "round": 112.7,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "604076",
+   "notes": []
+  },
+  {
+   "id": 96,
+   "first_name": "Riley",
+   "last_name": "Kingsell",
+   "name": "Riley Kingsell",
+   "team": "SY6",
+   "team_id": 7,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 39500,
+   "start_price": 39500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 3.07,
+   "own_raw": 916,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 39500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 29,
+    "perGame": 14.3,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": true
+   },
+   "proj": {
+    "ppg": 14.3,
+    "round": 28.7,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "606441",
+   "notes": []
+  },
+  {
+   "id": 97,
+   "first_name": "Fergus",
+   "last_name": "O'Neill",
+   "name": "Fergus O'Neill",
+   "team": "SY6",
+   "team_id": 7,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 89000,
+   "start_price": 89000,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 3.19,
+   "own_raw": 954,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 2,
+    "avg": 6.5,
+    "total": 13
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 89000,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 65,
+    "perGame": 32.3,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 32.3,
+    "round": 64.6,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "604588",
+   "notes": []
+  },
+  {
+   "id": 98,
+   "first_name": "Josh",
+   "last_name": "Philippe",
+   "name": "Josh Philippe",
+   "team": "SY6",
+   "team_id": 7,
+   "positions": [
+    "WKP",
+    "BAT"
+   ],
+   "dpp": true,
+   "price": 121300,
+   "start_price": 121300,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 47.18,
+   "own_raw": 14099,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 44.0,
+    "total": 440
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 121300,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 88,
+    "perGame": 44.0,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 44.0,
+    "round": 88.0,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603416",
+   "notes": []
+  },
+  {
+   "id": 99,
+   "first_name": "Corey",
+   "last_name": "Rocchiccioli",
+   "name": "Corey Rocchiccioli",
+   "team": "SY6",
+   "team_id": 7,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 58500,
+   "start_price": 58500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 6.03,
+   "own_raw": 1803,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 58500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 42,
+    "perGame": 21.2,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 21.2,
+    "round": 42.5,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "604427",
+   "notes": []
+  },
+  {
+   "id": 100,
+   "first_name": "Jake",
+   "last_name": "Scott",
+   "name": "Jake Scott",
+   "team": "SY6",
+   "team_id": 7,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 39500,
+   "start_price": 39500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 15.67,
+   "own_raw": 4684,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 39500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 29,
+    "perGame": 14.3,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": true
+   },
+   "proj": {
+    "ppg": 14.3,
+    "round": 28.7,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "606442",
+   "notes": []
+  },
+  {
+   "id": 101,
+   "first_name": "Tim",
+   "last_name": "Seifert",
+   "name": "Tim Seifert",
+   "team": "SY6",
+   "team_id": 7,
+   "positions": [
+    "WKP",
+    "BAT"
+   ],
+   "dpp": true,
+   "price": 115700,
+   "start_price": 115700,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 20.18,
+   "own_raw": 6030,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 42.0,
+    "total": 420
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 115700,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 84,
+    "perGame": 42.0,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 42.0,
+    "round": 84.0,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "602641",
+   "notes": []
+  },
+  {
+   "id": 102,
+   "first_name": "Lachlan",
+   "last_name": "Shaw",
+   "name": "Lachlan Shaw",
+   "team": "SY6",
+   "team_id": 7,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 70500,
+   "start_price": 70500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 4.44,
+   "own_raw": 1328,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 5,
+    "avg": 25.6,
+    "total": 128
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 70500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 51,
+    "perGame": 25.6,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 25.6,
+    "round": 51.2,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "604875",
+   "notes": []
+  },
+  {
+   "id": 103,
+   "first_name": "Jordan",
+   "last_name": "Silk",
+   "name": "Jordan Silk",
+   "team": "SY6",
+   "team_id": 7,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 58500,
+   "start_price": 58500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 6.25,
+   "own_raw": 1867,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 6,
+    "avg": 10.83,
+    "total": 65
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 58500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 42,
+    "perGame": 21.2,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 10.8,
+    "round": 21.7,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "602210",
+   "notes": []
+  },
+  {
+   "id": 104,
+   "first_name": "Steve",
+   "last_name": "Smith",
+   "name": "Steve Smith",
+   "team": "SY6",
+   "team_id": 7,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 213300,
+   "start_price": 213300,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 6.42,
+   "own_raw": 1919,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 3,
+    "avg": 86.0,
+    "total": 258
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 213300,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 155,
+    "perGame": 77.4,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 86.0,
+    "round": 172.0,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "600572",
+   "notes": []
+  },
+  {
+   "id": 105,
+   "first_name": "Cameron",
+   "last_name": "Bancroft",
+   "name": "Cameron Bancroft",
+   "team": "SYT",
+   "team_id": 8,
+   "positions": [
+    "WKP",
+    "BAT"
+   ],
+   "dpp": true,
+   "price": 58500,
+   "start_price": 58500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 52.35,
+   "own_raw": 15643,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 7,
+    "avg": 18.71,
+    "total": 131
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 58500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 42,
+    "perGame": 21.2,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 18.7,
+    "round": 37.4,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "602071",
+   "notes": []
+  },
+  {
+   "id": 106,
+   "first_name": "Sam",
+   "last_name": "Billings",
+   "name": "Sam Billings",
+   "team": "SYT",
+   "team_id": 8,
+   "positions": [
+    "WKP",
+    "BAT"
+   ],
+   "dpp": true,
+   "price": 108600,
+   "start_price": 108600,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 11.31,
+   "own_raw": 3380,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 39.4,
+    "total": 394
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 108600,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 79,
+    "perGame": 39.4,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 39.4,
+    "round": 78.8,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "601898",
+   "notes": []
+  },
+  {
+   "id": 107,
+   "first_name": "Trent",
+   "last_name": "Boult",
+   "name": "Trent Boult",
+   "team": "SYT",
+   "team_id": 8,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 152000,
+   "start_price": 152000,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 7.57,
+   "own_raw": 2263,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 152000,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 110,
+    "perGame": 55.2,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 55.2,
+    "round": 110.3,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": null,
+   "notes": []
+  },
+  {
+   "id": 108,
+   "first_name": "Lockie",
+   "last_name": "Ferguson",
+   "name": "Lockie Ferguson",
+   "team": "SYT",
+   "team_id": 8,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 124400,
+   "start_price": 124400,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 5.63,
+   "own_raw": 1681,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 124400,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 90,
+    "perGame": 45.1,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 45.1,
+    "round": 90.3,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603252",
+   "notes": []
+  },
+  {
+   "id": 109,
+   "first_name": "Matt",
+   "last_name": "Gilkes",
+   "name": "Matt Gilkes",
+   "team": "SYT",
+   "team_id": 8,
+   "positions": [
+    "WKP",
+    "BAT"
+   ],
+   "dpp": true,
+   "price": 106600,
+   "start_price": 106600,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 3.9,
+   "own_raw": 1166,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 38.7,
+    "total": 387
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 106600,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 77,
+    "perGame": 38.7,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 38.7,
+    "round": 77.4,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603295",
+   "notes": []
+  },
+  {
+   "id": 110,
+   "first_name": "Chris",
+   "last_name": "Green",
+   "name": "Chris Green",
+   "team": "SYT",
+   "team_id": 8,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 85200,
+   "start_price": 85200,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 27.82,
+   "own_raw": 8313,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 30.9,
+    "total": 309
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 85200,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 62,
+    "perGame": 30.9,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 30.9,
+    "round": 61.8,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "602847",
+   "notes": []
+  },
+  {
+   "id": 111,
+   "first_name": "Ryan",
+   "last_name": "Hadley",
+   "name": "Ryan Hadley",
+   "team": "SYT",
+   "team_id": 8,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 58500,
+   "start_price": 58500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 0.68,
+   "own_raw": 202,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 4,
+    "avg": 13.0,
+    "total": 52
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 58500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 42,
+    "perGame": 21.2,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 13.0,
+    "round": 26.0,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603444",
+   "notes": []
+  },
+  {
+   "id": 112,
+   "first_name": "Sam",
+   "last_name": "Konstas",
+   "name": "Sam Konstas",
+   "team": "SYT",
+   "team_id": 8,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 60000,
+   "start_price": 60000,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 45.58,
+   "own_raw": 13621,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 9,
+    "avg": 21.78,
+    "total": 196
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 60000,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 44,
+    "perGame": 21.8,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 21.8,
+    "round": 43.6,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "605921",
+   "notes": []
+  },
+  {
+   "id": 113,
+   "first_name": "Nic",
+   "last_name": "Maddinson",
+   "name": "Nic Maddinson",
+   "team": "SYT",
+   "team_id": 8,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 131200,
+   "start_price": 131200,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 1.46,
+   "own_raw": 436,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 5,
+    "avg": 47.6,
+    "total": 238
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 131200,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 95,
+    "perGame": 47.6,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 47.6,
+    "round": 95.2,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "601735",
+   "notes": []
+  },
+  {
+   "id": 114,
+   "first_name": "Aidan",
+   "last_name": "O'Connor",
+   "name": "Aidan O'Connor",
+   "team": "SYT",
+   "team_id": 8,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 58500,
+   "start_price": 58500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 2.83,
+   "own_raw": 847,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 1,
+    "avg": 24.0,
+    "total": 24
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 58500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 42,
+    "perGame": 21.2,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 21.2,
+    "round": 42.5,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "605801",
+   "notes": []
+  },
+  {
+   "id": 115,
+   "first_name": "Will",
+   "last_name": "Salzmann",
+   "name": "Will Salzmann",
+   "team": "SYT",
+   "team_id": 8,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 39500,
+   "start_price": 39500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 25.22,
+   "own_raw": 7537,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 39500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 29,
+    "perGame": 14.3,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": true
+   },
+   "proj": {
+    "ppg": 14.3,
+    "round": 28.7,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "604874",
+   "notes": []
+  },
+  {
+   "id": 116,
+   "first_name": "Daniel",
+   "last_name": "Sams",
+   "name": "Daniel Sams",
+   "team": "SYT",
+   "team_id": 8,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 139200,
+   "start_price": 139200,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 34.72,
+   "own_raw": 10375,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 50.5,
+    "total": 505
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 139200,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 101,
+    "perGame": 50.5,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 50.5,
+    "round": 101.0,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603430",
+   "notes": []
+  },
+  {
+   "id": 117,
+   "first_name": "Tanveer",
+   "last_name": "Sangha",
+   "name": "Tanveer Sangha",
+   "team": "SYT",
+   "team_id": 8,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 58500,
+   "start_price": 58500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 20.64,
+   "own_raw": 6167,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 8,
+    "avg": 18.88,
+    "total": 151
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 58500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 42,
+    "perGame": 21.2,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 18.9,
+    "round": 37.8,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "604075",
+   "notes": []
+  },
+  {
+   "id": 118,
+   "first_name": "David",
+   "last_name": "Warner",
+   "name": "David Warner",
+   "team": "SYT",
+   "team_id": 8,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 199100,
+   "start_price": 199100,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 13.07,
+   "own_raw": 3905,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 8,
+    "avg": 72.25,
+    "total": 578
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 199100,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 144,
+    "perGame": 72.2,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 72.2,
+    "round": 144.5,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "600435",
+   "notes": []
+  },
+  {
+   "id": 119,
+   "first_name": "Nathan",
+   "last_name": "McAndrew",
+   "name": "Nathan McAndrew",
+   "team": "ADL",
+   "team_id": 1,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 95300,
+   "start_price": 95300,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 2.69,
+   "own_raw": 803,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 7,
+    "avg": 34.57,
+    "total": 242
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 95300,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 69,
+    "perGame": 34.6,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 34.6,
+    "round": 69.1,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603079",
+   "notes": []
+  },
+  {
+   "id": 120,
+   "first_name": "Harry",
+   "last_name": "Hoekstra",
+   "name": "Harry Hoekstra",
+   "team": "SYT",
+   "team_id": 8,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 39500,
+   "start_price": 39500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 9.91,
+   "own_raw": 2962,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 39500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 29,
+    "perGame": 14.3,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": true
+   },
+   "proj": {
+    "ppg": 14.3,
+    "round": 28.7,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "",
+   "notes": []
+  },
+  {
+   "id": 123,
+   "first_name": "Aneurin",
+   "last_name": "Donald",
+   "name": "Aneurin Donald",
+   "team": "PER",
+   "team_id": 6,
+   "positions": [
+    "WKP",
+    "BAT"
+   ],
+   "dpp": true,
+   "price": 130200,
+   "start_price": 130200,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 8.75,
+   "own_raw": 2616,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 130200,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 47,
+    "perGame": 47.2,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 47.2,
+    "round": 47.2,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "111111",
+   "notes": []
+  },
+  {
+   "id": 124,
+   "first_name": "Haris",
+   "last_name": "Rauf",
+   "name": "Haris Rauf",
+   "team": "ADL",
+   "team_id": 1,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 156000,
+   "start_price": 156000,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 10.3,
+   "own_raw": 3077,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 56.6,
+    "total": 566
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 156000,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 113,
+    "perGame": 56.6,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 56.6,
+    "round": 113.2,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "604105",
+   "notes": []
+  },
+  {
+   "id": 126,
+   "first_name": "Mustafizur",
+   "last_name": "Rahman",
+   "name": "Mustafizur Rahman",
+   "team": "MLR",
+   "team_id": 4,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 130200,
+   "start_price": 130200,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 0.77,
+   "own_raw": 229,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 130200,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 47,
+    "perGame": 47.2,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 47.2,
+    "round": 47.2,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "222222",
+   "notes": []
+  },
+  {
+   "id": 127,
+   "first_name": "Marnus",
+   "last_name": "Labuschagne",
+   "name": "Marnus Labuschagne",
+   "team": "BNE",
+   "team_id": 2,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 130200,
+   "start_price": 130200,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 8.91,
+   "own_raw": 2663,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 3,
+    "avg": 34.67,
+    "total": 104
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 130200,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 94,
+    "perGame": 47.2,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 34.7,
+    "round": 69.3,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "602874",
+   "notes": []
+  },
+  {
+   "id": 128,
+   "first_name": "Matt",
+   "last_name": "Hennig",
+   "name": "Matt Hennig",
+   "team": "MLR",
+   "team_id": 4,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 39500,
+   "start_price": 39500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 4.26,
+   "own_raw": 1272,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 39500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 14,
+    "perGame": 14.3,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": true
+   },
+   "proj": {
+    "ppg": 14.3,
+    "round": 14.3,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "Hennig",
+   "notes": []
+  },
+  {
+   "id": 129,
+   "first_name": "Albert",
+   "last_name": "Esterhuysen",
+   "name": "Albert Esterhuysen",
+   "team": "PER",
+   "team_id": 6,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 39500,
+   "start_price": 39500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 1.93,
+   "own_raw": 576,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 39500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 14,
+    "perGame": 14.3,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": true
+   },
+   "proj": {
+    "ppg": 14.3,
+    "round": 14.3,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "Esterhuysen",
+   "notes": []
+  },
+  {
+   "id": 130,
+   "first_name": "Wes",
+   "last_name": "Agar",
+   "name": "Wes Agar",
+   "team": "SYT",
+   "team_id": 8,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 115200,
+   "start_price": 115200,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 0.72,
+   "own_raw": 216,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 5,
+    "avg": 41.8,
+    "total": 209
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 115200,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 84,
+    "perGame": 41.8,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 41.8,
+    "round": 83.6,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603221",
+   "notes": []
+  },
+  {
+   "id": 131,
+   "first_name": "Harjas",
+   "last_name": "Singh",
+   "name": "Harjas Singh",
+   "team": "ADL",
+   "team_id": 1,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 39500,
+   "start_price": 39500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 3.33,
+   "own_raw": 995,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 39500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 29,
+    "perGame": 14.3,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": true
+   },
+   "proj": {
+    "ppg": 14.3,
+    "round": 28.7,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "606734",
+   "notes": []
+  },
+  {
+   "id": 132,
+   "first_name": "Blake",
+   "last_name": "Macdonald",
+   "name": "Blake Macdonald",
+   "team": "MLS",
+   "team_id": 5,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 87600,
+   "start_price": 87600,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 0.36,
+   "own_raw": 109,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 5,
+    "avg": 31.8,
+    "total": 159
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 87600,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-18T19:15:00+11:00",
+   "be": {
+    "round": 32,
+    "perGame": 31.8,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 31.8,
+    "round": 31.8,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603616",
+   "notes": []
+  },
+  {
+   "id": 133,
+   "first_name": "Mark",
+   "last_name": "Steketee",
+   "name": "Mark Steketee",
+   "team": "MLS",
+   "team_id": 5,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 145200,
+   "start_price": 145200,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 0.23,
+   "own_raw": 69,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 145200,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-18T19:15:00+11:00",
+   "be": {
+    "round": 53,
+    "perGame": 52.7,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 52.7,
+    "round": 52.7,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "602223",
+   "notes": []
+  },
+  {
+   "id": 134,
+   "first_name": "Tom",
+   "last_name": "Whitney",
+   "name": "Tom Whitney",
+   "team": "MLS",
+   "team_id": 5,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 58500,
+   "start_price": 58500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 0.21,
+   "own_raw": 62,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 58500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-18T19:15:00+11:00",
+   "be": {
+    "round": 21,
+    "perGame": 21.2,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 21.2,
+    "round": 21.2,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "604877",
+   "notes": []
+  },
+  {
+   "id": 135,
+   "first_name": "Lachie",
+   "last_name": "Bangs",
+   "name": "Lachie Bangs",
+   "team": "ADL",
+   "team_id": 1,
+   "positions": [
+    "BAT",
+    "BWL"
+   ],
+   "dpp": true,
+   "price": 39500,
+   "start_price": 39500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 3.88,
+   "own_raw": 1158,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 39500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 29,
+    "perGame": 14.3,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": true
+   },
+   "proj": {
+    "ppg": 14.3,
+    "round": 28.7,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "Bangs",
+   "notes": []
+  },
+  {
+   "id": 136,
+   "first_name": "Tom",
+   "last_name": "Balkin",
+   "name": "Tom Balkin",
+   "team": "BNE",
+   "team_id": 2,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 99200,
+   "start_price": 99200,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 0.58,
+   "own_raw": 172,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 5,
+    "avg": 40.0,
+    "total": 200
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 99200,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 72,
+    "perGame": 36.0,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 40.0,
+    "round": 80.0,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "606252",
+   "notes": []
+  },
+  {
+   "id": 137,
+   "first_name": "Oli",
+   "last_name": "Patterson",
+   "name": "Oli Patterson",
+   "team": "BNE",
+   "team_id": 2,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 85200,
+   "start_price": 85200,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 0.83,
+   "own_raw": 247,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 3,
+    "avg": 38.67,
+    "total": 116
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 85200,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-15T19:15:00+11:00",
+   "be": {
+    "round": 62,
+    "perGame": 30.9,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 38.7,
+    "round": 77.3,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "606671",
+   "notes": []
+  },
+  {
+   "id": 138,
+   "first_name": "Chris",
+   "last_name": "Lynn",
+   "name": "Chris Lynn",
+   "team": "MLR",
+   "team_id": 4,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 67000,
+   "start_price": 67000,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 5.95,
+   "own_raw": 1778,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 10,
+    "avg": 24.3,
+    "total": 243
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 67000,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-12T20:10:00+11:00",
+   "be": {
+    "round": 24,
+    "perGame": 24.3,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 24.3,
+    "round": 24.3,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "601063",
+   "notes": []
+  },
+  {
+   "id": 139,
+   "first_name": "Hugo",
+   "last_name": "Burdon",
+   "name": "Hugo Burdon",
+   "team": "SYT",
+   "team_id": 8,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 39500,
+   "start_price": 39500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 0.97,
+   "own_raw": 290,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 0,
+    "avg": 0.0,
+    "total": 0
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 39500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 29,
+    "perGame": 14.3,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": true
+   },
+   "proj": {
+    "ppg": 14.3,
+    "round": 28.7,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "604834",
+   "notes": []
+  },
+  {
+   "id": 140,
+   "first_name": "Tom",
+   "last_name": "Rogers",
+   "name": "Tom Rogers",
+   "team": "MLS",
+   "team_id": 5,
+   "positions": [
+    "BAT"
+   ],
+   "dpp": false,
+   "price": 87000,
+   "start_price": 87000,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 0.44,
+   "own_raw": 132,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 9,
+    "avg": 31.56,
+    "total": 284
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 87000,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 1,
+   "next_lock": "2026-12-18T19:15:00+11:00",
+   "be": {
+    "round": 32,
+    "perGame": 31.6,
+    "G": 1,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 31.6,
+    "round": 31.6,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "604847",
+   "notes": []
+  },
+  {
+   "id": 141,
+   "first_name": "Mitch",
+   "last_name": "Perry",
+   "name": "Mitch Perry",
+   "team": "ADL",
+   "team_id": 1,
+   "positions": [
+    "BWL"
+   ],
+   "dpp": false,
+   "price": 58500,
+   "start_price": 58500,
+   "price_change": 0,
+   "season_price_change": 0,
+   "owned": 0.65,
+   "own_raw": 195,
+   "games": 0,
+   "total_points": 0,
+   "avg": null,
+   "avg3": null,
+   "avg5": null,
+   "last_season": {
+    "games": 2,
+    "avg": 24.5,
+    "total": 49
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "games": 0,
+     "points": 0,
+     "price": 58500,
+     "price_change": 0,
+     "final": false
+    }
+   ],
+   "next_round": 1,
+   "next_games": 2,
+   "next_lock": "2026-12-16T19:15:00+11:00",
+   "be": {
+    "round": 42,
+    "perGame": 21.2,
+    "G": 2,
+    "prevPts": 0,
+    "atFloor": false
+   },
+   "proj": {
+    "ppg": 21.2,
+    "round": 42.5,
+    "model": "v0-shrink"
+   },
+   "locked": false,
+   "active": true,
+   "played_status": "pre",
+   "injury": null,
+   "injury_text": null,
+   "feed_id": "603380",
+   "notes": []
+  }
+ ]
+}
