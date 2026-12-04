@@ -1,5 +1,5 @@
 /* SC Lab BBL offline service worker */
-const VERSION = "sclab-bbl-v9";
+const VERSION = "sclab-bbl-v10";
 const SHELL = ["./", "manifest.webmanifest", "grain_bbl.js?v=4", "importmatch_bbl.js?v=1", "importer_bbl.js?v=1", "model/bbl_player_history.json"];
 
 self.addEventListener("install", (e) => {
