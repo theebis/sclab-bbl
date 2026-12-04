@@ -151,6 +151,14 @@
 .sq-proj .x2 { font-size: 12px; color: var(--brand-ink); margin-left: 3px; }
 .sq-be { font: 400 11.5px/1 var(--num); color: var(--ink-3); margin-top: 3px; }
 .sq-card-actions { display: flex; align-items: center; justify-content: space-between; padding-top: 6px; border-top: 1px solid var(--line); }
+.sq-nm-role { font: 600 11px/1 var(--ui); letter-spacing: 0.05em; flex-shrink: 0; }
+.sq-nm-role.c { color: var(--amber, #D9B26A); }
+.sq-nm-role.vc { color: var(--brand-ink); }
+.sq-nm-role.e { color: var(--up); }
+@media (hover: hover) and (min-width: 761px) {
+  .sq-card:not(:hover):not(.selected):not(:focus-within) .sq-card-actions { opacity: 0.18; transition: opacity 120ms ease; }
+  .sq-card:hover .sq-card-actions, .sq-card.selected .sq-card-actions, .sq-card:focus-within .sq-card-actions { opacity: 1; }
+}
 .sq-badges { display: flex; align-items: center; gap: 6px; }
 .sq-role-btn { min-width: 26px; height: 22px; padding: 0 6px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 3px; font: 500 11.5px/1 var(--ui); color: var(--ink-3); transition: color 120ms ease, border-color 120ms ease, background-color 120ms ease; }
 .sq-role-btn:hover { color: var(--ink); border-color: var(--line-2); }
@@ -352,6 +360,7 @@ button.loop-row:hover { background: var(--hov); }
               <div class="sq-name-row">
                 ${teamBadgeHtml(p.team)}
                 <div class="sq-name" data-sq-inspect="${p.id}">${esc(p.name)}</div>
+                ${isCap ? `<span class="sq-nm-role c">C</span>` : isVc ? `<span class="sq-nm-role vc">VC</span>` : isEmg ? `<span class="sq-nm-role e">E</span>` : ""}
               </div>
               <div class="sq-meta">
                 <span>${esc(p.positions.join("/"))}</span>
@@ -442,10 +451,10 @@ button.loop-row:hover { background: var(--hov); }
             <p class="page-sub">12 on the field, best 11 count, captain doubles. 5 on the bench.</p>
           </div>
           <div class="controls">
-            <button type="button" class="btn primary" id="sqImportBtn" title="Import your 17 players from a SuperCoach screenshot or pasted list">${ic("upload")}<span>Import squad</span></button>
             <button type="button" class="btn accent" id="sqOptimiseBtn" title="Put the highest projected players on the field and set emergencies">${ic("sparkles")}<span>Optimise field</span></button>
             <button type="button" class="btn" id="sqSendPhoneBtn" title="Move this squad to your phone with a QR code">${ic("phone")}<span>Send to phone</span></button>
             ${players.length ? `<button type="button" class="btn danger" id="sqClearBtn">Clear</button>` : ""}
+            <button type="button" class="btn ${players.length >= 17 ? "" : "primary"}" id="sqImportBtn" title="Import your 17 players from a SuperCoach screenshot or pasted list">${ic("upload")}<span>Import squad</span></button>
           </div>
         </div>
 

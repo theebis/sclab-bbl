@@ -157,7 +157,7 @@
     .icon-btn:hover { color: var(--ink); background: var(--hov); }
 
     /* ------------------------------------------------------------------ page frame */
-    .main { max-width: 1520px; margin: 0 auto; padding: 8px var(--gutter) 96px; }
+    .main { max-width: calc(1520px + 2 * var(--gutter)); margin: 0 auto; padding: 8px var(--gutter) 96px; }
     .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding: 16px 2px 14px; flex-wrap: wrap; }
     .page-title-row { display: flex; align-items: baseline; gap: 14px; min-width: 0; }
     .h1 { font: 400 38px/1 var(--serif); letter-spacing: -0.032em; color: var(--ink); }
@@ -203,7 +203,7 @@
     .plate {
       position: relative; display: grid; grid-template-columns: 1.12fr 1fr 1fr 1fr; min-height: 0; margin: 0 0 14px;
       border-radius: 10px; overflow: hidden; color: var(--pl-ink); border: 1px solid rgba(255, 255, 255, 0.11);
-      background: linear-gradient(118deg, #111216 0%, #151924 55%, #1C2E57 100%) center / 100% 100% no-repeat;
+      background: linear-gradient(118deg, #1C2E57 0%, #151924 45%, #111216 100%) center / 100% 100% no-repeat;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px rgba(0, 0, 0, 0.48);
     }
     .plate-col { position: relative; padding: 18px 24px 18px; display: flex; flex-direction: column; justify-content: flex-start; min-width: 0; }
@@ -290,7 +290,6 @@
     .mkt-table thead th.sort-on.asc::after { transform: translateY(1px) rotate(225deg); }
     .mkt-table tbody tr { border-bottom: 1px solid var(--line); cursor: pointer; transition: background-color 90ms ease; }
     .mkt-table tbody tr:hover { background: var(--hov); }
-    .mkt-table tbody tr.in-sq { background: var(--sel); }
     .mkt-table tbody tr.row-sel { background: var(--mine-2); }
     .mkt-table tbody td { padding: 12px 12px; text-align: right; white-space: nowrap; vertical-align: middle; font-size: 14px; }
     .mkt-table tbody td:first-child { text-align: left; padding-left: 0; }
@@ -473,7 +472,9 @@
       .plate.is-collapsed .pc-picks { order: 3; flex-basis: 100%; gap: 14px; overflow-x: auto; }
 
       .views-bar { flex-direction: column; gap: 0; border-bottom: 0; }
-      .views { overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
+      .views { overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); padding-right: 22px;
+        -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
+        mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); }
       .views::-webkit-scrollbar { display: none; }
       .club-pick { padding: 12px 0 4px; }
       .club-menu { left: 0; right: auto; width: min(320px, calc(100vw - 32px)); }
@@ -481,7 +482,6 @@
       .table-wrap { display: none; }
       .mob-cards { display: flex; flex-direction: column; }
       .mob-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
-      .mob-card.in-sq { background: var(--sel); }
       .mob-card-l { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
       .mob-card-l .pl-txt { min-width: 0; }
       .mob-card-l .pl-name { font-size: 14.5px; }
@@ -679,14 +679,14 @@
 
   <script src="pricing_bbl.js?v=1"></script>
   <script src="scoring_bbl.js?v=1"></script>
-  <script src="grain_bbl.js?v=4"></script>
+  <script src="grain_bbl.js?v=5"></script>
   <script src="schedule_bbl.js?v=4"></script>
-  <script src="squad_bbl.js?v=7"></script>
+  <script src="squad_bbl.js?v=8"></script>
   <script src="captains_bbl.js?v=3"></script>
   <script src="share_bbl.js?v=2"></script>
   <script src="importmatch_bbl.js?v=1"></script>
   <script src="importer_bbl.js?v=1"></script>
-  <script src="live_bbl.js?v=6"></script>
+  <script src="live_bbl.js?v=7"></script>
   <script>
   (function () {
     "use strict";
@@ -940,7 +940,10 @@
     function lockText() {
       const r = activeRoundOf();
       const cd = window.SCLabSchedule.fmtCountdown(data.status.lockout_start);
-      return cd === "LOCKED" ? { label: `Round ${r}`, value: "Locked" } : { label: `Round ${r} locks in`, value: cd || "TBA" };
+      const mob = window.matchMedia && window.matchMedia("(max-width: 760px)").matches;
+      return cd === "LOCKED"
+        ? { label: mob ? `R${r}` : `Round ${r}`, value: "Locked" }
+        : { label: mob ? `R${r} locks` : `Round ${r} locks in`, value: cd || "TBA" };
     }
 
     /** Masthead, views bar and club picker (shared chrome). */

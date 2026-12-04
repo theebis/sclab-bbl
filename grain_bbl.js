@@ -88,8 +88,8 @@
     { x: x + 0.3, y: y - 0.08, rx: small, soft: 0.11, alpha: 0.7, fill: (u, v) => cool(0.08 + Math.hypot(u, v) * 0.5) },
   ] });
   const SCENES = {
-    plate: () => field(32, 1.02, 1.5, 0.62, 0.3),
-    plateNarrow: () => field(32, 1.1, 1.08, 0.9, 0.42),
+    plate: () => field(32, 0.06, 1.35, 0.58, 0.28),
+    plateNarrow: () => field(32, 0.08, 1.05, 0.85, 0.38),
     horizonNight: () => field(51, 0.78, -1.05, 0.40, 0.2),
     horizonPaper: () => ({ seed: 51, ground: LB.paper, grain: 0.9, layers: [
       { x: 0.78, y: -1.05, rx: 0.40, soft: 0.16, alpha: 0.55, fill: (u, v) => paperWash(cl(Math.hypot(u, v) * 1.05)) },
@@ -168,9 +168,9 @@
       pc.width = w; pc.height = h;
       const pctx = pc.getContext("2d");
       const grad = pctx.createLinearGradient(0, 0, w, h * 0.55);
-      grad.addColorStop(0, "#111216");
-      grad.addColorStop(0.55, "#151924");
-      grad.addColorStop(1, "#1C2E57");
+      grad.addColorStop(0, "#1C2E57");
+      grad.addColorStop(0.45, "#151924");
+      grad.addColorStop(1, "#111216");
       pctx.fillStyle = grad;
       pctx.fillRect(0, 0, w, h);
       const pimg = pctx.getImageData(0, 0, w, h), pd = pimg.data;

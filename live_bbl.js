@@ -566,9 +566,11 @@
 .slv-demo b { font: 600 11px/1 var(--ui); letter-spacing: 0.07em; text-transform: uppercase; color: var(--brand-ink); white-space: nowrap; }
 .slv-demo .btn { margin-left: auto; }
 .slv-ticker {
-  display: flex; gap: 8px; overflow-x: auto; padding: 8px;
+  display: flex; gap: 8px; overflow-x: auto; padding: 8px 24px 8px 8px;
   background: var(--surface) var(--panel-grain) repeat; border: 1px solid var(--line); border-radius: 10px;
   box-shadow: var(--island-shadow); scrollbar-width: none; scroll-snap-type: x proximity;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
 }
 .slv-ticker::-webkit-scrollbar { display: none; }
 .slv-fx {
@@ -675,13 +677,37 @@
 .slv-row:focus-visible, .slv-fx:focus-visible, .slv-tab:focus-visible { outline: 1.5px solid var(--brand-ink); outline-offset: -1.5px; }
 @media (max-width: 1100px) { .slv-grid { grid-template-columns: 1fr; gap: 16px; } }
 @media (max-width: 760px) {
-  .slv-card { padding: 14px 14px; border-radius: 8px; }
-  .slv-ticker { padding: 6px; border-radius: 8px; }
-  .slv-demo { padding: 10px 14px; border-radius: 8px; flex-wrap: wrap; gap: 8px 14px; }
-  .slv-fx { min-width: 178px; padding: 11px 13px; }
-  .slv-total .v { font-size: 32px; }
-  .slv-total .v.sm { font-size: 22px; padding-top: 10px; }
-  .slv-total > div + div { padding-left: 12px; }
+  .bbl-page.slv { padding-top: 8px; gap: 8px; }
+  .slv-head { align-items: baseline; gap: 8px; }
+  .slv-head .page-sub { display: none; }
+  .slv-status { font-size: 12px; gap: 6px; padding-bottom: 0; }
+  .slv-demo { padding: 7px 12px; border-radius: 8px; gap: 8px; font-size: 12px; flex-wrap: nowrap; }
+  .slv-demo span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .slv-demo .btn { padding: 5px 9px; font-size: 11.5px; flex-shrink: 0; }
+  .slv-ticker { padding: 6px 20px 6px 6px; border-radius: 8px; gap: 6px; }
+  .slv-fx { min-width: 146px; padding: 7px 10px; gap: 4px; }
+  .slv-fx-top, .slv-fx-foot { font-size: 10.5px; }
+  .slv-fx-team { font-size: 12.5px; }
+  .slv-fx-team .slv-sc { font-size: 13.5px; }
+  .slv-logo { width: 15px; height: 15px; }
+  .slv-grid { gap: 10px; }
+  .slv-card { padding: 10px 12px; border-radius: 8px; }
+  .slv-card-head { padding-bottom: 7px; align-items: baseline; }
+  .slv-card-title { font-size: 18px; }
+  .slv-card-note { font-size: 11px; margin-top: 2px; }
+  .slv-total > div { padding: 7px 0 8px; gap: 3px; }
+  .slv-total > div + div { padding-left: 10px; }
+  .slv-total .k { font-size: 10.5px; }
+  .slv-total .v { font-size: 23px; }
+  .slv-total .v.sm { font-size: 18px; padding-top: 5px; }
+  .slv-sec { padding: 7px 0 5px; font-size: 11px; }
+  .slv-row { padding: 5.5px 0; gap: 8px; }
+  .slv-name { font-size: 13px; gap: 5px; }
+  .slv-name .t-badge { font-size: 11px; }
+  .slv-name .t-logo { width: 14px; height: 14px; }
+  .slv-sub { font-size: 11px; margin-top: 1px; }
+  .slv-pts .big { font-size: 17px; }
+  .slv-pts .hd { font-size: 10.5px; margin-top: 1px; }
   .slv-hide-sm { display: none; }
   .slv-table td.pl { min-width: 128px; }
   .slv-table td.sc { font-size: 18px; }
@@ -691,8 +717,6 @@
   .slv-mteam .scr { font-size: 34px; }
   .slv-mteam .scr small { display: block; margin: 6px 0 0; font-size: 12.5px; }
   .slv-mid { max-width: 90px; font-size: 12px; }
-  .slv-demo { flex-wrap: wrap; gap: 8px 14px; }
-  .slv-demo .btn { margin-left: 0; }
 }
 `;
     document.head.appendChild(st);
