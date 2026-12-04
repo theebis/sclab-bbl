@@ -594,37 +594,37 @@
 .slv-logo { width: 18px; height: 18px; object-fit: contain; flex-shrink: 0; }
 .slv-tname { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
 .slv-livebat { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--up); margin-left: 2px; flex-shrink: 0; }
-.slv-grid { display: grid; grid-template-columns: 408px minmax(0, 1fr); gap: 16px; align-items: start; }
+.slv-grid { display: grid; grid-template-columns: 408px minmax(0, 1fr); gap: 14px; align-items: start; }
 .slv-card {
   min-width: 0; background: var(--surface) var(--panel-grain) repeat;
-  border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; box-shadow: var(--island-shadow);
+  border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; box-shadow: var(--island-shadow);
 }
-.slv-card-head { padding: 0 0 14px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
-.slv-card-title { font: 400 24px/1.1 var(--serif); letter-spacing: -0.022em; color: var(--ink); }
-.slv-card-note { font: 400 13.5px/1.3 var(--ui); color: var(--ink-3); margin-top: 7px; }
+.slv-card-head { padding: 0 0 10px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.slv-card-title { font: 400 20px/1.1 var(--serif); letter-spacing: -0.022em; color: var(--ink); }
+.slv-card-note { font: 400 12px/1.3 var(--ui); color: var(--ink-3); margin-top: 4px; }
 .slv-total { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
-.slv-total > div { padding: 18px 0 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.slv-total > div + div { padding-left: 20px; border-left: 1px solid var(--line); }
-.slv-total .k { font: 500 13px/1 var(--ui); color: var(--ink-3); white-space: nowrap; }
-.slv-total .v { font: 400 44px/1 var(--num); letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; }
-.slv-total .v.sm { font-size: 30px; padding-top: 14px; color: var(--ink-2); }
-.slv-sec { font: 500 13px/1 var(--ui); color: var(--ink-3); padding: 18px 0 10px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; }
-.slv-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); cursor: pointer; transition: background-color 90ms ease; }
+.slv-total > div { padding: 10px 0 12px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.slv-total > div + div { padding-left: 16px; border-left: 1px solid var(--line); }
+.slv-total .k { font: 500 12px/1 var(--ui); color: var(--ink-3); white-space: nowrap; }
+.slv-total .v { font: 400 32px/1 var(--num); letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; }
+.slv-total .v.sm { font-size: 22px; padding-top: 10px; color: var(--ink-2); }
+.slv-sec { font: 500 12px/1 var(--ui); color: var(--ink-3); padding: 10px 0 6px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; }
+.slv-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6.5px 0; border-bottom: 1px solid var(--line); cursor: pointer; transition: background-color 90ms ease; }
 .slv-row:hover { background: var(--hov); }
 .slv-row.dropped .slv-name, .slv-row.bench .slv-name, .slv-row.dropped .big, .slv-row.bench .big { color: var(--ink-2); }
-.slv-name { display: flex; align-items: center; gap: 9px; font: 500 15px/1.2 var(--ui); color: var(--ink); min-width: 0; }
+.slv-name { display: flex; align-items: center; gap: 8px; font: 500 13.5px/1.2 var(--ui); color: var(--ink); min-width: 0; }
 .slv-name .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.slv-name .t-badge { min-width: 0; font-size: 12px; gap: 6px; color: var(--ink-3); }
-.slv-name .t-logo { width: 16px; height: 16px; }
-.slv-cap { font: 400 17px/1 var(--serif); color: var(--brand-ink); flex-shrink: 0; }
+.slv-name .t-badge { min-width: 0; font-size: 11.5px; gap: 5px; color: var(--ink-3); }
+.slv-name .t-logo { width: 15px; height: 15px; }
+.slv-cap { font: 400 15px/1 var(--serif); color: var(--brand-ink); flex-shrink: 0; }
 .slv-cap.vc { color: var(--ink-2); }
-.slv-sub { display: flex; align-items: center; gap: 0 9px; flex-wrap: wrap; font: 400 12.5px/1.3 var(--ui); color: var(--ink-3); margin-top: 5px; }
+.slv-sub { display: flex; align-items: center; gap: 0 8px; flex-wrap: wrap; font: 400 11.5px/1.25 var(--ui); color: var(--ink-3); margin-top: 2px; }
 .slv-sub .m { font-family: var(--num); }
 .slv-sub .live-dot { width: 5px; height: 5px; }
 .slv-pts { text-align: right; }
-.slv-pts .big { font: 400 26px/1 var(--num); letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
+.slv-pts .big { font: 400 20px/1 var(--num); letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
 .slv-pts .big.wait { color: var(--ink-3); }
-.slv-pts .hd { font: 400 13px/1 var(--num); color: var(--ink-3); margin-top: 6px; white-space: nowrap; }
+.slv-pts .hd { font: 400 11.5px/1 var(--num); color: var(--ink-3); margin-top: 3px; white-space: nowrap; }
 .slv-x2 { font: 400 13px var(--num); color: var(--brand-ink); margin-left: 4px; }
 .slv-up { color: var(--up); } .slv-down { color: var(--down); }
 .slv-empty { padding: 28px 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; font: 400 14px/1.5 var(--ui); color: var(--ink-2); }
