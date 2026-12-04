@@ -611,8 +611,14 @@
 .slv-total .v { font: 400 36px/1 var(--num); letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; }
 .slv-total .v.sm { font-size: 24px; padding-top: 12px; color: var(--ink-2); }
 .slv-sec { font: 500 12.5px/1 var(--ui); color: var(--ink-3); padding: 12px 0 7px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; }
-.slv-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); cursor: pointer; transition: background-color 90ms ease; }
+.slv-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 6px; margin: 0 -6px; border-bottom: 1px solid var(--line); cursor: pointer; transition: background-color 90ms ease; }
 .slv-row:hover { background: var(--hov); }
+.slv-row.is-live { background: rgba(95, 195, 154, 0.075); }
+.slv-row.is-out { background: rgba(232, 115, 90, 0.08); }
+.slv-row.is-live .slv-pts .big { color: #86e0b9; }
+[data-theme="light"] .slv-row.is-live .slv-pts .big { color: #166544; }
+.slv-live-tag { display: inline-flex; align-items: center; padding: 1px 5px; border-radius: 3px; font: 600 10px/1.25 var(--ui); letter-spacing: 0.03em; background: rgba(95, 195, 154, 0.14); color: #7cd8b1; flex-shrink: 0; }
+[data-theme="light"] .slv-live-tag { color: #166544; }
 .slv-row.dropped .slv-name, .slv-row.bench .slv-name, .slv-row.dropped .big, .slv-row.bench .big { color: var(--ink-2); }
 .slv-name { display: flex; align-items: center; gap: 8px; font: 500 14px/1.2 var(--ui); color: var(--ink); min-width: 0; }
 .slv-name .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -795,9 +801,10 @@
     if (opts.dropped) parts.push(`<span>lowest, not counting</span>`);
     const projCls = r.heading > r.proj + 0.5 ? "slv-up" : r.heading < r.proj - 0.5 ? "slv-down" : "";
     const ptsTxt = r.played || r.done ? fmtInt(r.pts) : "&ndash;";
-    return `<div class="slv-row ${opts.dropped ? "dropped" : ""} ${opts.bench ? "bench" : ""}" data-pid="${p.id}" tabindex="0">
+    const isLiveNow = r.bits.some((b) => b.st === "in");
+    return `<div class="slv-row ${isLiveNow ? "is-live" : ""} ${r.outThisRound ? "is-out" : ""} ${opts.dropped ? "dropped" : ""} ${opts.bench ? "bench" : ""}" data-pid="${p.id}" tabindex="0">
       <div style="min-width:0">
-        <div class="slv-name">${isC ? `<span class="slv-cap" title="Captain">C</span>` : isV ? `<span class="slv-cap vc" title="Vice-captain">VC</span>` : ""}<span class="n">${esc(p.name)}</span>${SC.teamBadgeHtml ? SC.teamBadgeHtml(p.team) : esc(p.team)}${availTag(p)}</div>
+        <div class="slv-name">${isC ? `<span class="slv-cap" title="Captain">C</span>` : isV ? `<span class="slv-cap vc" title="Vice-captain">VC</span>` : ""}<span class="n">${esc(p.name)}</span>${SC.teamBadgeHtml ? SC.teamBadgeHtml(p.team) : esc(p.team)}${isLiveNow ? `<span class="slv-live-tag">Live</span>` : ""}${availTag(p)}</div>
         <div class="slv-sub">${parts.join("")}</div>
       </div>
       <div class="slv-pts">
