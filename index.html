@@ -123,7 +123,8 @@
 
     /* ------------------------------------------------------------------ live horizon (disabled: solid matte ground + elevated islands) */
     .horizon { display: none !important; }
-    .mast, .main { position: relative; z-index: 1; }
+    .mast { position: relative; z-index: 20; }
+    .main { position: relative; z-index: 1; }
 
     /* ------------------------------------------------------------------ masthead (floating island) */
     .mast { padding: 12px var(--gutter) 0; }
@@ -133,9 +134,21 @@
       background: var(--surface) var(--panel-grain) repeat;
       border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--island-shadow);
     }
-    .lockup { display: flex; align-items: center; gap: 10px; color: var(--ink); white-space: nowrap; margin-right: 56px; text-decoration: none; }
+    .sport-wrap { position: relative; display: flex; align-items: stretch; margin-right: 56px; }
+    .lockup { display: flex; align-items: center; gap: 10px; color: var(--ink); white-space: nowrap; text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer; }
     .lockup .wm { font: 400 25px/1 var(--serif); letter-spacing: -0.03em; }
     .lockup .ed { font: 500 12px/1 var(--ui); color: var(--ink-3); margin-left: 4px; position: relative; top: 2px; }
+    .lockup-chev { width: 12px; height: 12px; fill: none; stroke: var(--ink-3); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; position: relative; top: 2px; margin-left: -4px; transition: transform 140ms ease, stroke 140ms ease; }
+    .lockup:hover .lockup-chev, .sport-wrap.open .lockup-chev { stroke: var(--ink); }
+    .sport-wrap.open .lockup-chev { transform: rotate(180deg); }
+    .sport-menu { position: absolute; top: calc(100% + 8px); left: -8px; min-width: 196px; padding: 6px; border-radius: 10px; background: var(--surface) var(--panel-grain) repeat; border: 1px solid var(--line-2); box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45); z-index: 90; display: flex; flex-direction: column; gap: 2px; }
+    .sport-menu[hidden] { display: none !important; }
+    .sport-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px; border-radius: 7px; text-decoration: none; color: var(--ink-2); transition: background 120ms ease, color 120ms ease; }
+    .sport-item span:first-child { display: flex; flex-direction: column; gap: 2px; }
+    .sport-item b { font: 600 13.5px/1.15 var(--ui); color: var(--ink); }
+    .sport-item small { font: 400 11.5px/1.15 var(--ui); color: var(--ink-3); }
+    .sport-item:hover, .sport-item.active { background: var(--sel); color: var(--ink); }
+    .sport-check { font: 600 12px/1 var(--ui); color: var(--brand-ink, var(--ink)); }
     .mast-nav { display: flex; align-items: stretch; gap: 2px; }
     .mast-tab {
       position: relative; display: flex; align-items: center; gap: 10px; padding: 0 15px;
@@ -428,7 +441,7 @@
     }
     @media (max-width: 960px) {
       .lock-read span { display: none; }
-      .lockup { margin-right: 24px; }
+      .sport-wrap { margin-right: 24px; }
     }
     @media (max-width: 760px) {
       :root { --gutter: 16px; }
@@ -438,6 +451,7 @@
       .mkt-island { padding: 0 14px 6px; border-radius: 8px; }
       .plate { border-radius: 8px; }
       .score-strip { padding: 0 14px; border-radius: 8px; }
+      .sport-wrap { margin-right: 0; }
       .lockup .wm { font-size: 22px; }
       .lock-read { gap: 8px; font-size: 12.5px; }
       .lock-read svg.ic { display: none; }
@@ -545,10 +559,17 @@
 
   <header class="mast">
     <div class="mast-in">
-      <a class="lockup" href="#" data-nav="market" aria-label="SC Lab BBL|16, Market">
-        <svg class="flask" viewBox="0 0 100 100" aria-hidden="true"><use href="#flask"/></svg>
-        <span class="wm">SC Lab</span><span class="ed">BBL|16</span>
-      </a>
+      <div class="sport-wrap" id="sportWrap">
+        <button type="button" class="lockup" id="sportBtn" aria-haspopup="menu" aria-expanded="false" aria-label="SC Lab BBL|16, switch sport">
+          <svg class="flask" viewBox="0 0 100 100" aria-hidden="true"><use href="#flask"/></svg>
+          <span class="wm">SC Lab</span><span class="ed">BBL|16</span>
+          <svg class="lockup-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.5L8 10l3.5-3.5"/></svg>
+        </button>
+        <div class="sport-menu" id="sportMenu" role="menu" hidden>
+          <a class="sport-item" role="menuitem" href="https://theebis.github.io/nba-supercoach-sync/"><span><b>NBA</b><small>2026–27 season</small></span></a>
+          <a class="sport-item active" role="menuitem" aria-current="page" href="#market" data-sport-current="bbl"><span><b>BBL|16</b><small>Big Bash League</small></span><span class="sport-check" aria-hidden="true">✓</span></a>
+        </div>
+      </div>
       <nav class="mast-nav" aria-label="Main">
         <button type="button" class="mast-tab active" data-nav="market"><svg class="ic" aria-hidden="true"><use href="#i-list-ordered"/></svg><span>Market</span><span class="cnt" id="cntAll">&ndash;</span></button>
         <button type="button" class="mast-tab" data-nav="schedule"><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"/></svg><span>Planner</span><span class="cnt" id="cntRounds">9R</span></button>
@@ -1227,6 +1248,30 @@
       }
     });
     document.addEventListener("scroll", () => { tipPop.style.display = "none"; }, true);
+
+    // sport switcher dropdown
+    const sportWrap = document.getElementById("sportWrap");
+    const sportBtn = document.getElementById("sportBtn");
+    const sportMenu = document.getElementById("sportMenu");
+    const setSportOpen = (open) => {
+      if (!sportWrap || !sportBtn || !sportMenu) return;
+      sportWrap.classList.toggle("open", open);
+      sportBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      sportMenu.hidden = !open;
+    };
+    if (sportBtn && sportMenu) {
+      sportBtn.addEventListener("click", (e) => { e.preventDefault(); setSportOpen(sportMenu.hidden); });
+      sportMenu.addEventListener("click", (e) => {
+        if (e.target.closest("[data-sport-current]")) {
+          e.preventDefault();
+          setSportOpen(false);
+          state.view = "all"; state.club = null;
+          setNav("market");
+        }
+      });
+      document.addEventListener("click", (e) => { if (!sportWrap.contains(e.target)) setSportOpen(false); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") setSportOpen(false); });
+    }
 
     // navigation
     // tabs and the lockup only: <body> also carries data-nav (for the Live horizon) and must not get this handler
