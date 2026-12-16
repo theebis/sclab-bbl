@@ -162,3 +162,18 @@ test("recent absences use prior appearances and skip known exclusions", () => {
   p.lastGames = 0;
   assert.equal(chance(),0.15);
 });
+
+test("three-round form uses previous scored games only and preserves a single-round forecast", () => {
+  const input = pool(), p = input.players[17];
+  input.data.rounds.push({round:4,team_games:{A:1,B:1}});
+  input.data.rounds[0].team_games.A = 2;
+  p.rounds = [{round:1,games:2,points:280,final:true},{round:2,games:1,points:500}];
+  const model = horizon => create({...input,round:2,horizon}).player(p.id);
+  assert.equal(model(3).points,240);
+  assert.equal(model(1).points,70);
+  assert.equal(model(3).rounds[0].growth,projectPrice({
+    price:p.price,points:80,games:1,formHistory:[p.rounds[0]]
+  })-p.price);
+  delete p.rounds[0].points;
+  assert.equal(model(3).points,210);
+});

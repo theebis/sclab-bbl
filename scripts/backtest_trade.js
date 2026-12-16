@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const pricing = require("../pricing_bbl.js");
 const {squadTotal} = require("../live_bbl.js");
 const {create} = require("../trade_engine.js");
-const {pools, actual, schedule, k, matches, players, player_games} = JSON.parse(fs.readFileSync(0, "utf8"));
+const {year=2025, pools, actual, schedule, k, matches, players, player_games} = JSON.parse(fs.readFileSync(0, "utf8"));
 const [, , stage, samples, duration] = process.argv;
 const horizon = +duration, count = Number(process.argv[5] || 1);
 const prior = process.argv[6] ? require(process.argv[6]) : null;
@@ -88,7 +88,7 @@ function settled(plan, byId, round) {
 function replay(round,index) {
   const pool = pools[round], byId = Object.fromEntries(pool.map(p => [p.id,p]));
   assert(pool.every(p => p.rounds.every(h => h.round<round)));
-  const {squad,bank} = sample(pool,round*100000+index+731);
+  const {squad,bank} = sample(pool,round*100000+index+Number(process.argv[7] ?? 731));
   const data = {rounds:schedule,status:{upcoming_round:round},rules:{salary_cap:cap},pricing:{K:k}};
   // Reproduce adding the top eligible old suggestion at each step of a plan.
   const legacy = {moves:[]};
@@ -145,8 +145,10 @@ function summary(rows) {
   return result;
 }
 
+// BBL|14 R9 has duplicate match records in the archive.
+const lastRound = year === 2024 ? 8 : 9;
 const rounds = Array.from({length:8},(_,i) => i+2)
-  .filter(r => r + horizon - 1 <= 9 && (stage === "all" ||
+  .filter(r => r + horizon - 1 <= lastRound && (stage === "all" ||
     (stage === "development" ? r + horizon - 1 <= 5 : r >= 6)));
 // Evaluate each player once per start round, independent of the sampled squads.
 function accuracy(factory) {
@@ -172,7 +174,7 @@ const rows = [];
 for (const round of rounds) {
   for (let i=0; i<Number(samples); i++) rows.push(replay(round,i));
 }
-console.log(JSON.stringify({season:"BBL|15",matches,players,player_games,k,stage,horizon,count,samplesPerRound:+samples,
+console.log(JSON.stringify({season:"BBL|"+(year-2010),matches,players,player_games,k,stage,horizon,count,samplesPerRound:+samples,
   nextRoundAccuracy:prior && {old:accuracy(prior.create),new:accuracy(create)},
   byRound:rounds.map(round => ({round,...summary(rows.filter(r => r.round===round))})),
   aggregate:summary(rows)},null,2));

@@ -215,7 +215,7 @@
     root.innerHTML = `<div class="bbl-page ta">
       <div class="page-title-row"><h1 class="h1">Trade Advisor</h1><span class="h1-cnt">${plans} plan${plans > 1 ? "s" : ""}</span>
         <button id="taHelp">ⓘ How it works</button></div>
-      <p hidden id="taGuide">Pick your first round, goal and number of new trades. Choose Sell first or Hot buys to focus on a player. Add a suggestion or choose Out and In yourself. Each plan checks your bank and position eligibility. The best 11 field scores count and the captain doubles. A fourth trade uses a boost. Changes apply only to SC Lab.</p>
+      <p hidden id="taGuide">Pick your first round, goal and number of new trades. Choose Sell first or Hot buys to focus on a player. Add a suggestion or choose Out and In yourself. Three-round plans give extra weight to scores this season. Each plan checks your bank and position eligibility. The best 11 field scores count and the captain doubles. A fourth trade uses a boost. Changes apply only to SC Lab.</p>
       <div>${group("view","Advisor view",[[0,"Advisor"],[1,"Schedule"]],Number(ui.schedule))}</div>
       ${ui.schedule ? `<p>Compare games by club. Choose a round to plan your trades.</p>${schedule()}` : `
         <p>The best trades for your squad ${horizon === 3 ? "over the next 3 rounds" : "for "+scope}, using SC Lab projections. Add the ones you like and your plan checks the total against your bank.</p>

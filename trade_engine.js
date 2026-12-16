@@ -39,7 +39,11 @@
       settled[f.round] = (settled[f.round] || 0) + 1;
     }
     const history = (p.rounds || []).filter(h => h.round < first.round && (h.final || h.games));
-    const ppg = +(p.proj?.ppg ?? p.projPpg ?? 0);
+    const base = +(p.proj?.ppg ?? p.projPpg ?? 0);
+    // Give current form extra weight without letting one big match dominate.
+    const form = history.filter(h => h.games > 0 && Number.isFinite(h.points));
+    const gamesPlayed = sum(form, "games");
+    const ppg = rounds.length === 3 && gamesPlayed ? (base * 12 + sum(form,"points")) / (12 + gamesPlayed) : base;
     const prob = selection(p, schedule, first.round, settled);
     let price = p.price;
     const rows = rounds.map(({round,team_games}) => {
@@ -59,7 +63,7 @@
       history.push({round,points:scored + pending*ppg,games});
       return {round,points,growth,games,out,price,probability,pending,scored};
     });
-    return {points:sum(rows,"points"),growth:sum(rows,"growth"),games:sum(rows,"games"),
+    return {ppg,points:sum(rows,"points"),growth:sum(rows,"growth"),games:sum(rows,"games"),
       out:rows[0].out,locked,rounds:rows};
   }
 
@@ -237,7 +241,7 @@
       const p = map[id];
       let seed = (id * 2654435761 + round*31) >>> 0;
       const random = () => (seed = (Math.imul(1664525,seed) + 1013904223) >>> 0) / 4294967296;
-      const mean = p.proj?.ppg ?? p.projPpg ?? 0;
+      const mean = model[id].ppg;
       const spread = p.proj?.ppg_hi - p.proj?.ppg_lo;
       const sd = spread > 0 ? spread/2.56 : mean*0.85;
       const sigma = Math.sqrt(Math.log1p((sd/Math.max(1,mean))**2));
