@@ -1,0 +1,130 @@
+/* The NBA Advisor's two priorities, suggestions ledger and 400px plan card. */
+.ta { --gold:#efb565; gap:14px; line-height:1.35; padding-bottom:32px }
+[data-theme=light] .ta { --gold:#915300 }
+.ta .page-title-row { flex-wrap:wrap; gap:8px 14px }
+.ta #taHelp { font-size:12px; border:1px solid var(--line-2); border-radius:20px; padding:3px 9px; color:var(--ink-2) }
+.ta > p { color:var(--ink-2); max-width:84ch; font-size:13px; line-height:1.42; text-wrap:pretty }
+.ta button:disabled { opacity:.45; cursor:default }
+.ta button:not(:disabled):hover,.ta details summary:hover { background-color:var(--hov); color:var(--ink) }
+.ta .seg-btn { padding:9px 13px; font-size:12.5px }
+.ta .ta-view,.ta .ta-count { border-radius:9px; padding:3px; background:var(--field); align-items:center; gap:2px }
+.ta .ta-view button,.ta .ta-count button { border:0; border-radius:6px }
+.ta .ta-count span { padding:0 6px; color:var(--ink-3); font-size:11px }
+.ta .ta-count button { min-width:32px; padding:8px 9px }
+.ta-controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center }
+.ta-controls select,.ta-focus { color:var(--ink-2); font-size:12px; background:var(--field); border:1px solid var(--line); padding:7px 10px; border-radius:7px }
+.ta-focus { color:var(--brand-ink) }
+.ta details summary,.ta-priorities section,.ta-sug,.ta-schedule { background:var(--surface) var(--panel-grain) repeat; border:1px solid var(--line); border-radius:10px; min-width:0; overflow:hidden }
+.ta details summary { list-style:none; padding:10px 16px; color:var(--ink-2); font-size:12px; cursor:pointer }
+.ta details summary::-webkit-details-marker { display:none }
+.ta details summary b { color:var(--ink); font-weight:600 }
+.ta details summary:after { content:""; float:right; width:7px; height:7px; border:solid var(--ink-2); border-width:0 1px 1px 0; transform:rotate(45deg); margin-top:2px }
+.ta details[open] summary:after { transform:rotate(225deg); margin-top:6px }
+.ta-priorities { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:10px }
+.ta h2 { font:400 20px/1.1 var(--serif); letter-spacing:-.02em; display:flex; justify-content:space-between; padding:16px 16px 10px; align-items:baseline }
+.ta small { display:block; font:400 11.5px/1.32 var(--ui); color:var(--ink-3) }
+.ta h2 small { font-size:12.5px; letter-spacing:0 }
+.ta-pri-row { width:100%; display:grid; grid-template-columns:30px minmax(0,1fr) auto; align-items:center; gap:10px; padding:8px 14px; border-top:1px solid var(--line); text-align:left; font-size:13px }
+.ta-pri-row.active { background:var(--sel) }
+.ta .bbl-avatar { width:30px; height:30px; flex-shrink:0; font-size:11px }
+.ta-pri-row b,.ta-reason b,.ta-pick b { font-size:10px; text-transform:uppercase; letter-spacing:.04em; margin-left:5px; font-weight:600 }
+.ta-pri-row small,.ta-detail,.ta-reason { color:var(--ink-2) }
+.ta-pri-row span:last-child,.ta-reason b { color:var(--ink-3); font-weight:400 }
+.ta-pri-row span:last-child { font-size:11.5px }
+.ta-grid { display:grid; grid-template-columns:minmax(0,1fr) 400px; gap:18px; align-items:start }
+.ta-list,.ta-plan,.ta-pair { background:var(--field); border:1px solid var(--line); border-radius:12px; min-width:0 }
+.ta-list { overflow:hidden }
+.ta-list-h,.ta-sug { display:grid; grid-template-columns:minmax(0,1fr) 96px 150px 120px; gap:14px; align-items:center; padding:0 16px }
+.ta-list-h { height:34px; font-size:11px; color:var(--ink-3) }
+.ta-list-h > span:nth-child(2) { text-align:right }
+.ta-sug { padding-top:12px; padding-bottom:12px }
+.ta-swaps,.ta-values,.ta-act,.ta-chance { display:flex; flex-direction:column; min-width:0; gap:8px }
+.ta-swap,.ta-names,.ta-faces { display:flex; align-items:center; gap:10px }
+.ta-names { gap:6px; font-weight:600; font-size:13.5px }
+.ta-names span { color:var(--ink-3) }
+.ta-name { text-align:left }
+.ta-name:hover,.ta-reason button,.ta-hold button { text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--line-2) }
+.ta-faces { gap:0 }
+.ta-faces > span + span { margin-left:-10px; box-shadow:0 0 0 2px var(--surface) }
+.ta-reason,.ta-detail { font-size:12px; line-height:1.5 }
+.ta-reason b { margin:0 }
+.ta-detail { grid-column:1/-1; padding:8px 10px; background:var(--hov); border-radius:8px }
+.ta-detail span { display:block }
+.ta-values,.ta-act { align-items:flex-end; gap:3px }
+.ta-values { font:400 17px/1.25 var(--num) }
+.ta-values span:last-child { font-size:13px }
+.ta-values small { display:inline }
+.ta-chance { color:var(--ink-3); font-size:11px; gap:3px }
+.ta-warm { color:var(--gold) }
+.ta-chance span,.ta-chance i { height:4px; display:block; border-radius:2px; background:var(--line); max-width:120px }
+.ta-chance i { background:currentColor }
+.ta-act button:first-child { height:32px; padding:0 13px; border-radius:8px; font-size:12px; font-weight:600; background:var(--sel); color:var(--brand-ink); border:1px solid color-mix(in srgb,var(--brand-ink) 45%,transparent) }
+.ta-act button:last-child { color:var(--ink-3); font-size:11.5px; padding:4px 6px }
+.ta-foot { padding:12px 16px; font-size:11.5px; line-height:1.5; color:var(--ink-3) }
+.ta .ta-hold { margin-bottom:10px; color:var(--gold); font-size:12.5px; line-height:1.5; padding:10px 12px; border-radius:10px; background:color-mix(in srgb,var(--gold) 7%,transparent); border:1px solid color-mix(in srgb,var(--gold) 30%,transparent) }
+.ta-plan { position:sticky; top:12px; border-color:color-mix(in srgb,var(--brand-ink) 35%,transparent); border-radius:10px; scroll-margin-top:80px }
+.ta-plan h2 { padding:14px 16px 10px; font-size:22px; align-items:center }
+.ta-plan h2 span { display:flex; gap:4px }
+.ta-plan h2 button { font:600 12px/1 var(--ui); height:26px; width:26px; border:1px solid var(--line); border-radius:7px; color:var(--ink-3) }
+.ta-plan h2 [aria-pressed=true] { background:var(--raise); color:var(--ink) }
+.ta-score { display:grid; grid-template-columns:1fr 1fr; border-block:1px solid var(--line) }
+.ta-score > div { padding:10px 16px; min-width:0; display:grid; gap:5px }
+.ta-score > div + div { border-left:1px solid var(--line) }
+.ta-score strong { font:400 26px/1.25 var(--num); letter-spacing:-.02em }
+.ta-slots { padding:10px 12px; display:grid; gap:6px }
+.ta-pair { display:grid; grid-template-columns:minmax(0,1fr) 26px; gap:4px 6px; padding:6px }
+.ta-pair [data-remove] { grid-column:2; grid-row:1/3; color:var(--ink-3) }
+.ta-own,.ta-pick { border:1px dashed var(--line-2); border-radius:9px; min-height:38px; color:var(--ink-2); font-size:12.5px }
+.ta-pick,#taMatches button { display:flex; align-items:center; gap:8px; text-align:left; padding:4px 6px; justify-content:center }
+.ta-pick:not(.empty) { border-style:solid; color:var(--ink) }
+.ta-pick:not(.empty) b { margin:0 }
+.ta-pick span:last-child,#taMatches button > span:last-child { margin-left:auto; text-align:right; flex-shrink:0 }
+.ta-money,.ta-after,.ta-plan footer,.ta-compare > div { display:flex; align-items:center; flex-wrap:wrap; gap:8px 10px; justify-content:space-between }
+.ta-money { padding:10px 16px 6px; border-top:1px solid var(--line); font-size:12px; color:var(--ink-2) }
+.ta-money input,.ta dialog input { background:var(--field); border:1px solid var(--line); padding:0 4px; border-radius:7px; color:var(--ink); width:38px; text-align:center; height:30px; appearance:textfield }
+.ta-money input::-webkit-inner-spin-button { appearance:none }
+.ta-money #bank { width:74px; text-align:right }
+.ta-after,.ta-message { padding:0 16px 10px; font-size:11.5px; color:var(--ink-3) }
+.ta-after b { color:var(--ink); font-weight:600 }
+.ta-plan footer,.ta-compare { padding:10px 12px; border-top:1px solid var(--line) }
+.ta-plan footer button { display:block; height:40px; color:var(--ink-2); padding:0 11px; border-radius:8px; background:var(--hov); font-size:13px }
+.ta-plan #applyPlan { flex:1; font-weight:600; border:1px solid var(--line-2) }
+.ta-plan #applyPlan:not(:disabled) { color:var(--up); border-color:var(--up); background:var(--sel) }
+.ta-compare button { font-size:12px; padding:6px }
+.ta dialog { max-width:min(460px,94vw); width:100%; margin:auto; border:1px solid var(--line-2); border-radius:12px; background:var(--surface); color:var(--ink); padding:14px }
+.ta dialog::backdrop { background:var(--scrim) }
+.ta dialog > div:first-child { display:flex; justify-content:space-between; align-items:center }
+.ta dialog h2 { padding:6px 0 }
+.ta dialog [data-close] { width:36px; height:36px; font-size:22px }
+.ta dialog input { width:100%; text-align:left; margin:8px 0; padding:0 10px; height:38px }
+#taMatches { overflow-y:auto; max-height:55vh }
+#taMatches button { width:100%; border-bottom:1px solid var(--line); padding:8px }
+.ta-schedule { overflow:auto }
+.ta-schedule table { width:100%; border-collapse:collapse; text-align:center }
+.ta-schedule td,.ta-schedule th { padding:10px; border-bottom:1px solid var(--line) }
+.ta-schedule button { min-width:70px; padding:6px }
+@media(max-width:1260px) {
+  .ta-list-h,.ta-sug { grid-template-columns:minmax(0,1fr) 70px 92px 72px; gap:8px; padding-inline:10px }
+  .ta-pri-row > span:last-child { display:none }
+  .ta-pri-row { grid-template-columns:30px minmax(0,1fr) }
+}
+@media(max-width:1000px) {
+  .ta-grid,.ta-priorities { grid-template-columns:minmax(0,1fr) }
+  .ta-plan { position:static }
+  .ta h2 small { display:none }
+}
+@media(max-width:640px) {
+  .ta { gap:12px }
+  .ta .page-title-row { gap:8px }
+  .ta .h1 { font-size:24px }
+  .ta #taHelp { font-size:11px; padding-inline:5px }
+  .ta-list-h { display:none }
+  .ta-sug { grid-template-columns:1fr 1.3fr auto; padding:12px; gap:10px }
+  .ta-swaps { grid-column:1/-1 }
+  .ta-values { align-items:flex-start }
+  .ta-chance::before { content:"Chance it helps" }
+  .ta .seg-btn { font-size:12px; padding-inline:10px }
+  .ta-pri-row { padding:9px 10px }
+  .ta-plan footer button { padding-inline:7px; font-size:12px }
+  .ta-pick .bbl-avatar { display:none }
+}

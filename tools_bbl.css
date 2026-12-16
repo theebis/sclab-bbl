@@ -5,9 +5,7 @@
 }
 .tool-bar input[type=number] { width:112px }
 .tool-bar label { cursor:pointer }
-.round-switch, #toolsRoot .tool-bar { margin:10px 0 14px }
-.round-switch > span { margin-left:6px }
-.round-switch label { margin-left:auto }
+#toolsRoot .tool-bar { margin:10px 0 14px }
 .tool-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; margin-top:14px }
 .tool-panel { padding:18px; min-width:0; border-radius:10px; border:1px solid var(--line); background:var(--surface) var(--panel-grain); font:400 14px/1.5 var(--ui) }
 .tool-panel h2 { font:400 22px/1.25 var(--serif); display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; overflow-wrap:anywhere }
@@ -28,7 +26,8 @@
 .game-progress i.in { background:var(--down) }
 #squadViewRoot .sq-card:has(.game-progress) .sq-card-actions { opacity:1; margin-top:auto; flex-wrap:wrap; gap:5px }
 #squadViewRoot .sq-card:hover .sq-card-actions { opacity:1 }
-@media(max-width:1180px) {
+@media(max-width:1340px) {
+  .mast-tab .cnt { display:none }
   .mast-tab { padding:0 8px; gap:5px }
   .sport-wrap { margin-right:14px }
 }
@@ -42,8 +41,6 @@
 }
 @media(max-width:760px) {
   .mob-tab { font-size:clamp(9px,2.7vw,11.5px); white-space:nowrap }
-  .round-switch > span { order:3; flex-basis:100%; margin:0 }
-  .round-switch label { margin-left:0 }
   .tool-panel { padding:12px }
   .tool-panel .score-strip { grid-template-columns:repeat(3,minmax(0,1fr)); padding:0 }
   .tool-panel .score-strip .s { display:none }
@@ -81,4 +78,159 @@
 .slv-table.simple .slv-summary small { color:var(--ink-2) }
 @media(max-width:760px) {
   #squadViewRoot .game-progress { order:3; width:100%; justify-content:flex-start }
+}
+
+.bbl-avatar { display:inline-grid; position:relative; place-items:center; width:36px; height:36px; flex:none; border:1px solid var(--line-2); border-radius:50%; overflow:hidden; background:var(--deep); color:var(--ink-2); font:500 12px/1 var(--ui) }
+.bbl-avatar img { position:absolute; inset:0; width:100%; height:100%; background:var(--deep); object-fit:contain }
+.bbl-avatar img:not(.loaded) { opacity:0 }
+.bbl-avatar .club { padding:3px }
+.bbl-avatar .player { object-fit:cover; object-position:top }
+
+.mode-pick { display:inline-flex; align-items:stretch; background:var(--field); border:1px solid var(--line); width:max-content; max-width:100% }
+.mode-pick button { font:500 12.5px/1 var(--ui); padding:7px 11px; white-space:nowrap; color:var(--ink-2) }
+.mode-pick button + button { border-left:1px solid var(--line) }
+.mode-pick button:hover { background:var(--hov) }
+.mode-pick button[aria-pressed=true] { background:var(--raise); color:var(--ink); font-weight:600 }
+.mode-pick button:disabled { opacity:.45; cursor:default }
+#liveViewRoot .slv-roster .slv-row { grid-template-columns:18px minmax(0,1fr) auto; gap:5px; align-items:center }
+.slv-expand { align-self:stretch; font:400 21px/1 var(--ui); color:var(--ink-3) }
+.slv-expand:hover { color:var(--ink) }
+.slv-expand[aria-expanded=true] { transform:rotate(90deg) }
+#liveViewRoot .slv-roster[data-density=full] .slv-row { grid-template-columns:minmax(0,1fr) auto }
+.slv-roster[data-density=full] .slv-expand,.slv-roster .expanded .slv-brief,
+.slv-roster[data-density=scores] .slv-brief { display:none }
+#liveViewRoot .slv-roster .slv-row:not(.expanded) :is(.slv-sub,.slv-math) { display:none }
+.slv-brief { color:var(--ink-2); margin-top:3px; font:400 12px/1.2 var(--ui); white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+#liveViewRoot .slv-roster .slv-row:not(.expanded) { padding:6px 4px }
+#liveViewRoot .slv-roster .slv-row:not(.expanded) .slv-pts { display:flex; gap:8px; align-items:center }
+#liveViewRoot .slv-roster .slv-row:not(.expanded) .big { font-size:18px }
+#liveViewRoot .slv-roster .slv-row:not(.expanded) .hd { margin:0; font-size:13px; min-width:38px }
+
+#liveViewRoot .slv-roster .slv-cap { white-space:nowrap }
+#liveViewRoot .slv-roster .slv-card-head { align-items:center; flex-wrap:wrap; gap:6px }
+#liveViewRoot .slv-roster .mode-pick button { padding:7px 8px; font-size:12px }
+#liveViewRoot .slv-roster .slv-row.dropped:not(.expanded) .slv-name .n { text-decoration:line-through }
+@media(max-width:480px) {
+  #liveViewRoot .slv-roster .slv-name .t-badge { display:none }
+  #liveViewRoot .slv-roster .slv-name { gap:4px }
+  #liveViewRoot .slv-roster .slv-row:not(.expanded) .slv-pts { gap:5px }
+}
+
+/* Match the NBA court's hierarchy, with room for cricket's five-player lines. */
+#squadViewRoot .bbl-page { gap:10px }
+#squadViewRoot .hero-bar { align-items:center; padding:0 }
+#sqHow { border:1px solid var(--line-2); font:500 12px/1 var(--ui); padding:5px 9px; border-radius:14px; color:var(--ink-2) }
+.sq-hero { display:flex; gap:20px; align-items:center; padding:12px 20px; background:var(--surface) var(--panel-grain); border:1px solid var(--line); border-radius:10px; box-shadow:var(--island-shadow) }
+.sq-score,.sq-stat { display:flex; flex-direction:column; align-items:flex-start; gap:7px; min-width:0; color:var(--ink-3); font:500 12.5px/1.1 var(--ui) }
+.sq-score { width:196px; flex:none }
+.sq-score .mode-pick { margin-bottom:7px }
+#currentSquad i { display:inline-block; width:6px; height:6px; background:var(--down); border-radius:50%; margin-right:6px; vertical-align:2px }
+.sq-score strong,.sq-stat strong { font:400 38px/1 var(--num); letter-spacing:-.03em; color:var(--ink) }
+.sq-score small,.sq-stat small { color:var(--ink-3); font:400 14px/1 var(--ui); margin-left:5px }
+.sq-score svg { width:12px; height:12px }
+.sq-stats { display:grid; grid-template-columns:1.23fr 1fr 1fr 1fr 1fr; flex:1; min-width:0 }
+.sq-stat { border-left:1px solid var(--line); padding:0 14px; gap:8px }
+.sq-stat strong { font-size:28px; max-width:100%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+.sq-stat span { font-weight:400 }
+.sq-stat b { font-weight:500 }
+.sq-stat > span:last-child { min-height:14px; font-size:12px }
+.sq-stat:has(.sq-meter) > span:last-child { width:100% }
+.sq-meter { display:block; height:4px; background:var(--line-2); width:75%; margin-top:5px; border-radius:2px }
+.sq-meter i { display:block; height:100%; background:var(--down); border-radius:2px }
+.sq-hero-actions { display:flex; gap:8px; align-items:center; color:var(--ink-2); font-size:13px }
+.sq-hero-actions .btn { border-radius:8px; font-weight:500; background:var(--hov) }
+.sq-hero-actions .btn:disabled { opacity:.55; cursor:default }
+.sq-hero-actions .btn.optimal { background:color-mix(in srgb,var(--up) 6%,transparent); color:var(--up); border-color:color-mix(in srgb,var(--up) 42%,transparent); opacity:1; padding:10px 16px }
+#squadViewRoot .sq-layout { grid-template-columns:minmax(0,2.4fr) minmax(338px,1fr) }
+#squadViewRoot .sq-field,#squadViewRoot .sq-panel { padding:14px 16px 16px }
+.sq-heading { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:6px; border-bottom:1px solid var(--line); padding:0 4px 9px; margin-bottom:10px; font:400 20px/1.1 var(--serif); letter-spacing:-.02em }
+.sq-heading span { font:400 12.5px/1.3 var(--ui); color:var(--ink-3); letter-spacing:0 }
+#squadViewRoot .sq-card { min-height:88px; border-radius:6px; gap:4px; padding:8px 12px 6px }
+#squadViewRoot .sq-card.is-cap:not(.selected) { background:var(--field); border-color:var(--line) }
+#squadViewRoot .sq-card.is-cap .sq-proj,.sq-double { color:#e8b65a }
+#squadViewRoot .sq-card-top { align-items:center; gap:10px }
+#squadViewRoot .sq-proj { font-size:22px }
+#squadViewRoot .sq-card-actions { margin-top:auto; padding-top:4px; gap:3px; flex-wrap:nowrap; min-height:26px; opacity:1 }
+#squadViewRoot .sq-mini-btn span { display:none }
+#squadViewRoot .sq-card-actions .game-progress { margin-left:auto; margin-right:0; font-size:12px; white-space:nowrap }
+#squadViewRoot .sq-card-actions .sq-double { font:400 11px/1 var(--num); white-space:nowrap }
+#squadViewRoot .sq-line + .sq-line { margin-top:9px; padding-top:9px }
+#squadViewRoot .sq-line-head { margin-bottom:7px }
+#squadViewRoot .sq-line-title { font-size:17px }
+#squadViewRoot .sq-meta { gap:9px; flex-wrap:wrap; overflow:visible; line-height:1.15 }
+#squadViewRoot .sq-drop { font:500 10.5px/1.2 var(--ui); text-transform:uppercase; letter-spacing:.045em }
+#squadViewRoot .sq-name { color:var(--ink); font-size:14px; font-weight:600; text-align:left }
+#squadViewRoot .sq-card.is-drop .sq-name { color:var(--ink-2) }
+#squadViewRoot .sq-side { min-width:0; gap:14px }
+#squadViewRoot .sq-bench { gap:10px }
+.sq-briefing h2,.sq-dialog h2,.sq-loop summary { font:400 22px/1.25 var(--serif); letter-spacing:-.025em }
+.sq-loop summary { cursor:pointer; font-size:17px }
+.sq-loop .sq-line-head { display:none }
+.sq-briefing p,.sq-dialog p { font:400 13px/1.45 var(--ui); color:var(--ink-2); margin:5px 0 12px }
+.sq-briefing > div { max-height:380px; overflow:auto }
+.sq-briefing button { display:grid; grid-template-columns:auto 1fr auto; gap:10px; width:100%; align-items:start; border-top:1px solid var(--line); padding:12px 0; font:400 12.5px/1.35 var(--ui); text-align:left; color:var(--ink-2) }
+.sq-briefing button:hover { background:var(--hov) }
+.sq-briefing b,.sq-briefing small { display:block }
+.sq-briefing b { font-size:14px; color:var(--ink); font-weight:600 }
+.sq-briefing small { font-size:12px; color:var(--ink-3); margin-top:3px }
+.sq-dialog { width:min(440px,92vw); margin:auto; max-height:82vh; color:var(--ink); background:var(--surface); border:1px solid var(--line-2); border-radius:12px; padding:22px }
+.sq-dialog::backdrop { background:var(--scrim) }
+.sq-dialog form { float:right }
+.sq-dialog h3,.sq-dialog .btn { margin:8px 0 }
+.sq-dialog p { margin-top:16px }
+@media(hover:hover) and (min-width:761px) {
+  #squadViewRoot .sq-card:not(:hover,:focus-within,.selected) :is(.sq-badges,.sq-rm-btn) { opacity:0 }
+  #squadViewRoot .sq-rm-btn { order:-1 }
+  #squadViewRoot .sq-double { margin-left:4px }
+}
+@media(max-width:1390px) {
+  .sq-hero { gap:12px; padding:12px 14px }
+  .sq-score { width:150px }
+  .sq-stat { padding:0 9px }
+  .sq-stat strong { font-size:24px }
+  .sq-hero-actions { display:grid; grid-template-columns:auto auto }
+  #sqOptimiseBtn { grid-column:1 / -1 }
+}
+@media(max-width:1170px) {
+  .sq-stats { grid-template-columns:repeat(3,1fr); row-gap:14px }
+  .sq-stat { gap:4px }
+  .sq-stat strong { font-size:22px }
+  .sq-stat:first-child { grid-column:span 2 }
+}
+@media(max-width:1060px) {
+  #squadViewRoot .sq-layout { grid-template-columns:minmax(0,1fr) }
+  #squadViewRoot .sq-bench { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:760px) {
+  .sq-hero { display:grid; grid-template-columns:1fr 1fr; gap:13px }
+  .sq-stat { border:0; padding:0 }
+  .sq-score { width:auto; grid-column:1/-1; display:grid; grid-template-columns:1fr auto; gap:6px; align-items:center }
+  .sq-score .mode-pick { grid-row:1/3; grid-column:2; margin:0 }
+  .sq-score strong { font-size:28px }
+  .sq-stats { grid-column:1/-1; grid-template-columns:1fr 1fr; gap:12px 8px; border-block:1px solid var(--line); padding:12px 0 }
+  .sq-stat:first-child { grid-column:auto }
+  .sq-stat:nth-child(4) { display:none }
+  .sq-hero-actions { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:6px }
+  #squadViewRoot .sq-hero-actions .btn { padding:8px; font-size:12px }
+  #squadViewRoot .hero-bar { gap:12px }
+  #squadViewRoot .controls { gap:5px }
+  #squadViewRoot .controls .btn { padding:7px; gap:4px }
+  #squadViewRoot .controls .btn svg { display:none }
+  #squadViewRoot .sq-card-top { display:grid; grid-template-columns:auto minmax(0,1fr); gap:8px }
+  #squadViewRoot .sq-card-right { grid-column:1/-1; display:flex; gap:6px; flex-wrap:wrap }
+  #squadViewRoot .sq-card { padding:9px }
+  #squadViewRoot .sq-card-actions { flex-wrap:wrap }
+  #squadViewRoot .sq-card-actions .game-progress { width:auto; margin:2px 0 }
+  #squadViewRoot .sq-meta { gap:4px; font-size:11px }
+  #squadViewRoot .sq-name { font-size:13px; white-space:normal }
+  #squadViewRoot .sq-heading { font-size:18px }
+}
+@media(max-width:550px) {
+  #squadViewRoot .sq-grid.cols-5,#squadViewRoot .sq-bench { grid-template-columns:minmax(0,1fr) }
+  #squadViewRoot .sq-field,#squadViewRoot .sq-panel { padding:12px 8px }
+  #squadViewRoot .sq-card-top { grid-template-columns:auto 1fr auto }
+  #squadViewRoot .sq-card-right { grid-column:auto; display:block; text-align:right }
+  #squadViewRoot .sq-card-actions .game-progress { margin-left:auto }
+  #squadViewRoot .sq-card-actions .sq-double { display:none }
+  #squadViewRoot .bbl-avatar { width:30px; height:30px }
 }

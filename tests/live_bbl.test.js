@@ -128,3 +128,14 @@ test("live and forecast share the captain multiplier, VC takes over only after a
   assert.equal(L.totals(info,rows,2).now.total,180);
   assert.equal(L.totals(info,rows,2).finish.total,323);
 });
+
+test("compact summaries combine a double round in plain English and keep drop status", () => {
+  const line = (runs, balls, wickets) => ({pl:{line:{runs,balls,wickets}}});
+  const row = {bits:[line(5,3,1)],played:true,left:1};
+  assert.equal(L.summaryLine(row,false),"5 runs off 3 balls · 1 wicket · 1 to play");
+  row.bits.push(line(22,13,2));
+  row.left = 0;
+  row.done = true;
+  assert.equal(L.summaryLine(row,true),"Not counted · 27 runs off 16 balls · 3 wickets");
+  assert.equal(L.summaryLine({bits:[]},false),"Bye");
+});

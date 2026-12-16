@@ -20,7 +20,18 @@
   const tone = n => n > 0 ? "up" : n < 0 ? "down" : "";
   const metric = (name, value, note, cls = "") => `<div><span class="k">${name}</span><span class="v ${cls}">${value}</span><span class="s">${note}</span></div>`;
 
+  function avatar(p) {
+    const {esc, teamLogo} = app();
+    const id = window.SCLabLive.athleteId(p.id);
+    const logo = teamLogo(p.team);
+    const initials = p.name.split(" ").map(word => word[0]).slice(0,2).join("");
+    const photo = id ? "https://a.espncdn.com/i/headshots/cricket/players/full/" + id + ".png" : "";
+    const img = (url,cls) => url ? `<img class="${cls}" alt="" src="${esc(url)}" loading="lazy" onload="this.classList.add('loaded')" onerror="this.remove()">` : "";
+    return `<span class="bbl-avatar" aria-hidden="true">${esc(initials)}${img(logo,"club")}${img(photo,"player")}</span>`;
+  }
+
   let frozenRound = null;
+  function showCurrent() { frozenRound = null; }
   const selected = () => frozenRound && read("snapshots", {})[frozenRound];
   function capture() {
     const { data, state, getSquadPlayers } = app();
@@ -73,28 +84,67 @@
       squad:{ids, slots:assigned, captainId, vcId, emergencies}};
     if (save("snapshots", snapshots)) frozenRound = r;
   }
-  function switcher(frozen) {
-    const list = Object.keys(read("snapshots", {})).reverse();
-    const live = app().data.status.live_round || app().data.status.is_lockout;
-    return `<div class="tool-bar round-switch">
-      <button class="btn sm ${!frozen ? "accent" : ""}" id="currentSquad">${live ? "Live" : "Projected"} · R${round()}</button>
-      ${list.length ? `<button class="btn sm ${frozen ? "accent" : ""}" id="frozenSquad">Frozen · R${frozen?.round || list[0]}</button>` : ""}
-      ${frozen && list.length > 1 ? `<select aria-label="Frozen round" id="snapshotRound">${list.map(r => `<option value="${r}" ${+r === frozen.round ? "selected" : ""}>Round ${r}</option>`).join("")}</select>` : ""}
-      <span>${frozen ? app().esc(frozen.source) + " · Read only" : live ? "Points so far → projected finish · Best 11 count" : "Projections update until the first lockout"}</span>
-      <label class="btn sm">Load frozen copy<input type="file" hidden accept=".json" id="snapshotFile"></label>
-      </div>`;
+  // Keep editable history separate from the immutable projection for each round.
+  let previous;
+  function remember() {
+    const next = JSON.stringify(app().state.squad);
+    if (previous && previous !== next) {
+      const history = read("undo_" + round(),[]);
+      history.unshift({at:Date.now(), squad:JSON.parse(previous)});
+      save("undo_" + round(),history.slice(0,15));
+    }
+    previous = next;
   }
+  function switcher(frozen) {
+    const {data} = app();
+    const active = !!(data.status.live_round || data.status.is_lockout);
+    const hasCopy = !!read("snapshots",{})[round()];
+    return `<div class="mode-pick" role="group" aria-label="Squad scores">
+      <button id="frozenSquad" aria-pressed="${!!frozen || !active}" ${!hasCopy && active ? "disabled" : ""}>Projected</button>
+      <button id="currentSquad" aria-pressed="${!frozen && active}" ${!active && !frozen ? "disabled" : ""}><i></i>${!active && frozen ? "Current" : "Live"}</button>
+    </div>`;
+  }
+
+  function historyPanel(frozen) {
+    const history = read("undo_" + round(),[]);
+    const {esc} = app();
+    const snapshots = read("snapshots",{});
+    return `<dialog class="sq-dialog" id="squadHistory"><form method="dialog"><button class="btn sm">Close</button></form>
+      <h2>Squad history</h2><p>Projections are read only. Loading a saved projection leaves the current team unchanged.</p>
+      ${Object.values(snapshots).reverse().map(s => `<button class="tool-row" data-snapshot="${s.round}"><span>Round ${s.round}<small>${esc(s.source)}</small></span><span>${projected(s.squad, restorePlayers(s))} pts</span></button>`).join("")}
+      <label class="btn sm">Load frozen copy<input type="file" hidden accept=".json" id="snapshotFile"></label>
+      ${history.length && !frozen ? `<h3>Recent edits</h3>${history.map((h,i) => `<button class="tool-row" data-restore="${i}"><span>${Object.keys(h.squad.ids).length} players · ${new Date(h.at).toLocaleString("en-AU")}</span>Restore</button>`).join("")}` : ""}
+      ${!frozen ? '<button class="btn danger sm" id="sqClearBtn">Clear squad</button>' : ""}
+      </dialog>`;
+  }
+
   function bindSwitcher(root, redraw) {
-    root.querySelector("#currentSquad").onclick = () => { frozenRound = null; redraw(); };
-    const button = root.querySelector("#frozenSquad"), select = root.querySelector("#snapshotRound");
-    if (button) button.onclick = () => { frozenRound ||= +Object.keys(read("snapshots", {})).pop(); redraw(); };
-    if (select) select.onchange = () => { frozenRound = +select.value; redraw(); };
-    root.querySelector("#snapshotFile").onchange = async e => {
+    const find = id => root.querySelector("#" + id);
+    find("currentSquad").onclick = () => { showCurrent(); redraw(); };
+    find("frozenSquad").onclick = () => {
+      frozenRound = app().data.status.live_round || app().data.status.is_lockout ? round() : null;
+      redraw();
+    };
+    find("sqHistory").onclick = () => find("squadHistory").showModal();
+    find("sqHow").onclick = () => find("sqGuide").showModal();
+    root.querySelectorAll("[data-snapshot]").forEach(b => b.onclick = () => { frozenRound = +b.dataset.snapshot; redraw(); });
+    const undo = i => {
+      const name = "undo_" + round(), history = read(name,[]);
+      if (!history[i]) return;
+      app().state.squad = history[i].squad;
+      window.BBLAdvisor.restore(history.slice(0,i+1));
+      previous = null;
+      save(name,history.slice(i+1));
+      app().saveState();
+      app().renderAll();
+    };
+    if (find("sqUndo")) find("sqUndo").onclick = () => undo(0);
+    root.querySelectorAll("[data-restore]").forEach(b => b.onclick = () => undo(+b.dataset.restore));
+    find("snapshotFile").onchange = async e => {
       try { importSnapshot(JSON.parse(await e.target.files[0].text())); redraw(); }
       catch { app().showToast("Choose a valid frozen squad from this BBL season."); }
     };
   }
-
   function score(squad, rows = SCLabLive.roundRows(app().data, app().getAllPlayers())) {
     const info = {...squad, field:field(squad)};
     return {rows, info, ...SCLabLive.totals(info, rows)};
@@ -102,9 +152,9 @@
   const factor = (total, id) => total.doubler === id ? 2 : 1;
   function card(live, id) {
     const row = live.rows[id], x = factor(live.now,id);
-    return `<div class="sq-proj">${row.pts*x}</div>
+    return `<div class="sq-proj" title="${x === 2 ? row.pts + ' × 2' : 'Points so far'}">${row.pts*x}</div>
       <div class="forecast ${tone(row.heading-row.proj)}">→ ${row.heading*x}</div>
-      ${x === 2 ? `<small>${row.pts} × 2</small>` : ""}`;
+      `;
   }
   function progress(row) {
     const dots = row.bits.map(b => `<i class="${b.st}"></i>`).join("");
@@ -116,18 +166,60 @@
     const snap = read("snapshots", {})[round()];
     return snap ? projected(snap.squad, restorePlayers(snap)) : null;
   }
-  function strip(live, bank, players) {
-    const {now,finish,info,rows} = live;
-    const games = info.field.flatMap(id => rows[id].bits);
-    const cash = players.reduce((sum,p) => sum + (rows[p.id].dPrice ?? 0), 0);
-    const baseline = frozenTotal() ?? live.before.total;
-    const diff = finish.total - baseline;
-    return `<div class="score-strip">
-      ${metric("Round " + round() + " so far", now.total, games.filter(b => b.st === "post").length + " of " + games.length + " field games complete")}
-      ${metric("Projected finish", finish.total, signed(diff) + " vs " + baseline + " frozen", tone(diff))}
-      ${metric("Projected cash",app().fmtCash(cash),"Across the whole squad",tone(cash))}
-      ${metric("Cap left",app().fmtPrice(bank),players.length + " of 17 picked",bank < 0 ? "down" : "")}
-    </div>`;
+  function strip({live, frozen, players, squad, bank, projTotal, projCash, droppedId, optimal}) {
+    const {fmtCash,fmtPrice,esc,ic} = app();
+    const ids = field(squad), snap = read("snapshots",{})[round()];
+    const value = players.reduce((n,p) => n+p.price,0);
+    const cash = live ? players.reduce((n,p) => n + (live.rows[p.id].dPrice ?? 0),0) : projCash;
+    const preCash = snap ? snap.players.reduce((n,p) => n+p.projChange,0) : projCash;
+    const baseline = frozenTotal() ?? Math.round(projTotal);
+    const diff = live ? live.finish.total - baseline : 0;
+    const games = live ? ids.flatMap(id => live.rows[id].bits) : [];
+    const done = games.filter(b => b.st === "post" && !b.waiting).length;
+    const playing = live ? ids.filter(id => live.rows[id].liveNow).length : 0;
+    const captain = players.find(p => p.id === squad.captainId);
+    const drop = players.find(p => p.id === droppedId);
+    const slot = (name,v,note) => `<div class="sq-stat"><span>${name}</span><strong>${v}</strong><span>${note}</span></div>`;
+    const change = (d,v,format) => `<b class="${tone(d)}">${format(d)}</b> vs ${v} proj`;
+    return `<section class="sq-hero">
+      <div class="sq-score">${switcher(frozen)}
+        <span title="${frozen ? esc(frozen.source) : ""}">Round ${frozen?.round ?? round()} ${live ? "so far" : "projected"} ${frozen ? ic("lock") : ""}</span>
+        <strong>${live ? live.now.total : Math.round(projTotal)}<small>pts</small></strong>
+      </div>
+      <div class="sq-stats">
+      ${slot(live ? "Cash gen, heading for" : "Projected cash gen",fmtCash(cash),live ? change(cash-preCash,fmtCash(preCash),fmtCash) : "Value after " + fmtPrice(value+cash))}
+      ${live ? slot("Heading for",live.finish.total,change(diff,baseline,signed)) :
+        slot("Captain",captain ? esc(captain.last_name) : "–",captain ? Math.round(captain.projRound) + " × 2 = " + Math.round(captain.projRound*2) : "Pick a captain")}
+      ${live ? slot("Starter games",done + "<small>/" + games.length + "</small>",`<span class="sq-meter"><i style="width:${100*done/(games.length||1)}%"></i></span>`) :
+        slot("Starter games",players.filter(p => ids.includes(p.id)).reduce((n,p)=>n+p.nextGames,0),"across your field")}
+      ${live ? slot("Playing now",playing,playing ? "of your starters" : "none right now") :
+        slot("Not counted",drop ? esc(drop.last_name) : "–",drop ? "lowest starter · " + Math.round(drop.projRound) : "best 11 count")}
+      ${slot("Team Value",fmtPrice(value),players.length + "/17 · " + fmtPrice(bank) + " left")}
+      </div>
+      <div class="sq-hero-actions">
+      ${frozen ? '<span>Read only</span>' : `<button class="btn sm ${optimal ? "optimal" : "accent"}" id="sqOptimiseBtn" ${optimal || !players.length ? "disabled" : ""}>${optimal ? "✓ Lineup is optimal" : "Optimise field"}</button>
+        <button class="btn sm" id="sqUndo" ${read("undo_" + round(),[]).length ? "" : "disabled"}>↶ Undo</button>`}
+      <button class="btn sm" id="sqHistory">History</button></div>
+    </section>`;
+  }
+
+  function briefing(players, live, r) {
+    const {esc,fmtCash,fmtPrice} = app();
+    const alerts = players.map(p => {
+      const row = live?.rows[p.id], cash = row ? row.dPrice ?? 0 : p.projChange;
+      const pts = row ? row.heading : Math.round(p.projRound);
+      const unavailable = p.avail?.out_rounds?.includes(r);
+      const note = unavailable ? p.avail.note : !p.nextGames ? "Bye this round" :
+        cash ? `Projected to ${cash > 0 ? "rise" : "drop"}. Needs ${p.beRound ?? "–"} pts to hold price, ${live ? "heading for" : "projected"} ${pts}.` :
+        row?.done ? "Round complete. Price holding." : `Price holding at ${pts} projected points.`;
+      return {p,cash,note,priority:unavailable || !p.nextGames ? Infinity : Math.abs(cash)};
+    }).sort((a,b) => b.priority-a.priority);
+    return `<section class="sq-panel sq-briefing"><h2>Round ${r} briefing</h2>
+      <p>What matters for your team. Click a player for details.</p>
+      <div>${alerts.map(({p,cash,note}) => `<button data-sq-inspect="${p.id}">${avatar(p)}
+        <span><b>${esc(p.name)}</b><span>${esc(note)}</span><small>${esc(p.team)} ${fmtPrice(p.price)} BE ${p.beRound ?? "–"}</small></span>
+        <span class="${tone(cash)}">${fmtCash(cash)}</span></button>`).join("")}</div>
+      </section>`;
   }
   function projected(squad, players) {
     const map = Object.fromEntries(players.map(p => [p.id,p.projRound]));
@@ -269,120 +361,13 @@
     root().querySelectorAll("[data-inspect]").forEach(b => b.onclick = () => app().openInspector(+b.dataset.inspect));
   }
 
-  let planIndex = 0, target = null, goal = "balanced", outgoing = 0, search = "";
-  const locked = p => !!p.locked || Date.parse(p.nextLock) <= Date.now();
-  function trades() {
-    const {data,state,esc,fmtPrice,fmtCash,getSquadPlayers,getAllPlayers} = app();
-    const players = getSquadPlayers(), map = byId();
-    const rounds = data.rounds.filter(r => r.round >= round());
-    const r = rounds.find(x => x.round === target) || rounds[+!!data.status.live_round] || rounds[0];
-    target = r.round;
-    const future = target > round();
-    const cap = data.rules.salary_cap - players.reduce((sum,p) => sum+p.price,0);
-    const storage = "plans_" + round() + "_" + target;
-    const setup = read(storage,{bank:null,plans:[[],[],[]]});
-    const bank = setup.bank ?? cap;
-    const plan = setup.plans[planIndex];
-    const applied = setup.applied || 0;
-    const limit = Math.max(0,(data.rules.trades_per_round || 3) - applied);
-    const games = p => r.team_games[p.team] || 0;
-    const out = p => p.avail?.out_rounds?.includes(target);
-    const points = p => out(p) ? 0 : Math.round(future ? games(p)*p.projPpg : p.projRound);
-    const value = p => {
-      if (!games(p) || out(p)) return 0;
-      const formHistory = p.rounds.filter(h => h.final && h.round < target).map(h => [h.round,h.points,h.games,h.price]);
-      return SCLAB_PRICING.projectPrice({price:p.price, points:points(p), games:games(p), formHistory, K:data.pricing.K}) - p.price;
-    };
-    const calc = (a,b) => ({a,b,delta:points(b)-points(a),cash:value(b)-value(a),cost:b.price-a.price});
-    function valid(a,b) {
-      return a && b && state.squad.ids[a.id] && !state.squad.ids[b.id] && !out(b) && games(b) &&
-        (future || (!locked(a) && !locked(b))) &&
-        slots.ALL_SLOTS.some(s => state.squad.slots[s.key] === a.id && slots.canFill(b,s.need));
-    }
-    const moves = plan.map(([a,b]) => [map[a],map[b]]);
-    const stale = moves.length > limit || moves.some(([a,b]) => !valid(a,b));
-    const active = moves.filter(([a,b]) => a && b).map(([a,b]) => calc(a,b));
-    const sum = key => active.reduce((n,m) => n+m[key],0);
-    const left = bank - sum("cost");
-    const eligible = players.filter(a => (future || !locked(a)) && !plan.some(([id]) => id === a.id));
-    if (!eligible.some(p => p.id === outgoing)) outgoing = 0;
-    const candidates = [];
-    for (const a of eligible) {
-      if (outgoing && outgoing !== a.id) continue;
-      for (const b of getAllPlayers()) {
-        if (b.price-a.price > left || !valid(a,b) || plan.some(([,id]) => id === b.id)) continue;
-        const m = calc(a,b);
-        m.rank = goal === "cash" ? m.cash : goal === "points" ? m.delta : m.delta + m.cash/1000;
-        candidates.push(m);
-      }
-    }
-    candidates.sort((a,b) => b.rank-a.rank || b.delta-a.delta || a.cost-b.cost);
-    const row = (m,idx,remove) => `<div class="tool-row">
-      <span>${esc(m.a.name)} → <strong>${esc(m.b.name)}</strong>
-      <small>${esc(m.b.team)} · ${games(m.b)} game${games(m.b) === 1 ? "" : "s"} · ${points(m.a)} → ${points(m.b)} pts · ${fmtCash(-m.cost)} bank</small></span>
-      <span class="trade-delta ${tone(m.delta)}">${signed(m.delta)} pts<small>${fmtCash(m.cash)} growth</small></span>
-      <button class="btn sm" data-${remove ? "remove" : "add"}="${idx}">${remove ? "Undo" : "Add"}</button></div>`;
-    root().innerHTML = `<div class="bbl-page"><div class="hero-bar">
-      <div><h1 class="h1">Trade advisor</h1><p class="page-sub">Compare same-slot swaps at current prices. Gains are per player, before best 11 and captain bonuses.</p></div>
-      <div class="tool-bar"><select id="tradeRound" aria-label="Trade round">${options(rounds.map(x => [x.round,"Round " + x.round]),target)}</select>
-      <label>Your bank $ <input id="bank" type="number" step="100" value="${bank}"></label></div></div>
-      <div class="tool-grid">
-        ${panel("Suggested trades",`<div class="tool-bar">
-          <select id="goal" aria-label="Rank trades">${options([["balanced","Balanced"],["points","Most points"],["cash","Most cash growth"]],goal)}</select>
-          <select id="out" aria-label="Trade out">${options([[0,"All eligible players"],...eligible.map(p => [p.id,p.name])],outgoing)}</select>
-          <input id="incoming" placeholder="Find a replacement" aria-label="Find a replacement" value="${esc(search)}"></div>
-          <p>${future ? "Planning only. Estimates use current prices, per-game projections and the selected fixture." : "Locked players are excluded."} Balanced gives one point per $1,000 of extra growth.</p>
-          <div id="suggestions"></div>`)}
-        ${panel("Your plan",`<div class="tool-bar">${setup.plans.map((p,i) => `<button class="btn sm ${i===planIndex?"accent":""}" data-plan="${i}">Plan ${"ABC"[i]} · ${p.length}/${limit}</button>`).join("")}</div>
-          <div class="score-strip">${metric("Points",signed(sum("delta")),"Player gain")}${metric("Growth",fmtCash(sum("cash")),"Extra cash")}${metric("Bank",fmtPrice(left),"After trades")}</div>
-          ${active.map((m,i) => row(m,i,true)).join("") || "<p>Add a suggestion or choose an outgoing player and search for a replacement.</p>"}
-          ${stale ? "<p>Lineup or locks changed. Clear and rebuild this plan.</p>" : ""}
-          <div class="tool-bar"><button class="btn sm" id="resetPlan">Clear plan</button>
-          ${!future && plan.length && !stale && left >= 0 ? '<button class="btn accent" id="applyPlan">Apply to my squad</button>' : ""}</div>`)}
-      </div></div>`;
-    const el = id => document.getElementById(id);
-    function update() { save(storage,setup); render(); }
-    function suggestions() {
-      const results = candidates.map((m,i) => [m,i]).filter(([m]) => m.b.name.toLowerCase().includes(search.trim().toLowerCase()));
-      el("suggestions").innerHTML = !players.length ? "Build your squad first." : plan.length >= limit ? "Plan full." :
-        stale ? "Rebuild your plan to see suggestions." : results.slice(0,20).map(([m,i]) => row(m,i,false)).join("") || "No eligible swaps within budget. Try another round or player.";
-      root().querySelectorAll("[data-add]").forEach(btn => btn.onclick = () => {
-        const m = candidates[+btn.dataset.add];
-        plan.push([m.a.id,m.b.id]); search = ""; update();
-      });
-    }
-    suggestions();
-    el("incoming").oninput = e => { search = e.target.value; suggestions(); };
-    el("bank").onchange = e => { setup.bank = e.target.value === "" ? null : Math.round(+e.target.value); update(); };
-    el("tradeRound").onchange = e => { target = +e.target.value; render(); };
-    el("goal").onchange = e => { goal = e.target.value; render(); };
-    el("out").onchange = e => { outgoing = +e.target.value; render(); };
-    root().querySelectorAll("[data-plan]").forEach(btn => btn.onclick = () => { planIndex = +btn.dataset.plan; render(); });
-    root().querySelectorAll("[data-remove]").forEach(btn => btn.onclick = () => { plan.splice(+btn.dataset.remove,1); update(); });
-    el("resetPlan").onclick = () => { plan.length = 0; update(); };
-    if (el("applyPlan")) el("applyPlan").onclick = () => {
-      if (!confirm("Update your local SC Lab squad? This does not submit trades to SuperCoach.")) return;
-      if (moves.some(([a,b]) => !valid(a,b))) return render();
-      const squad = structuredClone(state.squad);
-      for (const [a,b] of moves) {
-        const slot = Object.keys(squad.slots).find(k => squad.slots[k] === a.id);
-        squad.slots[slot] = b.id;
-        delete squad.ids[a.id]; squad.ids[b.id] = true;
-        for (const role of ["captainId","vcId"]) if (squad[role] === a.id) squad[role] = b.id;
-        if (squad.emergencies[a.id]) { delete squad.emergencies[a.id]; squad.emergencies[b.id] = true; }
-      }
-      state.squad = squad;
-      setup.bank = left; setup.applied = applied + moves.length; setup.plans = [[],[],[]]; save(storage,setup);
-      app().saveState(); frozenRound = null; app().setNav("squad");
-    };
-  }
   function render() {
     if (!app().data) return;
     if (app().state.nav === "versus") versus();
-    if (app().state.nav === "trades") trades();
+    if (app().state.nav === "trades") window.BBLAdvisor.render();
   }
   function refresh() {
-    if (document.querySelector("#sqPickerBack, #sclabImporterHost .im-drop") || document.activeElement?.matches("input,select")) return;
+    if (document.querySelector("#sqPickerBack, #sclabImporterHost .im-drop, .sq-dialog[open]") || document.activeElement?.matches("input,select")) return;
     const name = document.getElementById("rivalName")?.value;
     if (app().state.nav === "squad" && !selected()) slots.render();
     if (app().state.nav === "versus") {
@@ -390,5 +375,5 @@
       if (name) document.getElementById("rivalName").value = name;
     }
   }
-  window.SCLabTools = {capture, frozenTotal, selected, restorePlayers, switcher, bindSwitcher, score, strip, card, progress, render, refresh};
+  window.SCLabTools = {avatar, remember, briefing, historyPanel, showCurrent, capture, frozenTotal, selected, restorePlayers, switcher, bindSwitcher, score, strip, card, progress, render, refresh};
 })();

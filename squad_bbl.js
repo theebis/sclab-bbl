@@ -304,13 +304,19 @@ button.loop-row:hover { background: var(--hov); }
       projTotal += p.projRound * (p.id === state.squad.captainId ? 2 : 1);
     });
     const projCash = players.reduce((s, p) => s + p.projChange, 0);
-    const dgrInSquad = players.filter((p) => p.nextGames >= 2).length;
+
     const activeRound = data.status.live_round ?? data.status.upcoming_round ?? 1;
 
     if (!frozen) tools.capture();
-    const live = !frozen && players.length && (data.status.live_round || data.status.is_lockout)
+    const live = !frozen && (data.status.live_round || data.status.is_lockout)
       ? tools.score(state.squad) : null;
     if (live) droppedId = fieldIds.every(id => live.rows[id].played || live.rows[id].done) ? live.now.dropped : null;
+
+    const optimum = !frozen && players.length ? window.BBLTradeEngine.create({
+      data, squad:state.squad, players, round:activeRound, goal:"points"
+    }).evaluate([]) : null;
+    const optimal = !!optimum && fieldIds.length === 12 && optimum.rounds[0].field.every(id => fieldIds.includes(id))
+      && optimum.captainId === state.squad.captainId && !!state.squad.vcId;
 
     // VC loophole
     const fmtDate = window.SCLabSchedule ? window.SCLabSchedule.fmtDateShort : () => "";
@@ -327,8 +333,6 @@ button.loop-row:hover { background: var(--hov); }
       .sort((a, b) => (a.nextGames - b.nextGames) || (lockMs(b) - lockMs(a)) || (a.price - b.price));
     const vcEarlierThanCap = !!(vcPlayer && capPlayer && lockMs(vcPlayer) < lockMs(capPlayer));
 
-    // emergencies: 3 at most, 1 per bench position
-    const emgCount = Object.keys(emg).length;
 
     function canSwapSlots(kA, kB) {
       if (!kA || !kB || kA === kB) return false;
@@ -364,18 +368,18 @@ button.loop-row:hover { background: var(--hov); }
         <div class="sq-card ${isSel ? "selected" : ""} ${isSwappable ? "swappable" : ""} ${isCap ? "is-cap" : ""} ${isDrop ? "is-drop" : ""}" data-sq-slot="${slot.key}" data-sq-pid="${p.id}">
           ${isDrop ? `<div class="sq-drop">Lowest of 12, not counted</div>` : ""}
           <div class="sq-card-top">
+            ${tools.avatar(p)}
             <div class="sq-card-left">
               <div class="sq-name-row">
-                ${teamBadgeHtml(p.team)}
-                <div class="sq-name" data-sq-inspect="${p.id}">${esc(p.name)}</div>
+                <button class="sq-name" data-sq-inspect="${p.id}">${esc(p.name)}</button>
                 ${isCap ? `<span class="sq-nm-role c">C</span>` : isVc ? `<span class="sq-nm-role vc">VC</span>` : isEmg ? `<span class="sq-nm-role e">E</span>` : ""}
               </div>
               <div class="sq-meta">
+                <span>${esc(p.team)}</span>
                 <span>${esc(p.positions.join("/"))}</span>
                 <span class="num">${fmtPrice(p.price)}</span>
-                ${live ? `<span title="Points needed to hold this price">BE ${p.beRound ?? "&ndash;"}</span>` : dgr ? `<span class="dbl" title="${p.nextGames} matches this round"><span class="num">${p.nextGames}</span> matches</span>` : bye ? `<span class="bye">Bye</span>` : ""}
                 ${av ? `<span class="avail-tag" title="${esc(av.note || "")}">${esc(av.tag)}</span>` : ""}
-                ${locked ? `<span class="lk" title="His club has started">${ic("lock")}Locked</span>` : ""}
+                ${locked ? `<span class="lk" title="His club has started">${ic("lock")}</span>` : ""}
               </div>
             </div>
             <div class="sq-card-right">
@@ -393,7 +397,8 @@ button.loop-row:hover { background: var(--hov); }
               `}
               <button type="button" class="sq-mini-btn" data-sq-swap="${slot.key}" title="Move to another slot (dual-position players can swing)">${ic(isSel ? "x" : "swap")}<span>${isSel ? "Cancel" : "Swap"}</span></button>
             </div>
-            ${live ? tools.progress(live.rows[p.id]) : ""}
+            ${live && live.now.doubler === p.id ? `<span class="sq-double">${live.rows[p.id].pts} × 2</span>` : ""}
+            ${live ? tools.progress(live.rows[p.id]) : `<span class="game-progress">${bye ? "Bye" : dgr ? p.nextGames + " matches" : "1 match"}</span>`}
             <button type="button" class="sq-rm-btn" data-sq-remove="${p.id}" title="Remove from squad" aria-label="Remove ${esc(p.name)}">${ic("x")}</button>
           </div>
         </div>`;
@@ -455,32 +460,31 @@ button.loop-row:hover { background: var(--hov); }
     root.innerHTML = `
       <div class="bbl-page">
         <div class="hero-bar">
-          <div>
-            <div class="page-title-row"><h1 class="h1">My squad</h1><span class="h1-cnt">${players.length} of 17</span></div>
-            <p class="page-sub">12 on the field, best 11 count, captain doubles. 5 on the bench.</p>
+          <div class="page-title-row"><h1 class="h1">My Squad</h1><span class="h1-cnt">${players.length}/17</span>
+            <button id="sqHow">ⓘ How it works</button>
           </div>
           <div class="controls">
-            <button type="button" class="btn accent" id="sqOptimiseBtn" title="Put the highest projected players on the field and set emergencies">${ic("sparkles")}<span>Optimise field</span></button>
-            <button type="button" class="btn" id="sqSendPhoneBtn" title="Move this squad to your phone with a QR code">${ic("phone")}<span>Send to phone</span></button>
-            ${players.length ? `<button type="button" class="btn danger" id="sqClearBtn">Clear</button>` : ""}
-            <button type="button" class="btn ${players.length >= 17 ? "" : "primary"}" id="sqImportBtn" title="Import your 17 players from a SuperCoach screenshot or pasted list">${ic("upload")}<span>Import squad</span></button>
+            <button type="button" class="btn" id="sqSendPhoneBtn">${ic("phone")}<span>Send to phone</span></button>
+            <button type="button" class="btn" id="sqAddPlayers">${ic("plus")}<span>Add players</span></button>
+            <button type="button" class="btn" id="sqImportBtn">${ic("upload")}<span>Import squad</span></button>
           </div>
         </div>
-
-        ${tools.switcher(frozen)}
-        ${live ? tools.strip(live, remainingCap, players) : `<div class="score-strip">
-          <div><span class="k">Cap left</span><span class="v ${remainingCap < 0 ? "down" : ""}">${fmtPrice(remainingCap)}</span><span class="s">Spent <span class="num">${fmtPrice(totalCost)}</span> of <span class="num">${fmtPrice(cap)}</span></span></div>
-          <div><span class="k">Round ${frozen?.round ?? activeRound} projected</span><span class="v">${Math.round(projTotal)}</span><span class="s">Best 11 plus captain, <span class="num">${fieldPlayers.length}</span> of 12 picked</span></div>
-          <div><span class="k">Projected cash</span><span class="v ${projCash > 0 ? "up" : projCash < 0 ? "down" : ""}">${fmtCash(projCash)}</span><span class="s"><span class="num">${dgrInSquad}</span> playing twice</span></div>
-          <div><span class="k">Emergencies</span><span class="v">${emgCount}<span class="dim-3" style="font-size:24px"> / 3</span></span><span class="s">One per position, set by hand</span></div>
-        </div>`}
-
+        ${tools.strip({live, frozen, players, squad:state.squad, bank:remainingCap, projTotal, projCash, droppedId, optimal})}
+        ${tools.historyPanel(frozen)}
+        <dialog class="sq-dialog" id="sqGuide">
+          <form method="dialog"><button class="btn sm">Close</button></form>
+          <h2>How your squad scores</h2>
+          <p>Your best 11 of 12 field players score. Your captain doubles. If they miss every match, your vice-captain takes over.</p>
+          <p>Projected shows the saved lineup and forecast at lockout. Live shows points so far, then an arrow to the expected finish. Dots mark matches played, in progress and still to come.</p>
+          <p>History holds saved projections and recent changes on this device. Hover over a card or focus it to edit roles. Changes here only affect SC Lab.</p>
+        </dialog>
         <div class="sq-layout">
           <section class="sq-field">
+            <div class="sq-heading">On-field Starters (${fieldIds.length}/12)<span>Best 11 of 12 score Captain counts double</span></div>
             ${selectedSlotKey ? `<div class="sq-swap-banner"><span>Moving the <b>${SLOT_BY_KEY[selectedSlotKey].label}</b> slot. Pick a slot outlined in green.</span><button type="button" class="btn sm" id="sqCancelSwap">Cancel</button></div>` : ""}
             ${groups.map((g) => `
               <div class="sq-line">
-                <div class="sq-line-head"><span class="sq-line-title">${g.title}</span><span class="sq-line-cnt">${g.count}</span></div>
+                <div class="sq-line-head"><span class="sq-line-title">${g.title}</span></div>
                 <div class="sq-grid cols-${g.slots.length === 1 ? "1" : "5"}">
                   ${g.slots.map((s) => renderSlotCard(s, false)).join("")}
                 </div>
@@ -489,12 +493,13 @@ button.loop-row:hover { background: var(--hov); }
 
           <aside class="sq-side">
             <section class="sq-panel">
-              <div class="sq-line-head"><span class="sq-line-title">Bench</span><span class="sq-line-cnt">5</span></div>
-              <div class="sq-panel-sub">1 WKP, 2 BAT, 2 BWL. Click E for emergencies.</div>
+              <div class="sq-heading">Bench (${players.length-fieldIds.length}/5)<span>${frozen ? "E marks an emergency" : "Click E for emergencies"}</span></div>
               <div class="sq-bench">${BENCH_SLOTS.map((s) => renderSlotCard(s, true)).join("")}</div>
             </section>
 
-            <section class="sq-panel">
+            ${players.length && !frozen ? tools.briefing(players,live,activeRound) : ""}
+            <details class="sq-panel sq-loop">
+              <summary>VC loophole</summary>
               <div class="sq-line-head"><span class="sq-line-title">VC loophole</span><span class="sq-line-cnt">Round ${activeRound}</span></div>
               <div class="loop-status ${vcEarlierThanCap ? "good" : "warn"}">
                 ${!vcPlayer || !capPlayer
@@ -510,7 +515,7 @@ button.loop-row:hover { background: var(--hov); }
               ${loopDonuts.length
                 ? loopDonuts.slice(0, 3).map((p) => `<div class="loop-row"><span>${esc(p.name)} <span class="dim-3" style="font-weight:400">${esc(p.team)}</span></span><span class="r">${p.nextGames === 0 ? "Bye" : `<span class="num">${fmtPrice(p.price)}</span>`}&ensp;${p.nextLock ? esc(fmtDate(p.nextLock)) : "Free"}</span></div>`).join("")
                 : `<div class="loop-empty">A $39.5K to $45K bench player, or one on a bye, makes the loophole possible. BBL has no automatic emergencies, so set them by hand.</div>`}
-            </section>
+            </details>
           </aside>
         </div>
       </div>
@@ -523,7 +528,7 @@ button.loop-row:hover { background: var(--hov); }
     });
     if (frozen) {
       root.querySelectorAll(".controls, .sq-card-actions, .sq-side .sq-panel + .sq-panel, .sq-swap-banner").forEach(el => el.remove());
-      root.querySelector(".sq-panel-sub").textContent = "E marks an emergency";
+      root.querySelectorAll("[data-sq-inspect]").forEach(btn => btn.onclick = () => openInspector(+btn.dataset.sqInspect));
       root.querySelectorAll("[data-sq-slot]").forEach(el => {
         el.removeAttribute("role");
         el.removeAttribute("tabindex");
@@ -532,6 +537,7 @@ button.loop-row:hover { background: var(--hov); }
       return;
     }
 
+    root.querySelector("#sqAddPlayers").onclick = () => window.SCLAB.setNav("market");
     // bindings
     const slotClick = (el) => {
       const key = el.dataset.sqSlot;
@@ -625,7 +631,10 @@ button.loop-row:hover { background: var(--hov); }
     const optBtn = document.getElementById("sqOptimiseBtn");
     if (optBtn) optBtn.addEventListener("click", () => {
       const sqPlayers = getSquadPlayers();
-      const nextSlots = solveAssignment(sqPlayers, {}).slots;
+      if (!optimum) return;
+      const nextSlots = optimum.slots;
+      state.squad.captainId = optimum.captainId;
+      state.squad.vcId = optimum.vcId;
       state.squad.slots = nextSlots;
 
       // Also auto-set emergencies: highest-projected available bench player per group (1 WKP, 1 BAT, 1 BWL)
@@ -654,6 +663,7 @@ button.loop-row:hover { background: var(--hov); }
     });
     const clearBtn = document.getElementById("sqClearBtn");
     if (clearBtn) clearBtn.addEventListener("click", () => {
+      if (!confirm("Clear the editable squad? Your locked projections will stay in History.")) return;
       state.squad = { ids: {}, slots: {}, captainId: null, vcId: null, emergencies: {} };
       selectedSlotKey = null;
       saveState();

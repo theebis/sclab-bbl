@@ -532,7 +532,8 @@
       *, *::before, *::after { transition-duration: 0ms !important; }
     }
   </style>
-  <link rel="stylesheet" href="tools_bbl.css?v=1">
+  <link rel="stylesheet" href="tools_bbl.css?v=2">
+  <link rel="stylesheet" href="trade_advisor.css?v=1">
 </head>
 <body data-nav="market">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -709,13 +710,15 @@
   <script src="scoring_bbl.js?v=1"></script>
   <script src="grain_bbl.js?v=5"></script>
   <script src="schedule_bbl.js?v=4"></script>
-  <script src="squad_bbl.js?v=9"></script>
+  <script src="squad_bbl.js?v=10"></script>
   <script src="captains_bbl.js?v=3"></script>
   <script src="share_bbl.js?v=2"></script>
   <script src="importmatch_bbl.js?v=1"></script>
   <script src="importer_bbl.js?v=2"></script>
-  <script src="live_bbl.js?v=9"></script>
-  <script src="tools_bbl.js?v=1"></script>
+  <script src="live_bbl.js?v=10"></script>
+  <script src="tools_bbl.js?v=2"></script>
+  <script src="trade_engine.js?v=1"></script>
+  <script src="trade_advisor.js?v=1"></script>
   <script>
   (function () {
     "use strict";
@@ -791,7 +794,10 @@
     }
 
     function saveState() {
-      if (data) window.SCLabTools.capture();
+      if (data) {
+        window.SCLabTools.remember();
+        window.SCLabTools.capture();
+      }
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({ theme: state.theme, watchIds: state.watchIds, squad: state.squad }));
       } catch (e) {}
@@ -1419,6 +1425,7 @@
       .then((json) => {
         data = json;
         computePlayers();
+        window.SCLabTools.remember();
         window.SCLabTools.capture();
         renderAll();
         if (window.SCLabShare) window.SCLabShare.checkPendingImport();

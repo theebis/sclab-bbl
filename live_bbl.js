@@ -305,7 +305,24 @@
     return { now: score("pts"), finish: score("heading"), before: score("proj") };
   }
 
-  const core = { statLine, totals, normName, parseSummary, dotCorrections, scorePlayer, matchPlayers, clockState, squadTotal, creditRunOutFallback,
+  function summaryLine(row, dropped) {
+    const lines = row.bits.filter(b => b.pl).map(b => b.pl.line);
+    const sum = key => lines.reduce((n,l) => n + (l[key] || 0),0);
+    const parts = [];
+    if (dropped) parts.push("Not counted");
+    if (sum("balls") || sum("runs")) parts.push(sum("runs") + (sum("runs") === 1 ? " run off " : " runs off ") + sum("balls") + (sum("balls") === 1 ? " ball" : " balls"));
+    if (sum("wickets") || (!sum("balls") && sum("bowlBalls"))) parts.push(sum("wickets") + (sum("wickets") === 1 ? " wicket" : " wickets"));
+    if (sum("catches")) parts.push(sum("catches") + (sum("catches") === 1 ? " catch" : " catches"));
+    if (row.outThisRound) parts.push("Unavailable");
+    else if (row.bits.some(b => b.waiting)) parts.push("Awaiting scorecard");
+    else if (!row.bits.length) parts.push("Bye");
+    else if (row.done && !row.played) parts.push("Did not play");
+    else if (row.left && parts.length < 3) parts.push(row.left + " to play");
+    else if (row.done && parts.length < 3) parts.push("Finished");
+    return parts.join(" · ") || "In progress";
+  }
+
+  const core = { statLine, summaryLine, totals, normName, parseSummary, dotCorrections, scorePlayer, matchPlayers, clockState, squadTotal, creditRunOutFallback,
                  SUMMARY_URL, DEMO_EVENT };
 
   if (typeof module !== "undefined" && module.exports) { module.exports = core; return; }
@@ -503,7 +520,17 @@
     return { field, bench, captainId: st.squad.captainId, vcId: st.squad.vcId };
   }
 
-  /** Map SC player id -> his line in each round match (built once per render). */
+  function athleteId(id) {
+    const data = S().data;
+    for (const m of Object.values(matches)) {
+      if (!m || m.demo) continue;
+      if (!m._map) Object.defineProperty(m, "_map", { value: matchPlayers(m, data.players, data.teams), enumerable:false });
+      const eid = Object.keys(m._map).find(k => m._map[k] === id);
+      if (eid) return eid;
+    }
+    return null;
+  }
+
   function roundLines(data) {
     const out = {};
     for (const f of roundFixtures(data)) {
@@ -820,6 +847,14 @@
     return `<span class="avail-tag" title="${esc(a.note)}">${esc(a.tag)}</span>`;
   }
 
+  const layouts = {scores:"Scores",compact:"Compact",full:"Full"};
+  let density = "compact";
+  try {
+    const pref = localStorage.getItem("sclab_bbl_live_density");
+    if (Object.hasOwn(layouts,pref)) density = pref;
+  } catch {}
+  const expanded = new Set();
+
   function squadRowHtml(data, info, r, opts) {
     const p = r.p;
     const SC = S();
@@ -852,14 +887,17 @@
     const projCls = r.heading > r.proj + 0.5 ? "slv-up" : r.heading < r.proj - 0.5 ? "slv-down" : "";
     const ptsTxt = r.played || r.done ? fmtInt(r.pts * (doubled ? 2 : 1)) : "&ndash;";
     const isLiveNow = r.liveNow;
-    return `<div class="slv-row ${isLiveNow ? "is-live" : ""} ${r.outThisRound ? "is-out" : ""} ${opts.dropped ? "dropped" : ""} ${opts.bench ? "bench" : ""}" data-pid="${p.id}" tabindex="0">
+    const open = expanded.has(p.id) || density === "full";
+    return `<div class="slv-row ${open ? "expanded" : ""} ${isLiveNow ? "is-live" : ""} ${r.outThisRound ? "is-out" : ""} ${opts.dropped ? "dropped" : ""} ${opts.bench ? "bench" : ""}" data-pid="${p.id}" tabindex="0">
+      <button class="slv-expand" type="button" data-expand="${p.id}" aria-label="Match details for ${esc(p.name)}" aria-expanded="${open}">›</button>
       <div style="min-width:0">
-        <div class="slv-name">${isC ? `<span class="slv-cap" title="Captain">C</span>` : isV ? `<span class="slv-cap vc" title="Vice-captain">VC</span>` : ""}<span class="n">${esc(p.name)}</span>${SC.teamBadgeHtml ? SC.teamBadgeHtml(p.team) : esc(p.team)}${isLiveNow ? `<span class="slv-live-tag">Live</span>` : ""}${availTag(p)}</div>
+        <div class="slv-name">${isC ? `<span class="slv-cap" title="Captain">C${doubled ? " ×2" : ""}</span>` : isV ? `<span class="slv-cap vc" title="Vice-captain">VC${doubled ? " ×2" : ""}</span>` : ""}<span class="n">${esc(p.name)}</span>${SC.teamBadgeHtml ? SC.teamBadgeHtml(p.team) : esc(p.team)}${isLiveNow ? `<span class="slv-live-tag">Live</span>` : ""}${availTag(p)}</div>
+        <div class="slv-brief">${summaryLine(r,opts.dropped)}</div>
         <div class="slv-sub">${parts.join("")}</div>
       </div>
       <div class="slv-pts">
-        <div class="big ${r.played || r.done ? "" : "wait"}">${ptsTxt}</div>
-        ${doubled ? '<div class="hd">' + r.pts + ' × 2</div>' : ''}
+        <div class="big ${r.played || r.done ? "" : "wait"}" title="${doubled ? r.pts + ' × 2' : 'Points so far'}">${ptsTxt}</div>
+        ${doubled ? '<div class="hd slv-math">' + r.pts + ' × 2</div>' : ''}
         <div class="hd" title="Projected before the round: ${esc(fmtInt(r.proj * (doubled ? 2 : 1)))}. Heading for = so far plus the rest of his matches at his projection.">&rarr; <span class="${projCls}">${fmtInt(r.heading * (doubled ? 2 : 1))}</span></div>
       </div>
     </div>`;
@@ -883,12 +921,14 @@
     const baseline = info.demo ? null : root.SCLabTools.frozenTotal();
     const before = baseline ?? projBefore.total;
     const hCls = H.total > before ? "slv-up" : H.total < before ? "slv-down" : "";
-    return `<div class="slv-card">
-      <div class="slv-card-head"><div><div class="slv-card-title">${info.demo ? "Demo squad" : "Your squad"}</div><div class="slv-card-note">${started} of ${info.field.length} have played</div></div></div>
+    return `<div class="slv-card slv-roster" data-density="${density}">
+      <div class="slv-card-head"><div><div class="slv-card-title">${info.demo ? "Demo squad" : "Your squad"}</div><div class="slv-card-note">${started} of ${info.field.length} have played</div></div>
+      <div class="mode-pick" role="group" aria-label="Row layout">${Object.entries(layouts).map(([key,label]) =>
+        `<button type="button" data-density-choice="${key}" aria-pressed="${density === key}">${label}</button>`).join("")}</div></div>
       <div class="slv-total">
         <div><span class="k">So far</span><span class="v">${fmtInt(T.total)}</span></div>
         <div><span class="k">Heading for</span><span class="v ${hCls}">${fmtInt(H.total)}</span></div>
-        <div><span class="k">${baseline == null ? "Pre-round" : "Frozen"}</span><span class="v sm">${fmtInt(before)}</span></div>
+        <div><span class="k">Projected</span><span class="v sm">${fmtInt(before)}</span></div>
       </div>
       <div class="slv-sec"><span>On field (${info.field.length})</span><span>Points → forecast</span></div>
       ${field.map((r) => squadRowHtml(data, info, r, { doubler: T.doubler, dropped: dropped === r.p.id })).join("")}
@@ -1049,6 +1089,23 @@
   document.addEventListener("click", (e) => {
     const el = document.getElementById("liveViewRoot");
     if (!el || !el.contains(e.target)) return;
+    const choice = e.target.closest("[data-density-choice]");
+    if (choice) {
+      density = choice.dataset.densityChoice;
+      expanded.clear();
+      try { localStorage.setItem("sclab_bbl_live_density",density); } catch {}
+      render();
+      return;
+    }
+    const toggle = e.target.closest("[data-expand]");
+    if (toggle) {
+      const id = +toggle.dataset.expand;
+      const open = !expanded.has(id);
+      if (open) expanded.add(id); else expanded.delete(id);
+      toggle.closest(".slv-row").classList.toggle("expanded",open);
+      toggle.setAttribute("aria-expanded",String(open));
+      return;
+    }
     if (e.target.closest("[data-score-detail]")) { detailed = !detailed; render(); return; }
     const fx = e.target.closest("[data-slv-fx]");
     if (fx) { selectedFx = fx.dataset.slvFx; render(); return; }
@@ -1063,6 +1120,7 @@
   });
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Enter" && e.key !== " ") return;
+    if (e.target.closest?.("button")) return;
     const row = e.target.closest && e.target.closest("#liveViewRoot .slv-row[data-pid]");
     if (row) { e.preventDefault(); S().openInspector(Number(row.dataset.pid)); }
   });
@@ -1094,7 +1152,7 @@
   setTimeout(() => { if (S() && S().data) refresh(); }, 1500);
 
   root.SCLabLive = Object.assign({}, core, {
-    render, roundRows, anyLive, previewMock, exitDemo, refresh,
+    render, roundRows, athleteId, anyLive, previewMock, exitDemo, refresh,
     _state: () => ({ matches, selectedFx, demo, polling: !!pollTimer }),
   });
 })(typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : this);

@@ -56,3 +56,16 @@ test("clearing the team before lockout clears the draft baseline", () => {
   tools.capture();
   assert.equal(tools.frozenTotal(),null);
 });
+
+test("the projected selector precedes live and edits leave the locked projection unchanged", () => {
+  const {tools,data,squad} = setup();
+  data.status.live_round = 1;
+  tools.capture();
+  tools.remember();
+  squad.captainId = 2;
+  tools.remember();
+  tools.capture();
+  assert.equal(tools.frozenTotal(),140);
+  assert.match(tools.switcher(null), /Projected<.*currentSquad" aria-pressed="true".*Live</s);
+  assert.match(tools.switcher({round:1}), /frozenSquad" aria-pressed="true".*Projected<.*currentSquad" aria-pressed="false"/s);
+});
