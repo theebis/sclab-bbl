@@ -127,3 +127,38 @@ test("cash and balanced goals use whole squad price growth and deterministic est
   }
   assert.equal(JSON.stringify(input),before);
 });
+
+test("selection distinguishes split doubles, unfinished doubles and confirmed teams", () => {
+  const input = pool(), p = input.players[17];
+  input.data.rounds[0].team_games.A = 2;
+  p.rounds = [{round:1,games:1,points:50,final:false}];
+  const chance = () => create({...input,round:2}).player(p.id).rounds[0].probability;
+  input.data.fixtures = [{round:1,home:"A",away:"B",status:"post"}];
+  assert.equal(chance(),1);
+  input.data.fixtures.push({round:1,home:"A",away:"C",status:"post"});
+  assert.equal(chance(),0.55);
+  p.last_season = {games:8};
+  assert.equal(chance(),0.75);
+  p.rounds[0].final = true;
+  input.data.fixtures = [];
+  assert.equal(chance(),0.75);
+  input.data.status.upcoming_round = 2;
+  p.injury = "PlayingNextRound";
+  assert.equal(chance(),1);
+});
+
+test("recent absences use prior appearances and skip known exclusions", () => {
+  const input = pool(), p = input.players[17];
+  p.rounds = [{round:1,games:1,final:true},{round:2,games:0,final:true}];
+  const chance = () => create({...input,round:3}).player(p.id).rounds[0].probability;
+  p.lastGames = 7;
+  assert.equal(chance(),0.25);
+  p.lastGames = 8;
+  assert.equal(chance(),0.5);
+  p.avail = {out_rounds:[2]};
+  assert.equal(chance(),1);
+  p.rounds[0].games = 0;
+  assert.equal(chance(),0.25);
+  p.lastGames = 0;
+  assert.equal(chance(),0.15);
+});

@@ -8,6 +8,7 @@ const {create} = require("../trade_engine.js");
 const {pools, actual, schedule, k, matches, players, player_games} = JSON.parse(fs.readFileSync(0, "utf8"));
 const [, , stage, samples, duration] = process.argv;
 const horizon = +duration, count = Number(process.argv[5] || 1);
+const prior = process.argv[6] ? require(process.argv[6]) : null;
 const field = "WKP1 BAT1 BAT2 BAT3 BAT4 BAT5 BWL1 BWL2 BWL3 BWL4 BWL5 FLX1".split(" ");
 const bench = "B_WKP1 B_BAT1 B_BAT2 B_BWL1 B_BWL2".split(" ");
 const positions = [...field, ...bench];
@@ -92,50 +93,52 @@ function replay(round,index) {
   // Reproduce adding the top eligible old suggestion at each step of a plan.
   const legacy = {moves:[]};
   let remaining = bank;
-  for (let i=0; i<count; i++) {
+  for (let i=0; !prior && i<count; i++) {
     const trade = original(pool,squad,remaining,new Set(legacy.moves.flat()));
     if (!trade) break;
     legacy.moves.push(...trade.moves);
     remaining -= trade.cost;
   }
-  const engine = create({data,players:pool,squad,round,horizon,goal:"balanced",bank,now:0});
+  const input = {data,players:pool,squad,round,horizon,goal:"balanced",bank,now:0};
+  const engine = create(input);
   const hold = engine.evaluate([]);
-  const oldPlan = engine.evaluate(legacy.moves);
+  const oldEngine = prior?.create(input);
+  const oldPlan = oldEngine ? oldEngine.suggest(count)[0] || oldEngine.evaluate([]) : engine.evaluate(legacy.moves);
   const next = engine.suggest(count)[0] || {...hold,moves:[]};
-  // Freeze all decisions at the start of the horizon. The legacy engine ranks
-  // by the first round only; both sides get the same lineup solver each round.
+  // Freeze both plans at the start. Each engine picks its own lineup and captain.
   const realized = plan => plan.rounds.reduce((sum,row) => sum + settled(row,byId,row.round),0);
   const base = realized(hold);
-  const metrics = (plan,moves) => {
+  const previousBase = oldEngine ? realized(oldEngine.evaluate([])) : base;
+  const metrics = (plan,moves,reference=base) => {
     if (!moves.length) return {gain:0,cash:0,held:true};
     assert.equal(moves.length,count);
     assert(moves.reduce((n,[sell,buy]) => n + byId[buy].price - byId[sell].price,0) <= bank);
     assert(moves.every(([sell,buy]) => squad.ids[sell] && !squad.ids[buy]));
     const growth = id => plan.rounds.reduce((sum,row) => sum + actual[id][row.round].price_change,0);
-    return {gain:realized(plan)-base,cash:moves.reduce((n,[sell,buy]) => n + growth(buy)-growth(sell),0),
+    return {gain:realized(plan)-reference,cash:moves.reduce((n,[sell,buy]) => n + growth(buy)-growth(sell),0),
       missed:moves.filter(([,buy]) => !actual[buy][round].games).length, held:false};
   };
-  return {round,base,old:metrics(oldPlan,legacy.moves),new:metrics(next,next.moves)};
+  return {round,base,previousBase,old:metrics(oldPlan,oldPlan.moves,previousBase),new:metrics(next,next.moves)};
 }
 
 function summary(rows) {
-  const result = {n:rows.length,holdPoints:avg(rows.map(t => t.base))};
+  const result = {n:rows.length,holdPoints:avg(rows.map(t => t.base)),previousHoldPoints:avg(rows.map(t => t.previousBase))};
   for (const key of ["old","new"]) {
     const results = rows.map(r => r[key]);
     const picks = results.filter(m => !m.held);
     result[key] = {
-      teamPoints:avg(rows.map(t => t.base+t[key].gain)),
-      medianTeamPoints:median(rows.map(t => t.base+t[key].gain)),
+      teamPoints:avg(rows.map(t => (key==="old" ? t.previousBase : t.base)+t[key].gain)),
+      medianTeamPoints:median(rows.map(t => (key==="old" ? t.previousBase : t.base)+t[key].gain)),
       medianTradePoints:median(results.map(m => m.gain)),
       tradePoints:avg(results.map(m => m.gain)),tradeCash:avg(results.map(m => m.cash)),
       beatHoldPct:pct(results.filter(m => m.gain>0).length,results.length),
       trades:picks.length*count,dnpPct:pct(picks.reduce((n,m)=>n+m.missed,0),picks.length*count)
     };
   }
-  const improvement = rows.map(t => t.new.gain-t.old.gain);
+  const improvement = rows.map(t => t.base+t.new.gain-(t.previousBase+t.old.gain));
   result.pointsDifference = avg(improvement);
   result.medianDifference = median(improvement);
-  result.teamPointsLiftPct = pct(mean(improvement),mean(rows.map(t => t.base+t.old.gain)));
+  result.teamPointsLiftPct = pct(mean(improvement),mean(rows.map(t => t.previousBase+t.old.gain)));
   result.wins = improvement.filter(n => n>0).length;
   result.ties = improvement.filter(n => n===0).length;
   result.losses = improvement.filter(n => n<0).length;
@@ -145,10 +148,31 @@ function summary(rows) {
 const rounds = Array.from({length:8},(_,i) => i+2)
   .filter(r => r + horizon - 1 <= 9 && (stage === "all" ||
     (stage === "development" ? r + horizon - 1 <= 5 : r >= 6)));
+// Evaluate each player once per start round, independent of the sampled squads.
+function accuracy(factory) {
+  let opportunities = 0, squared = 0, observations = 0, absolute = 0;
+  for (const round of rounds) {
+    const players = pools[round];
+    const engine = factory({data:{rounds:schedule},players,squad:{slots:{}},round,horizon:1,bank:0,now:0});
+    for (const p of players) {
+      const row = engine.player(p.id).rounds[0];
+      if (!row.games) continue;
+      const result = actual[p.id][round];
+      const played = result.games || 0;
+      opportunities += row.games;
+      squared += played*(1-row.probability)**2 + (row.games-played)*row.probability**2;
+      observations++;
+      absolute += Math.abs((result.points || 0)-row.points);
+    }
+  }
+  return {opportunities,selectionBrier:squared/opportunities,observations,pointsMAE:absolute/observations};
+}
+
 const rows = [];
 for (const round of rounds) {
   for (let i=0; i<Number(samples); i++) rows.push(replay(round,i));
 }
 console.log(JSON.stringify({season:"BBL|15",matches,players,player_games,k,stage,horizon,count,samplesPerRound:+samples,
+  nextRoundAccuracy:prior && {old:accuracy(prior.create),new:accuracy(create)},
   byRound:rounds.map(round => ({round,...summary(rows.filter(r => r.round===round))})),
   aggregate:summary(rows)},null,2));

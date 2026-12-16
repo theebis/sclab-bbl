@@ -15,8 +15,17 @@
       !p.avail?.out_rounds?.includes(h.round))
       .sort((a,b) => b.round-a.round).slice(0,3);
     if (!latest.length) return 1;
-    if (latest[0].games) return 1;
-    return latest.slice(1).some(h => h.games) ? 0.55 : 0.25;
+    // Rounded historical participation rates. Split established regulars from
+    // less frequent players, and distinguish a split double from a full round.
+    const regular = (p.lastGames ?? p.last_season?.games ?? 0) >= 8;
+    const last = latest[0];
+    if (last.games) {
+      const completed = last.final ? schedule[last.round].team_games[p.team] : settled[last.round];
+      if (last.games < completed) return regular ? 0.75 : 0.55;
+      return 1;
+    }
+    if (latest.slice(1).some(h => h.games)) return regular ? 0.5 : 0.25;
+    return regular ? 0.25 : 0.15;
   }
 
   function forecast(p, data, schedule, rounds, now) {

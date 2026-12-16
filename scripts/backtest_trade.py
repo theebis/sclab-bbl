@@ -49,7 +49,7 @@ def build_inputs():
             proj = projections.project_player(params, careers[str(p["id"])], price, k,
                                                p["positions"], games, history, 2025)
             pool.append(dict(id=p["id"], name=p["name"], team=p["team"], positions=p["positions"],
-                             price=price, proj=proj, projPpg=proj["ppg"], projRound=proj["round"],
+                             lastGames=p["prev_games"], price=price, proj=proj, projPpg=proj["ppg"], projRound=proj["round"],
                              next_games=games, nextGames=games, rounds=history, active=True))
         pools[r] = pool
 
@@ -66,8 +66,9 @@ if __name__ == "__main__":
     parser.add_argument("--samples", type=int, default=100, help="Number of legal synthetic squads per round")
     parser.add_argument("--horizon", type=int, choices=(1, 3), default=1)
     parser.add_argument("--trades", type=int, choices=(1, 2, 3), default=1)
+    parser.add_argument("--baseline", type=Path, help="Compare against an earlier trade_engine.js and its sibling pricing_bbl.js")
     args = parser.parse_args()
     if args.samples < 1:
         parser.error("--samples must be positive")
-    subprocess.run(["node", str(Path(__file__).with_suffix(".js")), args.stage, str(args.samples), str(args.horizon), str(args.trades)],
+    subprocess.run(["node", str(Path(__file__).with_suffix(".js")), args.stage, str(args.samples), str(args.horizon), str(args.trades), str(args.baseline.resolve()) if args.baseline else ""],
                    input=json.dumps(build_inputs()), text=True, check=True)
