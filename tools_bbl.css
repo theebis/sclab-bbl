@@ -1,0 +1,84 @@
+.tool-bar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; color:var(--ink-2); font: 400 13px/1.45 var(--ui); }
+.tool-bar input:not([type=checkbox],[hidden]), .tool-bar select {
+  background:var(--field); color:var(--ink); border:1px solid var(--line-2);
+  border-radius:6px; padding:8px 10px; font:inherit; max-width:100%; min-width:0;
+}
+.tool-bar input[type=number] { width:112px }
+.tool-bar label { cursor:pointer }
+.round-switch, #toolsRoot .tool-bar { margin:10px 0 14px }
+.round-switch > span { margin-left:6px }
+.round-switch label { margin-left:auto }
+.tool-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; margin-top:14px }
+.tool-panel { padding:18px; min-width:0; border-radius:10px; border:1px solid var(--line); background:var(--surface) var(--panel-grain); font:400 14px/1.5 var(--ui) }
+.tool-panel h2 { font:400 22px/1.25 var(--serif); display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; overflow-wrap:anywhere }
+.tool-panel h2 span { font-family:var(--num); color:var(--up) }
+.tool-panel p,.tool-row small,.sq-card-right small { color:var(--ink-2); font:400 12.5px/1.5 var(--ui); display:block; margin:4px 0 }
+.tool-panel p { margin:8px 0 14px }
+.tool-row { display:flex; width:100%; text-align:left; align-items:center; gap:12px; font:500 14px/1.4 var(--ui); border-top:1px solid var(--line); padding:12px 4px; color:var(--ink) }
+.tool-row:hover { background:var(--hov) }
+.tool-row span:first-child { flex:1; min-width:0; overflow-wrap:anywhere }
+.tool-row span:nth-child(2) { text-align:right; font-family:var(--num) }
+.tool-panel .score-strip { margin:12px 0; padding:0 10px }
+.tool-panel .score-strip .v { font-size:clamp(18px,2vw,28px) }
+.tool-panel .score-strip > div { padding:12px 6px }
+.forecast { font:400 14px/1.35 var(--num); color:var(--ink-2) }
+.game-progress { display:flex; justify-content:flex-end; align-items:center; gap:5px; font:400 12px/1 var(--ui); color:var(--ink-2) }
+.game-progress i { width:7px; height:7px; background:var(--line-2); border-radius:2px }
+.game-progress i.post { background:var(--ink-2) }
+.game-progress i.in { background:var(--down) }
+#squadViewRoot .sq-card:has(.game-progress) .sq-card-actions { opacity:1; margin-top:auto; flex-wrap:wrap; gap:5px }
+#squadViewRoot .sq-card:hover .sq-card-actions { opacity:1 }
+@media(max-width:1180px) {
+  .mast-tab { padding:0 8px; gap:5px }
+  .sport-wrap { margin-right:14px }
+}
+@media(min-width:761px) and (max-width:960px) {
+  .mast-tab svg.ic,.lock-read { display:none }
+  .mast-in { padding:0 10px }
+  .mast-tab { font-size:13px; padding:0 6px }
+}
+@media(max-width:900px) {
+  .tool-grid { grid-template-columns:1fr }
+}
+@media(max-width:760px) {
+  .mob-tab { font-size:clamp(9px,2.7vw,11.5px); white-space:nowrap }
+  .round-switch > span { order:3; flex-basis:100%; margin:0 }
+  .round-switch label { margin-left:0 }
+  .tool-panel { padding:12px }
+  .tool-panel .score-strip { grid-template-columns:repeat(3,minmax(0,1fr)); padding:0 }
+  .tool-panel .score-strip .s { display:none }
+  .tool-row { gap:7px; font-size:13px }
+  .tool-row small { font-size:11.5px }
+}
+
+.slv-table.simple tr > :not(:first-child,:last-child,.slv-summary),
+.slv-table.detailed .slv-summary { display:none }
+.slv-table.simple .slv-summary { text-align:left; white-space:normal; font:400 13px/1.5 var(--ui) }
+.slv-table.simple small { display:block; color:var(--ink-3); font-size:12px }
+.slv .tool-bar { margin:8px 0 12px }
+@media(max-width:760px) {
+  #squadViewRoot .sq-card-right { flex-wrap:wrap; gap:6px }
+  #squadViewRoot .sq-card-left { width:100% }
+  #squadViewRoot .sq-grid.cols-5 { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  #squadViewRoot .sq-layout { grid-template-columns:minmax(0,1fr) }
+  #squadViewRoot .sq-name { white-space:normal; overflow-wrap:anywhere }
+  .slv-table.simple td.pl { min-width:0; width:31% }
+  .slv-table.simple td, .slv-table.simple th { padding:9px 4px }
+  .slv-table.simple td.pl .nm { font-size:13px; overflow-wrap:anywhere }
+  .slv-table.simple .slv-summary { font-size:12px }
+}
+@media(max-width:380px) {
+  .lock-read span { display:none }
+  #squadViewRoot .sq-grid.cols-5 { grid-template-columns:minmax(0,1fr) }
+  .score-strip .k { white-space:normal }
+}
+
+#squadViewRoot .sq-card:has(.game-progress) .sq-mini-btn span { display:none }
+#squadViewRoot .game-progress { margin-left:auto; margin-right:4px }
+#squadViewRoot .is-cap .sq-proj { color:var(--hi) }
+.slv-table.simple td.pl .ds { display:none }
+.slv-table.simple td.sc { vertical-align:middle }
+.slv-table.simple .slv-summary small { color:var(--ink-2) }
+@media(max-width:760px) {
+  #squadViewRoot .game-progress { order:3; width:100%; justify-content:flex-start }
+}

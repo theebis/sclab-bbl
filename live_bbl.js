@@ -274,14 +274,38 @@
     const counted = new Set(sorted.slice(0, count).map((r) => r.id));
     const cap = scores[captainId];
     const capMissed = captainId && cap && cap.done && !cap.played;
-    const doubler = capMissed ? vcId : captainId;
+    const candidate = capMissed ? vcId : captainId;
+    const doubler = fieldIds.includes(candidate) ? candidate : null;
     let total = 0;
     for (const r of rows) if (counted.has(r.id)) total += r.pts * (r.id === doubler ? 2 : 1);
     const dropped = rows.length > count ? sorted[sorted.length - 1].id : null;
     return { total, counted, dropped, doubler };
   }
 
-  const core = { normName, parseSummary, dotCorrections, scorePlayer, matchPlayers, clockState, squadTotal, creditRunOutFallback,
+  function statLine({ pl }) {
+    const l = pl.line, out = [];
+    const count = (n, noun, plural = noun + "s") => n + " " + (n === 1 ? noun : plural);
+    if (pl.batted) out.push(count(l.runs, "run") + " off " + count(l.balls, "ball") + (pl.bat?.notOut ? ", not out" : ""));
+    if (pl.bowled) {
+      const [overs, balls] = String(pl.bowl?.overs ?? 0).split(".").map(Number);
+      const duration = count(overs, "over") + (balls ? " and " + count(balls, "ball") : "");
+      out.push(count(l.wickets, "wicket") + ", " + count(l.conceded, "run") + " conceded in " + duration);
+    }
+    if (l.catches) out.push(count(l.catches, "catch", "catches"));
+    if (l.runouts) out.push(count(l.runouts, "run-out"));
+    if (l.stumpings) out.push(count(l.stumpings, "stumping"));
+    return out.join(" · ") || "In the playing eleven";
+  }
+
+  function totals(info, rows, count = 11) {
+    const score = key => squadTotal(info.field, Object.fromEntries(info.field.map(id => {
+      const row = rows[id];
+      return [id, { pts: row[key], played: row.played, done: row.done }];
+    })), info.captainId, info.vcId, count);
+    return { now: score("pts"), finish: score("heading"), before: score("proj") };
+  }
+
+  const core = { statLine, totals, normName, parseSummary, dotCorrections, scorePlayer, matchPlayers, clockState, squadTotal, creditRunOutFallback,
                  SUMMARY_URL, DEMO_EVENT };
 
   if (typeof module !== "undefined" && module.exports) { module.exports = core; return; }
@@ -335,7 +359,7 @@
   function roundFixtures(data) {
     const r = activeRound(data);
     const list = (data.fixtures || []).filter((f) => f.round === r);
-    return demo && demoFixture ? [demoFixture, ...list] : list;
+    return demo && demoFixture && visible() ? [demoFixture, ...list] : list;
   }
   function teamFixtures(data, team) {
     return roundFixtures(data).filter((f) => f.home === team || f.away === team);
@@ -344,7 +368,7 @@
   function fxState(f) {
     const m = f.espn_event_id && matches[f.espn_event_id];
     if (m && m.state !== "pre") return m.state; // ESPN knows best (rain delays, overruns)
-    return clockState(f, nowMs());
+    return f.status === "post" ? "post" : clockState(f, nowMs());
   }
 
   // ---------------- network (only for started matches)
@@ -416,6 +440,7 @@
     }
     inflight = false;
     if (visible()) render();
+    else if (["squad", "versus"].includes(S().state.nav)) root.SCLabTools.refresh();
     schedule();
   }
   function schedule() {
@@ -426,7 +451,12 @@
     const now = nowMs();
     const active = roundFixtures(data).some((f) => f !== demoFixture && (fxState(f) === "in" ||
       (fxState(f) === "pre" && now >= new Date(f.start).getTime() - PRE_FETCH_MIN * 60e3)));
-    if (active && !document.hidden) pollTimer = setTimeout(refresh, POLL_MS);
+    if (document.hidden) return;
+    const retry = roundFixtures(data).some(f => errors[f.espn_event_id] && f.status !== "post");
+    const next = Math.min(...roundFixtures(data).filter(f => fxState(f) === "pre")
+      .map(f => Date.parse(f.start) - PRE_FETCH_MIN * 60e3 - now));
+    if (active || retry) pollTimer = setTimeout(refresh, POLL_MS);
+    else if (Number.isFinite(next) && next > 0) pollTimer = setTimeout(refresh, Math.min(next, 2147483647));
   }
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
 
@@ -516,9 +546,24 @@
         // match under way but he isn't on ESPN's team sheet: not in the XI (or ESPN hasn't posted it)
         if (m && Object.keys(m.players || {}).length) bits.push({ f, st, dnp: true });
         else { rest += ppg; bits.push({ f, st, waiting: true }); }
+      } else if (!matches[f.espn_event_id] && f.status !== "post") {
+        bits.push({ f, st, waiting: true });
+        rest += ppg;
       } else bits.push({ f, st, dnp: true });
     }
-    const done = fxs.every((f) => fxState(f) === "post");
+    // Replace settled estimates with the published round subtotal, keeping any later match.
+    const official = p.rounds?.find(h => h.round === r && h.games > 0);
+    const settled = bits.filter(b => b.f.status === "post");
+    let officialPoints = null;
+    if (!(demo && visible()) && official && settled.length && official.games <= settled.length &&
+        settled.every(b => b.st === "post")) {
+      officialPoints = official.points;
+      pts = officialPoints + bits.filter(b => !settled.includes(b) && b.sc).reduce((sum,b) => sum + b.sc.total, 0);
+      played = true;
+      let missing = official.games - settled.filter(b => b.pl).length;
+      for (const b of settled) if (!b.pl && missing > 0) { b.dnp = false; b.official = true; missing--; }
+    }
+    const done = bits.every(b => b.st === "post" && !b.waiting);
     const heading = Math.round(pts + rest);
     // price if he finishes on this pace (SuperCoach's formula, pricing_bbl.js)
     let dPrice = null;
@@ -528,23 +573,18 @@
       const formHistory = (p.rounds || []).filter((h) => h.final && h.round < r).map((h) => [h.round, h.points, h.games, h.price]);
       try { dPrice = PR.projectPrice({ price: p.price, points: heading, games, formHistory, K: data.pricing && data.pricing.K }) - p.price; } catch (e) { dPrice = null; }
     }
-    return { p, pts, played, done, left, liveNow, heading, bits, dPrice, outThisRound, proj: Math.round(ppg * fxs.length) };
+    const proj = outThisRound ? 0 : Math.round(p.proj?.round ?? ppg * fxs.length);
+    return { p, pts, played, done, left, liveNow, heading: left === fxs.length ? proj : heading,
+      bits, dPrice, outThisRound, officialPoints, proj };
+  }
+
+  function roundRows(data, players) {
+    const lines = roundLines(data);
+    return Object.fromEntries(players.map(p => [p.id, playerRound(data, p, lines[p.id])]));
   }
 
   // matches he missed (not in the XI) don't count as games for the price
   const r_dnp = (bits) => bits.filter((b) => b.dnp).length;
-
-  function statLine(b) {
-    const pl = b.pl, l = pl.line, out = [];
-    if (pl.batted) out.push(`${l.runs}${pl.bat && pl.bat.notOut ? "*" : ""} (${l.balls})`);
-    if (pl.bowled) out.push(`${l.wickets}-${l.conceded} (${pl.bowl ? pl.bowl.overs : ""})`);
-    const f = [];
-    if (l.catches) f.push(`${l.catches} ct`);
-    if (l.runouts) f.push(`${l.runouts} ro`);
-    if (l.stumpings) f.push(`${l.stumpings} st`);
-    if (f.length) out.push(f.join(" "));
-    return out.join(" ") || "in the XI";
-  }
 
   // ---------------- CSS (scoped, brand tokens only)
   function injectCss() {
@@ -627,6 +667,8 @@
 .slv-cap { font: 400 16px/1 var(--serif); color: var(--brand-ink); flex-shrink: 0; }
 .slv-cap.vc { color: var(--ink-2); }
 .slv-sub { display: flex; align-items: center; gap: 0 8px; flex-wrap: wrap; font: 400 12px/1.25 var(--ui); color: var(--ink-3); margin-top: 3px; }
+.slv-performance { flex-basis:100%; line-height:1.55; color:var(--ink-2); }
+.slv-performance b { display:block; font-weight:500; color:var(--ink); }
 .slv-sub .m { font-family: var(--num); }
 .slv-sub .live-dot { width: 5px; height: 5px; }
 .slv-pts { text-align: right; }
@@ -733,7 +775,7 @@
   function teamLogo(data, code, cls) {
     const t = data.teams && data.teams[code];
     const logo = t && t.espn && t.espn.logo;
-    return logo ? `<img class="${cls || "slv-logo"}" src="${esc(logo)}" alt="" loading="lazy" />` : "";
+    return logo ? `<img class="${cls || "slv-logo"}" src="${esc(logo)}" alt="" loading="lazy" onerror="this.hidden=true" />` : "";
   }
   function inningsOf(m, data, code) {
     if (!m) return null;
@@ -741,7 +783,7 @@
     const t = (m.teams || []).find((x) => x.espnId === String(espnId));
     if (!t || !t.innings.length) return null;
     const i = t.innings[t.innings.length - 1];
-    return { runs: i.runs, wickets: i.wickets, overs: i.overs, batting: i.isBatting && i.isCurrent };
+    return { runs: i.runs, wickets: i.wickets, overs: i.overs, batting: m.state === "in" && i.isBatting && i.isCurrent };
   }
   function scoreHtml(inn) {
     if (!inn) return "";
@@ -785,31 +827,40 @@
     const doubled = opts.doubler === p.id;
     const parts = [];
     const played = r.bits.filter((b) => b.pl);
-    if (played.length) {
-      for (const b of played) parts.push(`<span class="m">${esc(statLine(b))}</span>${b.st === "in" ? `<span class="live-dot" title="Playing now"></span>` : ""}`);
+    if (played.length || r.officialPoints != null) {
+      for (const b of played) {
+        const opp = b.f.home === p.team ? b.f.away : b.f.home;
+        const settled = b.f.status === "post" && r.officialPoints != null;
+        const score = settled ? "" : " · " + b.sc.total + " pts (est.)";
+        parts.push('<span class="slv-performance"><b>vs ' + esc(opp) + score + '</b> ' + esc(statLine(b)) + '</span>');
+      }
+      if (r.officialPoints != null) parts.push("<span>Confirmed " + r.officialPoints + " pts</span>");
+      if (r.left) parts.push("<span>" + r.left + " to play</span>");
     } else if (r.outThisRound) parts.push(`<span>${esc(p.avail.note)}</span>`);
     else {
       const nxt = r.bits.find((b) => b.st === "pre");
       const dnp = r.bits.find((b) => b.dnp);
       const waiting = r.bits.find((b) => b.waiting);
-      if (waiting) parts.push(`<span>Under way, waiting for ESPN</span>`);
+      if (waiting) parts.push(`<span>Awaiting scorecard</span>`);
       else if (nxt) { const opp = nxt.f.home === p.team ? nxt.f.away : nxt.f.home; parts.push(`<span>v ${esc(opp)}&ensp;${esc(fmtTime(nxt.f.start))}</span>`); }
       else if (dnp) parts.push(`<span>Not in the XI</span>`);
       else parts.push(`<span>Bye this round</span>`);
     }
     if (r.dPrice != null && !opts.bench) parts.push(`<span class="m ${r.dPrice > 0 ? "slv-up" : r.dPrice < 0 ? "slv-down" : ""}" title="Price change if he finishes the round on this pace">${esc(SC.fmtCash ? SC.fmtCash(r.dPrice) : signed(r.dPrice))}</span>`);
+    if (played.length && r.bits.some(b => b.waiting)) parts.push("<span>Awaiting scorecard</span>");
     if (opts.dropped) parts.push(`<span>lowest, not counting</span>`);
     const projCls = r.heading > r.proj + 0.5 ? "slv-up" : r.heading < r.proj - 0.5 ? "slv-down" : "";
-    const ptsTxt = r.played || r.done ? fmtInt(r.pts) : "&ndash;";
-    const isLiveNow = r.bits.some((b) => b.st === "in");
+    const ptsTxt = r.played || r.done ? fmtInt(r.pts * (doubled ? 2 : 1)) : "&ndash;";
+    const isLiveNow = r.liveNow;
     return `<div class="slv-row ${isLiveNow ? "is-live" : ""} ${r.outThisRound ? "is-out" : ""} ${opts.dropped ? "dropped" : ""} ${opts.bench ? "bench" : ""}" data-pid="${p.id}" tabindex="0">
       <div style="min-width:0">
         <div class="slv-name">${isC ? `<span class="slv-cap" title="Captain">C</span>` : isV ? `<span class="slv-cap vc" title="Vice-captain">VC</span>` : ""}<span class="n">${esc(p.name)}</span>${SC.teamBadgeHtml ? SC.teamBadgeHtml(p.team) : esc(p.team)}${isLiveNow ? `<span class="slv-live-tag">Live</span>` : ""}${availTag(p)}</div>
         <div class="slv-sub">${parts.join("")}</div>
       </div>
       <div class="slv-pts">
-        <div class="big ${r.played || r.done ? "" : "wait"}">${ptsTxt}${doubled && (r.played || r.done) ? `<span class="slv-x2">&times;2</span>` : ""}</div>
-        <div class="hd" title="Projected before the round: ${esc(fmtInt(r.proj))}. Heading for = so far plus the rest of his matches at his projection.">&rarr; <span class="${projCls}">${fmtInt(r.heading)}</span></div>
+        <div class="big ${r.played || r.done ? "" : "wait"}">${ptsTxt}</div>
+        ${doubled ? '<div class="hd">' + r.pts + ' × 2</div>' : ''}
+        <div class="hd" title="Projected before the round: ${esc(fmtInt(r.proj * (doubled ? 2 : 1)))}. Heading for = so far plus the rest of his matches at his projection.">&rarr; <span class="${projCls}">${fmtInt(r.heading * (doubled ? 2 : 1))}</span></div>
       </div>
     </div>`;
   }
@@ -826,30 +877,34 @@
     const rows = (ids) => ids.map((id) => byId[id]).filter(Boolean).map((p) => playerRound(data, p, lines[p.id]));
     const field = rows(info.field), bench = rows(info.bench);
     const count = (data.rules && data.rules.scoring_players) || 11;
-    const now = {}, fin = {};
-    for (const r of field) {
-      now[r.p.id] = { pts: r.pts, played: r.played, done: r.done };
-      fin[r.p.id] = { pts: r.heading, played: r.played || r.left > 0 || r.liveNow, done: true };
-    }
-    const T = squadTotal(info.field, now, info.captainId, info.vcId, count);
-    const H = squadTotal(info.field, fin, info.captainId, info.vcId, count);
-    const projBefore = squadTotal(info.field, Object.fromEntries(field.map((r) => [r.p.id, { pts: r.proj, played: r.proj > 0, done: true }])), info.captainId, info.vcId, count);
-    const started = field.filter((r) => r.played || r.done).length;
-    const dropped = field.some((r) => r.played || r.done) ? T.dropped : null;
-    const hCls = H.total > projBefore.total + 0.5 ? "slv-up" : H.total < projBefore.total - 0.5 ? "slv-down" : "";
+    const { now: T, finish: H, before: projBefore } = totals(info, Object.fromEntries(field.map(r => [r.p.id, r])), count);
+    const started = field.filter((r) => r.played).length;
+    const dropped = field.every((r) => r.played || r.done) ? T.dropped : null;
+    const baseline = info.demo ? null : root.SCLabTools.frozenTotal();
+    const before = baseline ?? projBefore.total;
+    const hCls = H.total > before ? "slv-up" : H.total < before ? "slv-down" : "";
     return `<div class="slv-card">
       <div class="slv-card-head"><div><div class="slv-card-title">${info.demo ? "Demo squad" : "Your squad"}</div><div class="slv-card-note">${started} of ${info.field.length} have played</div></div></div>
       <div class="slv-total">
         <div><span class="k">So far</span><span class="v">${fmtInt(T.total)}</span></div>
         <div><span class="k">Heading for</span><span class="v ${hCls}">${fmtInt(H.total)}</span></div>
-        <div><span class="k">Projected</span><span class="v sm">${fmtInt(projBefore.total)}</span></div>
+        <div><span class="k">${baseline == null ? "Pre-round" : "Frozen"}</span><span class="v sm">${fmtInt(before)}</span></div>
       </div>
-      <div class="slv-sec"><span>On field (${info.field.length})</span><span>Points, heading for</span></div>
+      <div class="slv-sec"><span>On field (${info.field.length})</span><span>Points → forecast</span></div>
       ${field.map((r) => squadRowHtml(data, info, r, { doubler: T.doubler, dropped: dropped === r.p.id })).join("")}
       ${bench.length ? `<div class="slv-sec"><span>Bench (${bench.length}), not counting</span><span></span></div>${bench.map((r) => squadRowHtml(data, info, r, { bench: true })).join("")}` : ""}
     </div>`;
   }
 
+  function pointSplit(pt) {
+    const bat = pt.runs + pt.sr_bonus + pt.runs_bonus;
+    const field = pt.catches + pt.runouts + pt.stumpings;
+    const bowl = pt.wickets + pt.wickets_bonus + pt.maidens + pt.dots + pt.extras + pt.economy_bonus;
+    return [[bat,"batting"],[bowl,"bowling"],[field,"fielding"]].filter(([n]) => n)
+      .map(([n,label]) => n + " " + label + " pts").join(" · ");
+  }
+
+  let detailed = false;
   function breakdownTable(data, m, teamEspnId, yours, scIdOf) {
     const ps = Object.values(m.players).filter((p) => p.team === teamEspnId);
     const batOrder = (p) => (p.bat ? p.bat.order : 50) * 100 + (p.bowl ? p.bowl.order : 99);
@@ -870,7 +925,8 @@
       const ds = p.batted ? (p.bat && p.bat.notOut ? (p.bat.active ? "batting" : "not out") : (p.bat && p.bat.dismissal) || "") : p.bowled ? "" : "did not bat";
       const z = (v) => (v ? "" : "z");
       return `<tr class="${mine ? "yours" : ""}" ${sid ? `data-pid="${sid}"` : ""}>
-        <td class="pl"><div class="nm"><span>${esc((sid && scName[sid]) || p.name)}</span>${p.captain ? `<span class="tag" title="Club captain">(c)</span>` : ""}${p.keeper ? `<span class="tag" title="Wicketkeeper">&dagger;</span>` : ""}${mine ? `<span title="In your squad" style="display:inline-flex">${icon("star", "mine")}</span>` : ""}${p.bat && p.bat.active && p.bat.notOut ? `<span class="slv-livebat" title="At the crease"></span>` : ""}</div>${ds ? `<div class="ds">${esc(ds)}</div>` : ""}</td>
+        <td class="pl"><div class="nm"><span>${esc((sid && scName[sid]) || p.name)}</span>${p.captain ? `<span class="tag" title="Club captain">(c)</span>` : ""}${p.keeper ? `<span class="tag" title="Wicketkeeper">&dagger;</span>` : ""}${mine ? `<span title="In your squad" style="display:inline-flex">${icon("star", "mine")}</span>` : ""}${p.bat && p.bat.active && p.bat.notOut ? `<span class="slv-livebat" title="At the crease"></span>` : ""}</div>${ds ? `<div class="ds">${esc(ds.replace(/&amp;/g, "&"))}</div>` : ""}</td>
+        <td class="slv-summary">${esc(statLine({pl:p}))}<small>${pointSplit(pt)}</small></td>
         <td class="${z(bat)}">${bat || "&ndash;"}</td>
         <td class="slv-hide-sm ${z(l.fours + l.sixes)}">${p.batted ? `${l.fours}/${l.sixes}` : "&ndash;"}</td>
         <td class="${z(bonus)}">${bonus ? `+${bonus}` : "&ndash;"}</td>
@@ -882,8 +938,8 @@
         <td class="sc">${sc.total}</td>
       </tr>`;
     });
-    return `<div class="slv-tablewrap"><table class="slv-table">
-      <thead><tr><th>Player</th><th title="Runs (balls)">R (B)</th><th class="slv-hide-sm">4s/6s</th><th title="Strike-rate bonus plus runs bonus">SR+</th><th title="Overs, maidens, runs, wickets">O-M-R-W</th><th class="slv-hide-sm">Econ</th><th class="slv-hide-sm" title="Dot balls (byes and leg-byes don't count)">Dots</th><th class="slv-hide-sm" title="Wides and no-balls, minus 1 each">Ext</th><th title="Catches, run-outs, stumpings">Field</th><th title="SuperCoach points">SC</th></tr></thead>
+    return `<div class="slv-tablewrap"><table class="slv-table ${detailed ? "detailed" : "simple"}">
+      <thead><tr><th>Player</th><th class="slv-summary">Performance</th><th title="Runs (balls)">R (B)</th><th class="slv-hide-sm">4s/6s</th><th title="Strike-rate bonus plus runs bonus">SR+</th><th title="Overs, maidens, runs, wickets">O-M-R-W</th><th class="slv-hide-sm">Econ</th><th class="slv-hide-sm" title="Dot balls (byes and leg-byes don't count)">Dots</th><th class="slv-hide-sm" title="Wides and no-balls, minus 1 each">Ext</th><th title="Catches, run-outs, stumpings">Field</th><th title="SuperCoach points">SC</th></tr></thead>
       <tbody>${rows.join("")}</tbody>
     </table></div>`;
   }
@@ -936,6 +992,7 @@
     return `<div class="slv-card">${head}
       ${result ? `<div class="slv-result">${esc(result)}</div>` : ""}
       <div class="slv-tabs-row"><div><div class="slv-card-title">SuperCoach points</div><div class="slv-card-note">${m.dotsExact ? "Checked ball by ball" : "Dots from the scorecard until the ball-by-ball loads"}</div></div><div class="slv-tabs" role="tablist">${tabs}</div></div>
+      <div class="tool-bar"><button type="button" class="btn sm" data-score-detail>${detailed ? "Show plain English" : "Show detailed stats"}</button><span>Match points before captain bonuses</span></div>
       ${breakdownTable(data, m, cur, yours, scIdOf)}
     </div>`;
   }
@@ -992,6 +1049,7 @@
   document.addEventListener("click", (e) => {
     const el = document.getElementById("liveViewRoot");
     if (!el || !el.contains(e.target)) return;
+    if (e.target.closest("[data-score-detail]")) { detailed = !detailed; render(); return; }
     const fx = e.target.closest("[data-slv-fx]");
     if (fx) { selectedFx = fx.dataset.slvFx; render(); return; }
     const tb = e.target.closest("[data-slv-team]");
@@ -1036,7 +1094,7 @@
   setTimeout(() => { if (S() && S().data) refresh(); }, 1500);
 
   root.SCLabLive = Object.assign({}, core, {
-    render, anyLive, previewMock, exitDemo, refresh,
+    render, roundRows, anyLive, previewMock, exitDemo, refresh,
     _state: () => ({ matches, selectedFx, demo, polling: !!pollTimer }),
   });
 })(typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : this);

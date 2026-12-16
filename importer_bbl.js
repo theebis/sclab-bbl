@@ -767,6 +767,12 @@
     const { state, saveState, renderAll, showToast } = window.SCLAB;
     const ids = {};
     Object.values(res.slots).forEach((id) => { if (id) ids[id] = true; });
+    if (rivalSave) {
+      const save = rivalSave;
+      close();
+      save({ ids, slots: res.slots, captainId: res.captainId, vcId: res.vcId, emergencies: res.emergencies });
+      return;
+    }
     state.squad.ids = ids;
     state.squad.slots = res.slots;
     state.squad.captainId = res.captainId;
@@ -802,7 +808,9 @@
     if (host) host.innerHTML = "";
   }
 
-  function open() {
+  let rivalSave = null;
+  function open(onRivalSave) {
+    rivalSave = typeof onRivalSave === "function" ? onRivalSave : null;
     injectStyles();
     ui.open = true;
     ui.step = "choose";
@@ -917,7 +925,7 @@
         <div class="im-dlg">
           <div class="im-head">
             <div>
-              <div class="im-title" id="imTitle">Import squad</div>
+              <div class="im-title" id="imTitle">${rivalSave ? "Import opponent" : "Import squad"}</div>
               <div class="im-sub">Screenshot or pasted player list for BBL|16</div>
             </div>
             <button type="button" class="icon-btn" id="imClose" aria-label="Close">${ic("x")}</button>

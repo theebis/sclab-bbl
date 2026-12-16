@@ -457,6 +457,20 @@ def build(raw, now=None, model="auto", avail="auto"):
     }
 
 
+def retain_event_ids(data, previous):
+    """A partial ESPN response must not disconnect unchanged fixtures from Live."""
+    if data["season"] != previous.get("season"):
+        return
+
+    def key(f):
+        return f["id"], f["home"], f["away"], f["start"]
+
+    known = {key(f): f["espn_event_id"] for f in previous.get("fixtures", []) if f.get("espn_event_id")}
+    for fixture in data["fixtures"]:
+        if not fixture.get("espn_event_id") and key(fixture) in known:
+            fixture["espn_event_id"] = known[key(fixture)]
+
+
 def save_history(data):
     os.makedirs(HIST_DIR, exist_ok=True)
     for r in data["rounds"]:
@@ -481,6 +495,9 @@ def main(argv):
         with open(raw_path, "w", encoding="utf-8") as f:
             json.dump(raw, f, ensure_ascii=False)
     data = build(raw)
+    if os.path.isfile(OUT):
+        with open(OUT, encoding="utf-8") as f:
+            retain_event_ids(data, json.load(f))
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
     save_history(data)

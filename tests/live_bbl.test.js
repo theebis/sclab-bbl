@@ -102,3 +102,29 @@ test("clock state: pre before the start, in for 3.5 h, then post", () => {
 test("every fixture has an ESPN event id to poll", () => {
   assert.equal(data.fixtures.filter((f) => !f.espn_event_id).length, 0);
 });
+
+test("plain English stats distinguish not out, runs conceded and partial overs", () => {
+  const pl = { batted:true, bowled:true, bat:{notOut:true}, bowl:{overs:"4"},
+    line:{runs:5, balls:3, wickets:1, conceded:48, catches:2} };
+  assert.equal(L.statLine({pl}), "5 runs off 3 balls, not out · 1 wicket, 48 runs conceded in 4 overs · 2 catches");
+  pl.bowl.overs = "3.1";
+  assert.match(L.statLine({pl}), /3 overs and 1 ball/);
+});
+
+test("live and forecast share the captain multiplier, VC takes over only after a confirmed absence", () => {
+  const info = {field:[1,2,3],captainId:1,vcId:2};
+  const rows = {
+    1:{pts:145,heading:202,proj:113,played:true,done:false},
+    2:{pts:59,heading:107,proj:95,played:true,done:false},
+    3:{pts:62,heading:109,proj:94,played:true,done:false},
+  };
+  const totals = L.totals(info,rows,2);
+  assert.equal(totals.now.total,352);
+  assert.equal(totals.finish.total,513);
+  assert.equal(totals.before.total,321);
+  rows[1] = {pts:0,heading:0,proj:113,played:false,done:false};
+  assert.equal(L.totals(info,rows,2).now.total,121);
+  rows[1].done = true;
+  assert.equal(L.totals(info,rows,2).now.total,180);
+  assert.equal(L.totals(info,rows,2).finish.total,323);
+});

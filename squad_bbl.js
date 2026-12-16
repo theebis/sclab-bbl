@@ -253,12 +253,15 @@ button.loop-row:hover { background: var(--hov); }
   function renderSquad() {
     const root = document.getElementById("squadViewRoot");
     if (!root || !window.SCLAB) return;
-    const { data, state, esc, ic, fmtPrice, fmtCash, teamBadgeHtml, openInspector, saveState, getSquadPlayers, addPlayerToSquad, removePlayerFromSquad } = window.SCLAB;
+    const { data, esc, ic, fmtPrice, fmtCash, teamBadgeHtml, openInspector, saveState, getSquadPlayers, addPlayerToSquad, removePlayerFromSquad } = window.SCLAB;
     if (!data) return;
     injectCss();
 
     const cap = (data.rules && data.rules.salary_cap) || 2000000;
-    const players = getSquadPlayers();
+    const tools = window.SCLabTools;
+    const frozen = tools.selected();
+    const state = frozen ? { squad: structuredClone(frozen.squad) } : window.SCLAB.state;
+    const players = frozen ? tools.restorePlayers(frozen) : getSquadPlayers();
     const byId = Object.fromEntries(players.map((p) => [p.id, p]));
 
     // keep the slot map consistent with the squad
@@ -274,7 +277,7 @@ button.loop-row:hover { background: var(--hov); }
 
     // sensible C / VC when none set
     const fieldIds = FIELD_SLOTS.map((s) => state.squad.slots[s.key]).filter(Boolean);
-    if (!state.squad.captainId && fieldIds.length) {
+    if (!frozen && !state.squad.captainId && fieldIds.length) {
       const top = [...fieldIds].map((id) => byId[id]).sort((a, b) => b.projRound - a.projRound);
       state.squad.captainId = top[0] ? top[0].id : null;
       if (!state.squad.vcId && top[1]) state.squad.vcId = top[1].id;
@@ -303,6 +306,11 @@ button.loop-row:hover { background: var(--hov); }
     const projCash = players.reduce((s, p) => s + p.projChange, 0);
     const dgrInSquad = players.filter((p) => p.nextGames >= 2).length;
     const activeRound = data.status.live_round ?? data.status.upcoming_round ?? 1;
+
+    if (!frozen) tools.capture();
+    const live = !frozen && players.length && (data.status.live_round || data.status.is_lockout)
+      ? tools.score(state.squad) : null;
+    if (live) droppedId = fieldIds.every(id => live.rows[id].played || live.rows[id].done) ? live.now.dropped : null;
 
     // VC loophole
     const fmtDate = window.SCLabSchedule ? window.SCLabSchedule.fmtDateShort : () => "";
@@ -340,7 +348,7 @@ button.loop-row:hover { background: var(--hov); }
       const isVc = p && p.id === state.squad.vcId;
       const isEmg = p && !!emg[p.id];
       const isDrop = p && p.id === droppedId;
-      const locked = p && p.nextLock && Date.now() >= new Date(p.nextLock).getTime();
+      const locked = !frozen && p && p.nextLock && Date.now() >= new Date(p.nextLock).getTime();
 
       if (!p) {
         return `
@@ -365,14 +373,14 @@ button.loop-row:hover { background: var(--hov); }
               <div class="sq-meta">
                 <span>${esc(p.positions.join("/"))}</span>
                 <span class="num">${fmtPrice(p.price)}</span>
-                ${dgr ? `<span class="dbl" title="${p.nextGames} matches this round"><span class="num">${p.nextGames}</span> matches</span>` : bye ? `<span class="bye">Bye</span>` : ""}
+                ${live ? `<span title="Points needed to hold this price">BE ${p.beRound ?? "&ndash;"}</span>` : dgr ? `<span class="dbl" title="${p.nextGames} matches this round"><span class="num">${p.nextGames}</span> matches</span>` : bye ? `<span class="bye">Bye</span>` : ""}
                 ${av ? `<span class="avail-tag" title="${esc(av.note || "")}">${esc(av.tag)}</span>` : ""}
                 ${locked ? `<span class="lk" title="His club has started">${ic("lock")}Locked</span>` : ""}
               </div>
             </div>
             <div class="sq-card-right">
-              <div class="sq-proj">${Math.round(p.projRound * (isCap ? 2 : 1))}${isCap ? `<span class="x2">&times;2</span>` : ""}</div>
-              <div class="sq-be">BE ${p.beRound === null ? "&ndash;" : p.beRound}</div>
+              ${live ? tools.card(live, p.id) : `<div class="sq-proj">${Math.round(p.projRound * (isCap ? 2 : 1))}${isCap ? '<span class="x2">×2</span>' : ""}</div>`}
+              ${live ? "" : `<div class="sq-be">BE ${p.beRound ?? "&ndash;"}</div>`}
             </div>
           </div>
           <div class="sq-card-actions">
@@ -385,6 +393,7 @@ button.loop-row:hover { background: var(--hov); }
               `}
               <button type="button" class="sq-mini-btn" data-sq-swap="${slot.key}" title="Move to another slot (dual-position players can swing)">${ic(isSel ? "x" : "swap")}<span>${isSel ? "Cancel" : "Swap"}</span></button>
             </div>
+            ${live ? tools.progress(live.rows[p.id]) : ""}
             <button type="button" class="sq-rm-btn" data-sq-remove="${p.id}" title="Remove from squad" aria-label="Remove ${esc(p.name)}">${ic("x")}</button>
           </div>
         </div>`;
@@ -458,12 +467,13 @@ button.loop-row:hover { background: var(--hov); }
           </div>
         </div>
 
-        <div class="score-strip">
+        ${tools.switcher(frozen)}
+        ${live ? tools.strip(live, remainingCap, players) : `<div class="score-strip">
           <div><span class="k">Cap left</span><span class="v ${remainingCap < 0 ? "down" : ""}">${fmtPrice(remainingCap)}</span><span class="s">Spent <span class="num">${fmtPrice(totalCost)}</span> of <span class="num">${fmtPrice(cap)}</span></span></div>
-          <div><span class="k">Round ${activeRound} projected</span><span class="v">${Math.round(projTotal)}</span><span class="s">Best 11 plus captain, <span class="num">${fieldPlayers.length}</span> of 12 picked</span></div>
+          <div><span class="k">Round ${frozen?.round ?? activeRound} projected</span><span class="v">${Math.round(projTotal)}</span><span class="s">Best 11 plus captain, <span class="num">${fieldPlayers.length}</span> of 12 picked</span></div>
           <div><span class="k">Projected cash</span><span class="v ${projCash > 0 ? "up" : projCash < 0 ? "down" : ""}">${fmtCash(projCash)}</span><span class="s"><span class="num">${dgrInSquad}</span> playing twice</span></div>
           <div><span class="k">Emergencies</span><span class="v">${emgCount}<span class="dim-3" style="font-size:24px"> / 3</span></span><span class="s">One per position, set by hand</span></div>
-        </div>
+        </div>`}
 
         <div class="sq-layout">
           <section class="sq-field">
@@ -506,6 +516,21 @@ button.loop-row:hover { background: var(--hov); }
       </div>
       ${pickerHtml}
     `;
+
+    tools.bindSwitcher(root, () => {
+      selectedSlotKey = pickerSlotKey = null;
+      renderSquad();
+    });
+    if (frozen) {
+      root.querySelectorAll(".controls, .sq-card-actions, .sq-side .sq-panel + .sq-panel, .sq-swap-banner").forEach(el => el.remove());
+      root.querySelector(".sq-panel-sub").textContent = "E marks an emergency";
+      root.querySelectorAll("[data-sq-slot]").forEach(el => {
+        el.removeAttribute("role");
+        el.removeAttribute("tabindex");
+        if (el.classList.contains("empty")) el.textContent = "Empty slot";
+      });
+      return;
+    }
 
     // bindings
     const slotClick = (el) => {
