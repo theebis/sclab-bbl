@@ -48,10 +48,6 @@
   .tool-row small { font-size:11.5px }
 }
 
-.slv-table.simple tr > :not(:first-child,:last-child,.slv-summary),
-.slv-table.detailed .slv-summary { display:none }
-.slv-table.simple .slv-summary { text-align:left; white-space:normal; font:400 13px/1.5 var(--ui) }
-.slv-table.simple small { display:block; color:var(--ink-3); font-size:12px }
 .slv .tool-bar { margin:8px 0 12px }
 @media(max-width:760px) {
   #squadViewRoot .sq-card-right { flex-wrap:wrap; gap:6px }
@@ -59,10 +55,6 @@
   #squadViewRoot .sq-grid.cols-5 { grid-template-columns:repeat(2,minmax(0,1fr)) }
   #squadViewRoot .sq-layout { grid-template-columns:minmax(0,1fr) }
   #squadViewRoot .sq-name { white-space:normal; overflow-wrap:anywhere }
-  .slv-table.simple td.pl { min-width:0; width:31% }
-  .slv-table.simple td, .slv-table.simple th { padding:9px 4px }
-  .slv-table.simple td.pl .nm { font-size:13px; overflow-wrap:anywhere }
-  .slv-table.simple .slv-summary { font-size:12px }
 }
 @media(max-width:380px) {
   .lock-read span { display:none }
@@ -73,9 +65,6 @@
 #squadViewRoot .sq-card:has(.game-progress) .sq-mini-btn span { display:none }
 #squadViewRoot .game-progress { margin-left:auto; margin-right:4px }
 #squadViewRoot .is-cap .sq-proj { color:var(--hi) }
-.slv-table.simple td.pl .ds { display:none }
-.slv-table.simple td.sc { vertical-align:middle }
-.slv-table.simple .slv-summary small { color:var(--ink-2) }
 @media(max-width:760px) {
   #squadViewRoot .game-progress { order:3; width:100%; justify-content:flex-start }
 }
@@ -92,12 +81,8 @@
 .mode-pick button:hover { background:var(--hov) }
 .mode-pick button[aria-pressed=true] { background:var(--raise); color:var(--ink); font-weight:600 }
 .mode-pick button:disabled { opacity:.45; cursor:default }
-#liveViewRoot .slv-roster .slv-row { grid-template-columns:18px minmax(0,1fr) auto; gap:5px; align-items:center }
-.slv-expand { align-self:stretch; font:400 21px/1 var(--ui); color:var(--ink-3) }
-.slv-expand:hover { color:var(--ink) }
-.slv-expand[aria-expanded=true] { transform:rotate(90deg) }
-#liveViewRoot .slv-roster[data-density=full] .slv-row { grid-template-columns:minmax(0,1fr) auto }
-.slv-roster[data-density=full] .slv-expand,.slv-roster .expanded .slv-brief,
+#liveViewRoot .slv-roster .slv-row { grid-template-columns:minmax(0,1fr) auto; gap:5px; align-items:center }
+.slv-roster .expanded .slv-brief,
 .slv-roster[data-density=scores] .slv-brief { display:none }
 #liveViewRoot .slv-roster .slv-row:not(.expanded) :is(.slv-sub,.slv-math) { display:none }
 .slv-brief { color:var(--ink-2); margin-top:3px; font:400 12px/1.2 var(--ui); white-space:nowrap; overflow:hidden; text-overflow:ellipsis }

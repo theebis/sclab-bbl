@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>SC Lab BBL|16</title>
-  <meta name="description" content="SC Lab for SuperCoach BBL|16: exact breakevens, captain odds, a doubles and bye planner, a 17-player squad builder and live ball-by-ball scores." />
+  <meta name="description" content="SC Lab for SuperCoach BBL|16: exact breakevens, captain odds, a 17-player squad builder and live ball-by-ball scores." />
   <meta name="theme-color" content="#060708" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B0E1C'/%3E%3Cg fill='none' stroke='%23EEEDF0' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' transform='translate(9 6) scale(.82)'%3E%3Cpath d='M37 14H63'/%3E%3Cpath d='M42 14V27C42 31 40 33.5 36.5 35.5C29 40 31 49.5 39 52.5L67.5 63C72 64.7 75 68 77 72.5L81.5 83C83.5 88 80.5 92 75 92H25C19.5 92 16.5 87.5 19.5 83L30 67'/%3E%3Cpath d='M58 14V27C58 30 59.5 32.5 62 34.5L65 37'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="manifest" href="manifest.webmanifest" />
@@ -519,7 +519,7 @@
       .insp-body { padding: 16px 18px 40px; }
 
       .mobile-bar {
-        display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+        display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
         background: var(--ground) var(--grain) repeat fixed; border-top: 1px solid var(--line); padding: 0 4px env(safe-area-inset-bottom);
       }
       .mob-tab { position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px 0 11px; font: 500 11.5px/1 var(--ui); color: var(--ink-3); }
@@ -532,7 +532,7 @@
       *, *::before, *::after { transition-duration: 0ms !important; }
     }
   </style>
-  <link rel="stylesheet" href="tools_bbl.css?v=2">
+  <link rel="stylesheet" href="tools_bbl.css?v=3">
   <link rel="stylesheet" href="trade_advisor.css?v=1">
 </head>
 <body data-nav="market">
@@ -575,7 +575,6 @@
       </div>
       <nav class="mast-nav" aria-label="Main">
         <button type="button" class="mast-tab active" data-nav="market"><svg class="ic" aria-hidden="true"><use href="#i-list-ordered"/></svg><span>Market</span><span class="cnt" id="cntAll">&ndash;</span></button>
-        <button type="button" class="mast-tab" data-nav="schedule"><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"/></svg><span>Planner</span><span class="cnt" id="cntRounds">9R</span></button>
         <button type="button" class="mast-tab" data-nav="squad"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span>My squad</span><span class="cnt" id="cntSquad">0/17</span></button>
         <button type="button" class="mast-tab" data-nav="versus"><svg class="ic" aria-hidden="true"><use href="#i-versus"/></svg><span>Versus</span></button>
         <button type="button" class="mast-tab" data-nav="trades"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg><span>Trade advisor</span></button>
@@ -653,7 +652,6 @@
       </div>
     </section>
 
-    <section id="scheduleViewRoot" style="display:none;"></section>
     <section id="squadViewRoot" style="display:none;"></section>
     <section id="toolsRoot" hidden></section>
     <section id="liveViewRoot" style="display:none;"></section>
@@ -661,7 +659,6 @@
 
   <nav class="mobile-bar" aria-label="Main">
     <button type="button" class="mob-tab active" data-nav="market"><svg class="ic" aria-hidden="true"><use href="#i-list-ordered"/></svg><span>Market</span></button>
-    <button type="button" class="mob-tab" data-nav="schedule"><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"/></svg><span>Planner</span></button>
     <button type="button" class="mob-tab" data-nav="squad"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span>My squad</span></button>
     <button type="button" class="mob-tab" data-nav="versus"><svg class="ic" aria-hidden="true"><use href="#i-versus"/></svg><span>Versus</span></button>
         <button type="button" class="mob-tab" data-nav="trades"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg><span>Trades</span></button>
@@ -709,13 +706,13 @@
   <script src="pricing_bbl.js?v=1"></script>
   <script src="scoring_bbl.js?v=1"></script>
   <script src="grain_bbl.js?v=5"></script>
-  <script src="schedule_bbl.js?v=4"></script>
+  <script src="schedule_bbl.js?v=5"></script>
   <script src="squad_bbl.js?v=10"></script>
   <script src="captains_bbl.js?v=3"></script>
   <script src="share_bbl.js?v=2"></script>
   <script src="importmatch_bbl.js?v=1"></script>
   <script src="importer_bbl.js?v=2"></script>
-  <script src="live_bbl.js?v=10"></script>
+  <script src="live_bbl.js?v=11"></script>
   <script src="tools_bbl.js?v=2"></script>
   <script src="trade_engine.js?v=6"></script>
   <script src="trade_advisor.js?v=5"></script>
@@ -728,7 +725,7 @@
     const G = window.SCLabGrain;
 
     const state = {
-      nav: "market", // market | schedule | squad | live
+      nav: "market", // market | squad | live
       view: "all",   // all | dgr | cows | dpp | unavail | squad | watch
       pos: "ALL",    // ALL | WKP | BAT | BWL
       club: null,    // null or team code
@@ -994,7 +991,6 @@
       const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
       setT("cntAll", computed.length);
       setT("cntSquad", `${sq.length}/17`);
-      setT("cntRounds", `${(data.rounds || []).length}R`);
       setT("cntLive", `R${r}`);
       setT("cntDgr", computed.filter((p) => p.nextGames >= 2).length);
       setT("cntCows", computed.filter(isCow).length);
@@ -1226,14 +1222,12 @@
       document.body.dataset.nav = state.nav;
       renderChrome();
       document.getElementById("marketView").style.display = state.nav === "market" ? "block" : "none";
-      document.getElementById("scheduleViewRoot").style.display = state.nav === "schedule" ? "block" : "none";
       document.getElementById("squadViewRoot").style.display = state.nav === "squad" ? "block" : "none";
       document.getElementById("liveViewRoot").style.display = state.nav === "live" ? "block" : "none";
       const tools = ["trades", "versus"].includes(state.nav);
       document.getElementById("toolsRoot").hidden = !tools;
       if (tools) window.SCLabTools.render();
       if (state.nav === "market") renderMarket();
-      if (state.nav === "schedule") window.SCLabSchedule.render();
       if (state.nav === "squad") window.SCLabSquad.render();
       if (state.nav === "live" && window.SCLabLive) window.SCLabLive.render();
       paintSurfaces();
@@ -1411,7 +1405,7 @@
 
     function applyHashNav() {
       const h = (location.hash || "").replace(/^#/, "");
-      if (h === "schedule" || h === "planner") state.nav = "schedule";
+      if (h === "schedule" || h === "planner") state.nav = "market";
       else if (h === "squad" || h === "market" || h === "live" || h === "versus" || h === "trades") state.nav = h;
     }
 

@@ -103,12 +103,12 @@ test("every fixture has an ESPN event id to poll", () => {
   assert.equal(data.fixtures.filter((f) => !f.espn_event_id).length, 0);
 });
 
-test("plain English stats distinguish not out, runs conceded and partial overs", () => {
+test("cricket figures distinguish not out, runs conceded and partial overs", () => {
   const pl = { batted:true, bowled:true, bat:{notOut:true}, bowl:{overs:"4"},
     line:{runs:5, balls:3, wickets:1, conceded:48, catches:2} };
-  assert.equal(L.statLine({pl}), "5 runs off 3 balls, not out · 1 wicket, 48 runs conceded in 4 overs · 2 catches");
+  assert.equal(L.statLine({pl}), "5* (3) · 1/48 (4) · 2 ct");
   pl.bowl.overs = "3.1";
-  assert.match(L.statLine({pl}), /3 overs and 1 ball/);
+  assert.match(L.statLine({pl}), /3\.1/);
 });
 
 test("live and forecast share the captain multiplier, VC takes over only after a confirmed absence", () => {
@@ -129,13 +129,16 @@ test("live and forecast share the captain multiplier, VC takes over only after a
   assert.equal(L.totals(info,rows,2).finish.total,323);
 });
 
-test("compact summaries combine a double round in plain English and keep drop status", () => {
-  const line = (runs, balls, wickets) => ({pl:{line:{runs,balls,wickets}}});
-  const row = {bits:[line(5,3,1)],played:true,left:1};
-  assert.equal(L.summaryLine(row,false),"5 runs off 3 balls · 1 wicket · 1 to play");
-  row.bits.push(line(22,13,2));
+test("new live match resets double-round figures even with a pending XI", () => {
+  const first = {st:"post",pl:{batted:true,line:{runs:25,balls:14}}};
+  const row = {bits:[first],left:1};
+  assert.equal(L.summaryLine(row,false),"25 (14) · 1 to play");
   row.left = 0;
-  row.done = true;
-  assert.equal(L.summaryLine(row,true),"Not counted · 27 runs off 16 balls · 3 wickets");
+  row.bits.push({st:"in",waiting:true});
+  assert.equal(L.summaryLine(row,false),"Pending");
+  row.bits[1] = {st:"in",pl:{line:{}}};
+  assert.equal(L.summaryLine(row,false),"XI");
+  row.bits[1].pl = {batted:true,line:{runs:2,balls:3}};
+  assert.equal(L.summaryLine(row,true),"Not counted · 2 (3)");
   assert.equal(L.summaryLine({bits:[]},false),"Bye");
 });

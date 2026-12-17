@@ -284,17 +284,18 @@
 
   function statLine({ pl }) {
     const l = pl.line, out = [];
-    const count = (n, noun, plural = noun + "s") => n + " " + (n === 1 ? noun : plural);
-    if (pl.batted) out.push(count(l.runs, "run") + " off " + count(l.balls, "ball") + (pl.bat?.notOut ? ", not out" : ""));
-    if (pl.bowled) {
-      const [overs, balls] = String(pl.bowl?.overs ?? 0).split(".").map(Number);
-      const duration = count(overs, "over") + (balls ? " and " + count(balls, "ball") : "");
-      out.push(count(l.wickets, "wicket") + ", " + count(l.conceded, "run") + " conceded in " + duration);
-    }
-    if (l.catches) out.push(count(l.catches, "catch", "catches"));
-    if (l.runouts) out.push(count(l.runouts, "run-out"));
-    if (l.stumpings) out.push(count(l.stumpings, "stumping"));
-    return out.join(" · ") || "In the playing eleven";
+    if (pl.batted) out.push(l.runs + (pl.bat?.notOut ? "*" : "") + " (" + l.balls + ")");
+    if (pl.bowled) out.push(l.wickets + "/" + l.conceded + " (" + (pl.bowl?.overs ?? 0) + ")");
+    if (l.catches) out.push(l.catches + " ct");
+    if (l.runouts) out.push(l.runouts + " ro");
+    if (l.stumpings) out.push(l.stumpings + " st");
+    return out.join(" · ") || "XI";
+  }
+
+  // Keep points round-wide, but isolate the live fixture even before its XI arrives.
+  function displayBits(row) {
+    const live = row.bits.filter(b => b.st === "in");
+    return live.length ? live : row.bits;
   }
 
   function totals(info, rows, count = 11) {
@@ -306,20 +307,17 @@
   }
 
   function summaryLine(row, dropped) {
-    const lines = row.bits.filter(b => b.pl).map(b => b.pl.line);
-    const sum = key => lines.reduce((n,l) => n + (l[key] || 0),0);
-    const parts = [];
-    if (dropped) parts.push("Not counted");
-    if (sum("balls") || sum("runs")) parts.push(sum("runs") + (sum("runs") === 1 ? " run off " : " runs off ") + sum("balls") + (sum("balls") === 1 ? " ball" : " balls"));
-    if (sum("wickets") || (!sum("balls") && sum("bowlBalls"))) parts.push(sum("wickets") + (sum("wickets") === 1 ? " wicket" : " wickets"));
-    if (sum("catches")) parts.push(sum("catches") + (sum("catches") === 1 ? " catch" : " catches"));
-    if (row.outThisRound) parts.push("Unavailable");
-    else if (row.bits.some(b => b.waiting)) parts.push("Awaiting scorecard");
-    else if (!row.bits.length) parts.push("Bye");
-    else if (row.done && !row.played) parts.push("Did not play");
-    else if (row.left && parts.length < 3) parts.push(row.left + " to play");
-    else if (row.done && parts.length < 3) parts.push("Finished");
-    return parts.join(" · ") || "In progress";
+    const bits = displayBits(row);
+    const parts = dropped ? ["Not counted"] : [];
+    for (const b of bits) {
+      if (b.pl) parts.push(statLine(b));
+      else if (b.waiting) parts.push("Pending");
+      else if (b.dnp) parts.push("DNP");
+    }
+    if (row.outThisRound) parts.push("Out");
+    else if (!bits.length) parts.push("Bye");
+    else if (row.left) parts.push(row.left + " to play");
+    return parts.join(" · ") || "—";
   }
 
   const core = { statLine, summaryLine, totals, normName, parseSummary, dotCorrections, scorePlayer, matchPlayers, clockState, squadTotal, creditRunOutFallback,
@@ -853,7 +851,7 @@
     const pref = localStorage.getItem("sclab_bbl_live_density");
     if (Object.hasOwn(layouts,pref)) density = pref;
   } catch {}
-  const expanded = new Set();
+
 
   function squadRowHtml(data, info, r, opts) {
     const p = r.p;
@@ -861,35 +859,35 @@
     const isC = info.captainId === p.id, isV = info.vcId === p.id;
     const doubled = opts.doubler === p.id;
     const parts = [];
-    const played = r.bits.filter((b) => b.pl);
-    if (played.length || r.officialPoints != null) {
+    const bits = displayBits(r);
+    const played = bits.filter((b) => b.pl);
+    if (played.length || (r.officialPoints != null && !bits.some(b => b.st === "in"))) {
       for (const b of played) {
         const opp = b.f.home === p.team ? b.f.away : b.f.home;
         const settled = b.f.status === "post" && r.officialPoints != null;
         const score = settled ? "" : " · " + b.sc.total + " pts (est.)";
         parts.push('<span class="slv-performance"><b>vs ' + esc(opp) + score + '</b> ' + esc(statLine(b)) + '</span>');
       }
-      if (r.officialPoints != null) parts.push("<span>Confirmed " + r.officialPoints + " pts</span>");
+      if (r.officialPoints != null && !r.liveNow) parts.push("<span>Confirmed " + r.officialPoints + " pts</span>");
       if (r.left) parts.push("<span>" + r.left + " to play</span>");
     } else if (r.outThisRound) parts.push(`<span>${esc(p.avail.note)}</span>`);
     else {
-      const nxt = r.bits.find((b) => b.st === "pre");
-      const dnp = r.bits.find((b) => b.dnp);
-      const waiting = r.bits.find((b) => b.waiting);
+      const nxt = bits.find((b) => b.st === "pre");
+      const dnp = bits.find((b) => b.dnp);
+      const waiting = bits.find((b) => b.waiting);
       if (waiting) parts.push(`<span>Awaiting scorecard</span>`);
       else if (nxt) { const opp = nxt.f.home === p.team ? nxt.f.away : nxt.f.home; parts.push(`<span>v ${esc(opp)}&ensp;${esc(fmtTime(nxt.f.start))}</span>`); }
       else if (dnp) parts.push(`<span>Not in the XI</span>`);
       else parts.push(`<span>Bye this round</span>`);
     }
     if (r.dPrice != null && !opts.bench) parts.push(`<span class="m ${r.dPrice > 0 ? "slv-up" : r.dPrice < 0 ? "slv-down" : ""}" title="Price change if he finishes the round on this pace">${esc(SC.fmtCash ? SC.fmtCash(r.dPrice) : signed(r.dPrice))}</span>`);
-    if (played.length && r.bits.some(b => b.waiting)) parts.push("<span>Awaiting scorecard</span>");
+    if (played.length && bits.some(b => b.waiting)) parts.push("<span>Awaiting scorecard</span>");
     if (opts.dropped) parts.push(`<span>lowest, not counting</span>`);
     const projCls = r.heading > r.proj + 0.5 ? "slv-up" : r.heading < r.proj - 0.5 ? "slv-down" : "";
     const ptsTxt = r.played || r.done ? fmtInt(r.pts * (doubled ? 2 : 1)) : "&ndash;";
     const isLiveNow = r.liveNow;
-    const open = expanded.has(p.id) || density === "full";
+    const open = density === "full";
     return `<div class="slv-row ${open ? "expanded" : ""} ${isLiveNow ? "is-live" : ""} ${r.outThisRound ? "is-out" : ""} ${opts.dropped ? "dropped" : ""} ${opts.bench ? "bench" : ""}" data-pid="${p.id}" tabindex="0">
-      <button class="slv-expand" type="button" data-expand="${p.id}" aria-label="Match details for ${esc(p.name)}" aria-expanded="${open}">›</button>
       <div style="min-width:0">
         <div class="slv-name">${isC ? `<span class="slv-cap" title="Captain">C${doubled ? " ×2" : ""}</span>` : isV ? `<span class="slv-cap vc" title="Vice-captain">VC${doubled ? " ×2" : ""}</span>` : ""}<span class="n">${esc(p.name)}</span>${SC.teamBadgeHtml ? SC.teamBadgeHtml(p.team) : esc(p.team)}${isLiveNow ? `<span class="slv-live-tag">Live</span>` : ""}${availTag(p)}</div>
         <div class="slv-brief">${summaryLine(r,opts.dropped)}</div>
@@ -930,21 +928,12 @@
         <div><span class="k">Heading for</span><span class="v ${hCls}">${fmtInt(H.total)}</span></div>
         <div><span class="k">Projected</span><span class="v sm">${fmtInt(before)}</span></div>
       </div>
-      <div class="slv-sec"><span>On field (${info.field.length})</span><span>Points → forecast</span></div>
+      <div class="slv-sec"><span>On field (${info.field.length})</span><span>Round pts → forecast</span></div>
       ${field.map((r) => squadRowHtml(data, info, r, { doubler: T.doubler, dropped: dropped === r.p.id })).join("")}
       ${bench.length ? `<div class="slv-sec"><span>Bench (${bench.length}), not counting</span><span></span></div>${bench.map((r) => squadRowHtml(data, info, r, { bench: true })).join("")}` : ""}
     </div>`;
   }
 
-  function pointSplit(pt) {
-    const bat = pt.runs + pt.sr_bonus + pt.runs_bonus;
-    const field = pt.catches + pt.runouts + pt.stumpings;
-    const bowl = pt.wickets + pt.wickets_bonus + pt.maidens + pt.dots + pt.extras + pt.economy_bonus;
-    return [[bat,"batting"],[bowl,"bowling"],[field,"fielding"]].filter(([n]) => n)
-      .map(([n,label]) => n + " " + label + " pts").join(" · ");
-  }
-
-  let detailed = false;
   function breakdownTable(data, m, teamEspnId, yours, scIdOf) {
     const ps = Object.values(m.players).filter((p) => p.team === teamEspnId);
     const batOrder = (p) => (p.bat ? p.bat.order : 50) * 100 + (p.bowl ? p.bowl.order : 99);
@@ -962,11 +951,10 @@
       const econ = p.bowled && l.bowlBalls ? (6 * l.conceded / l.bowlBalls).toFixed(2) : "";
       const ex = l.wides + l.noballs;
       const fld = [l.catches ? `${l.catches} ct` : "", l.runouts ? `${l.runouts} ro` : "", l.stumpings ? `${l.stumpings} st` : ""].filter(Boolean).join(" ");
-      const ds = p.batted ? (p.bat && p.bat.notOut ? (p.bat.active ? "batting" : "not out") : (p.bat && p.bat.dismissal) || "") : p.bowled ? "" : "did not bat";
+      const ds = p.batted && !p.bat?.notOut ? p.bat?.dismissal : "";
       const z = (v) => (v ? "" : "z");
       return `<tr class="${mine ? "yours" : ""}" ${sid ? `data-pid="${sid}"` : ""}>
         <td class="pl"><div class="nm"><span>${esc((sid && scName[sid]) || p.name)}</span>${p.captain ? `<span class="tag" title="Club captain">(c)</span>` : ""}${p.keeper ? `<span class="tag" title="Wicketkeeper">&dagger;</span>` : ""}${mine ? `<span title="In your squad" style="display:inline-flex">${icon("star", "mine")}</span>` : ""}${p.bat && p.bat.active && p.bat.notOut ? `<span class="slv-livebat" title="At the crease"></span>` : ""}</div>${ds ? `<div class="ds">${esc(ds.replace(/&amp;/g, "&"))}</div>` : ""}</td>
-        <td class="slv-summary">${esc(statLine({pl:p}))}<small>${pointSplit(pt)}</small></td>
         <td class="${z(bat)}">${bat || "&ndash;"}</td>
         <td class="slv-hide-sm ${z(l.fours + l.sixes)}">${p.batted ? `${l.fours}/${l.sixes}` : "&ndash;"}</td>
         <td class="${z(bonus)}">${bonus ? `+${bonus}` : "&ndash;"}</td>
@@ -978,8 +966,8 @@
         <td class="sc">${sc.total}</td>
       </tr>`;
     });
-    return `<div class="slv-tablewrap"><table class="slv-table ${detailed ? "detailed" : "simple"}">
-      <thead><tr><th>Player</th><th class="slv-summary">Performance</th><th title="Runs (balls)">R (B)</th><th class="slv-hide-sm">4s/6s</th><th title="Strike-rate bonus plus runs bonus">SR+</th><th title="Overs, maidens, runs, wickets">O-M-R-W</th><th class="slv-hide-sm">Econ</th><th class="slv-hide-sm" title="Dot balls (byes and leg-byes don't count)">Dots</th><th class="slv-hide-sm" title="Wides and no-balls, minus 1 each">Ext</th><th title="Catches, run-outs, stumpings">Field</th><th title="SuperCoach points">SC</th></tr></thead>
+    return `<div class="slv-tablewrap"><table class="slv-table">
+      <thead><tr><th>Player</th><th title="Runs (balls)">R (B)</th><th class="slv-hide-sm">4s/6s</th><th title="Strike-rate bonus plus runs bonus">SR+</th><th title="Overs, maidens, runs, wickets">O-M-R-W</th><th class="slv-hide-sm">Econ</th><th class="slv-hide-sm" title="Dot balls (byes and leg-byes don't count)">Dots</th><th class="slv-hide-sm" title="Wides and no-balls, minus 1 each">Ext</th><th title="Catches, run-outs, stumpings">Field</th><th title="SuperCoach points">SC</th></tr></thead>
       <tbody>${rows.join("")}</tbody>
     </table></div>`;
   }
@@ -1032,7 +1020,7 @@
     return `<div class="slv-card">${head}
       ${result ? `<div class="slv-result">${esc(result)}</div>` : ""}
       <div class="slv-tabs-row"><div><div class="slv-card-title">SuperCoach points</div><div class="slv-card-note">${m.dotsExact ? "Checked ball by ball" : "Dots from the scorecard until the ball-by-ball loads"}</div></div><div class="slv-tabs" role="tablist">${tabs}</div></div>
-      <div class="tool-bar"><button type="button" class="btn sm" data-score-detail>${detailed ? "Show plain English" : "Show detailed stats"}</button><span>Match points before captain bonuses</span></div>
+      <div class="tool-bar"><span>Match points before captain bonuses</span></div>
       ${breakdownTable(data, m, cur, yours, scIdOf)}
     </div>`;
   }
@@ -1092,21 +1080,10 @@
     const choice = e.target.closest("[data-density-choice]");
     if (choice) {
       density = choice.dataset.densityChoice;
-      expanded.clear();
       try { localStorage.setItem("sclab_bbl_live_density",density); } catch {}
       render();
       return;
     }
-    const toggle = e.target.closest("[data-expand]");
-    if (toggle) {
-      const id = +toggle.dataset.expand;
-      const open = !expanded.has(id);
-      if (open) expanded.add(id); else expanded.delete(id);
-      toggle.closest(".slv-row").classList.toggle("expanded",open);
-      toggle.setAttribute("aria-expanded",String(open));
-      return;
-    }
-    if (e.target.closest("[data-score-detail]")) { detailed = !detailed; render(); return; }
     const fx = e.target.closest("[data-slv-fx]");
     if (fx) { selectedFx = fx.dataset.slvFx; render(); return; }
     const tb = e.target.closest("[data-slv-team]");
