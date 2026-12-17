@@ -1269,7 +1269,7 @@
      5,
      6
     ],
-    "note": "Australia Test squad vs NZ (Dec 9–Jan 8)",
+    "note": "Australia Test squad vs NZ (Dec 9â€“Jan 8)",
     "verified": true
    }
   },
@@ -2719,7 +2719,7 @@
      5,
      6
     ],
-    "note": "Australia Test squad vs NZ (Dec 9–Jan 8)",
+    "note": "Australia Test squad vs NZ (Dec 9â€“Jan 8)",
     "verified": true
    }
   },
@@ -2869,7 +2869,7 @@
      5,
      6
     ],
-    "note": "Australia Test squad vs NZ (Dec 9–Jan 8)",
+    "note": "Australia Test squad vs NZ (Dec 9â€“Jan 8)",
     "verified": true
    }
   },
@@ -7952,7 +7952,7 @@
      5,
      6
     ],
-    "note": "Australia Test squad vs NZ (Dec 9–Jan 8)",
+    "note": "Australia Test squad vs NZ (Dec 9â€“Jan 8)",
     "verified": true
    }
   },
@@ -8303,7 +8303,7 @@
      5,
      6
     ],
-    "note": "Australia Test squad vs NZ (Dec 9–Jan 8)",
+    "note": "Australia Test squad vs NZ (Dec 9â€“Jan 8)",
     "verified": true
    }
   },
@@ -10658,15 +10658,15 @@
     "atFloor": false
    },
    "proj": {
-    "ppg": 29.4,
-    "round": 29.4,
+    "ppg": 30.3,
+    "round": 30.3,
     "model": "v1-career",
-    "ppg_lo": 1.0,
-    "ppg_hi": 76.0,
-    "round_lo": 1.0,
-    "round_hi": 76.0,
+    "ppg_lo": 1.1,
+    "ppg_hi": 78.3,
+    "round_lo": 1.1,
+    "round_hi": 78.3,
     "role": "bat",
-    "bbl_games": 0
+    "bbl_games": 5
    },
    "locked": true,
    "active": true,
@@ -10726,15 +10726,15 @@
     "atFloor": false
    },
    "proj": {
-    "ppg": 35.8,
-    "round": 71.6,
+    "ppg": 34.2,
+    "round": 68.4,
     "model": "v1-career",
-    "ppg_lo": 2.4,
-    "ppg_hi": 74.9,
-    "round_lo": 23.1,
-    "round_hi": 122.2,
-    "role": "ar",
-    "bbl_games": 0
+    "ppg_lo": 3.1,
+    "ppg_hi": 76.6,
+    "round_lo": 22.3,
+    "round_hi": 122.6,
+    "role": "bowl",
+    "bbl_games": 47
    },
    "locked": true,
    "active": true,
@@ -10794,15 +10794,15 @@
     "atFloor": false
    },
    "proj": {
-    "ppg": 27.7,
-    "round": 55.4,
+    "ppg": 24.2,
+    "round": 48.3,
     "model": "v1-career",
-    "ppg_lo": 1.6,
-    "ppg_hi": 55.0,
-    "round_lo": 12.5,
-    "round_hi": 88.4,
+    "ppg_lo": 1.4,
+    "ppg_hi": 48.0,
+    "round_lo": 10.9,
+    "round_hi": 77.2,
     "role": "wk",
-    "bbl_games": 0
+    "bbl_games": 52
    },
    "locked": true,
    "active": true,
@@ -10996,15 +10996,15 @@
     "atFloor": false
    },
    "proj": {
-    "ppg": 52.0,
-    "round": 104.1,
+    "ppg": 45.2,
+    "round": 90.4,
     "model": "v1-career",
-    "ppg_lo": 4.8,
-    "ppg_hi": 116.5,
-    "round_lo": 33.9,
-    "round_hi": 186.5,
+    "ppg_lo": 4.1,
+    "ppg_hi": 101.1,
+    "round_lo": 29.4,
+    "round_hi": 161.9,
     "role": "bowl",
-    "bbl_games": 0
+    "bbl_games": 81
    },
    "locked": true,
    "active": true,
@@ -11063,15 +11063,15 @@
     "atFloor": false
    },
    "proj": {
-    "ppg": 38.8,
-    "round": 77.6,
+    "ppg": 37.5,
+    "round": 75.0,
     "model": "v1-career",
-    "ppg_lo": 3.6,
-    "ppg_hi": 86.8,
-    "round_lo": 25.2,
-    "round_hi": 138.9,
+    "ppg_lo": 3.4,
+    "ppg_hi": 83.9,
+    "round_lo": 24.4,
+    "round_hi": 134.3,
     "role": "bowl",
-    "bbl_games": 0
+    "bbl_games": 19
    },
    "locked": true,
    "active": true,
@@ -11197,15 +11197,15 @@
     "atFloor": false
    },
    "proj": {
-    "ppg": 32.4,
-    "round": 32.4,
+    "ppg": 34.4,
+    "round": 34.4,
     "model": "v1-career",
-    "ppg_lo": 3.0,
-    "ppg_hi": 72.6,
-    "round_lo": 3.0,
-    "round_hi": 72.6,
+    "ppg_lo": 3.2,
+    "ppg_hi": 77.0,
+    "round_lo": 3.2,
+    "round_hi": 77.0,
     "role": "bowl",
-    "bbl_games": 0
+    "bbl_games": 26
    },
    "locked": false,
    "active": true,
@@ -11264,15 +11264,15 @@
     "atFloor": false
    },
    "proj": {
-    "ppg": 32.3,
-    "round": 32.3,
+    "ppg": 33.6,
+    "round": 33.6,
     "model": "v1-career",
-    "ppg_lo": 1.1,
-    "ppg_hi": 83.4,
-    "round_lo": 1.1,
-    "round_hi": 83.4,
+    "ppg_lo": 1.2,
+    "ppg_hi": 86.9,
+    "round_lo": 1.2,
+    "round_hi": 86.9,
     "role": "bat",
-    "bbl_games": 0
+    "bbl_games": 22
    },
    "locked": false,
    "active": true,
@@ -11332,15 +11332,15 @@
     "atFloor": false
    },
    "proj": {
-    "ppg": 35.8,
-    "round": 35.8,
+    "ppg": 31.2,
+    "round": 31.2,
     "model": "v1-career",
-    "ppg_lo": 2.4,
-    "ppg_hi": 74.9,
-    "round_lo": 2.4,
-    "round_hi": 74.9,
-    "role": "ar",
-    "bbl_games": 0
+    "ppg_lo": 2.9,
+    "ppg_hi": 69.9,
+    "round_lo": 2.9,
+    "round_hi": 69.9,
+    "role": "bowl",
+    "bbl_games": 8
    },
    "locked": false,
    "active": true,
@@ -11400,15 +11400,15 @@
     "atFloor": false
    },
    "proj": {
-    "ppg": 46.5,
-    "round": 46.5,
+    "ppg": 47.9,
+    "round": 47.9,
     "model": "v1-career",
-    "ppg_lo": 3.1,
-    "ppg_hi": 97.3,
-    "round_lo": 3.1,
-    "round_hi": 97.3,
+    "ppg_lo": 3.2,
+    "ppg_hi": 100.1,
+    "round_lo": 3.2,
+    "round_hi": 100.1,
     "role": "ar",
-    "bbl_games": 0
+    "bbl_games": 17
    },
    "locked": false,
    "active": true,

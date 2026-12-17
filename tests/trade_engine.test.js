@@ -227,3 +227,33 @@ test("three-trade suggestions preserve fixed moves, player focus and locked slot
     assert.equal(e.suggest(3,{...options,limit:0}).length,0);
   }
 });
+
+test("individual projections distinguish selection uncertainty, known exclusions and confirmed XIs", () => {
+  const {playerForecast}=require("../trade_engine.js");
+  const {data,players}=pool(), p=players[17];
+  p.proj.role="bat";
+  p.lastGames=8;
+  p.rounds=[{round:1,games:1,points:30,final:true}];
+  data.status.upcoming_round=2;
+  const forecast=()=>playerForecast(data,p,2,1,0);
+  assert.equal(forecast().points,57);
+  assert.equal(forecast().rounds[0].probability,0.88);
+  p.injury="PlayingNextRound";
+  assert.equal(forecast().points,65);
+  p.avail={out_rounds:[2]};
+  assert.equal(forecast().points,0);
+  assert.equal(forecast().growth,0);
+  assert(playerForecast(data,p,3).points>0);
+});
+
+test("individual forecasts retain settled scores and do not count byes as omissions", () => {
+  const {playerForecast}=require("../trade_engine.js");
+  const {data,players}=pool(),p=players[17];
+  p.team="B";
+  p.rounds=[{round:1,games:0,final:true},{round:2,games:1,points:96}];
+  data.status.live_round=2;
+  p.locked=true;
+  assert.equal(playerForecast(data,p,2).points,166);
+  p.injury="NotPlayingNextRound";
+  assert.equal(playerForecast(data,p,2).points,96);
+});

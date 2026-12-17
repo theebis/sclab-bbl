@@ -717,8 +717,8 @@
   <script src="importer_bbl.js?v=2"></script>
   <script src="live_bbl.js?v=10"></script>
   <script src="tools_bbl.js?v=2"></script>
-  <script src="trade_engine.js?v=5"></script>
-  <script src="trade_advisor.js?v=4"></script>
+  <script src="trade_engine.js?v=6"></script>
+  <script src="trade_advisor.js?v=5"></script>
   <script>
   (function () {
     "use strict";
@@ -854,16 +854,21 @@
           .filter((r) => r.final && r.round < activeRound)
           .map((r) => [r.round, r.points, r.games, r.price]);
         const nextGames = Number(p.next_games ?? 0);
-        const projRound = p.proj && p.proj.round != null ? Number(p.proj.round) : 0;
-        const projPpg = p.proj && p.proj.ppg != null ? Number(p.proj.ppg) : 0;
-        const projLo = p.proj && (p.proj.round_lo ?? p.proj.lo) != null ? Number(p.proj.round_lo ?? p.proj.lo) : null;
-        const projHi = p.proj && (p.proj.round_hi ?? p.proj.hi) != null ? Number(p.proj.round_hi ?? p.proj.hi) : null;
+        const forecast = BBLTradeEngine.playerForecast(data,p,activeRound);
+        const prediction = forecast?.rounds[0];
+        const projRound = prediction?.points ?? Number(p.proj?.round ?? 0);
+        const projPpg = Number(p.proj?.ppg ?? 0);
+        // The saved range assumes a full round. Suppress it for uncertain or partial appearances.
+        const full = prediction?.probability === 1 && prediction.pending === nextGames && nextGames > 0;
+        const scale = projPpg ? forecast?.ppg / projPpg : 1;
+        const projLo = full && p.proj?.round_lo != null ? p.proj.round_lo * scale : null;
+        const projHi = full && p.proj?.round_hi != null ? p.proj.round_hi * scale : null;
         const modelTag = (p.proj && p.proj.model) || "v0-shrink";
         const role = (p.proj && p.proj.role) || null;
         const avail = p.avail || null;
 
         const beObj = P.calcBreakeven({ price: p.price, games: nextGames, formHistory, K });
-        const estPrice = nextGames > 0 ? P.projectPrice({ price: p.price, points: projRound, games: nextGames, formHistory, K }) : p.price;
+        const estPrice = prediction?.price ?? p.price;
         const projChange = estPrice - p.price;
         const sched5 = rounds
           .filter((r) => r.round >= activeRound && r.round < activeRound + 5)
@@ -1193,7 +1198,7 @@
             <div class="insp-prop"><span class="insp-k">Round ${activeRound} matches</span><span class="insp-v">${p.nextGames >= 2 ? `<span class="num" style="color:var(--hi)">${p.nextGames}</span>, a double` : p.nextGames === 0 ? `<span class="down">Bye</span>` : "1"}</span></div>
             <div class="insp-prop"><span class="insp-k">Locks</span><span class="insp-v">${p.nextLock ? `${esc(S.fmtDateShort(p.nextLock))}&ensp;<span class="num">${esc(S.fmtTimeSyd(p.nextLock))}</span>` : "Bye"}</span></div>
             <div class="insp-prop"><span class="insp-k">Breakeven</span><span class="insp-v">${p.beRound === null ? "Holds" : `<span class="num">${p.beRound}</span> <span class="dim-3">(<span class="num">${p.bePerGame}</span> a match)</span>`}</span></div>
-            <div class="insp-prop"><span class="insp-k">Projection</span><span class="insp-v"><span class="num">${Math.round(p.projRound)}</span>${p.projLo !== null && p.projHi !== null ? ` <span class="dim-3">likely <span class="num">${Math.round(p.projLo)}&ndash;${Math.round(p.projHi)}</span></span>` : ""}</span></div>
+            <div class="insp-prop"><span class="insp-k">Expected points incl. selection risk</span><span class="insp-v"><span class="num">${Math.round(p.projRound)}</span>${p.projLo !== null && p.projHi !== null ? ` <span class="dim-3">likely <span class="num">${Math.round(p.projLo)}&ndash;${Math.round(p.projHi)}</span></span>` : ""}</span></div>
             <div class="insp-prop"><span class="insp-k">Projected price</span><span class="insp-v"><span class="num ${chgCls}">${fmtCash(p.projChange)}</span>&ensp;<span class="num">${fmtPrice(p.estPrice)}</span></span></div>
             <div class="insp-prop"><span class="insp-k">BBL|15</span><span class="insp-v">${p.lastAvg !== null ? `<span class="num">${p.lastAvg.toFixed(1)}</span> average, <span class="num">${p.lastGames}</span> matches` : "No BBL|15 matches"}</span></div>
           </div>

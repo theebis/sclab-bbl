@@ -9,7 +9,7 @@
 
   // Conditional per-game projections need a selection adjustment. Recent misses count
   // only if the club played. A scheduled bye is never evidence a player was dropped.
-  function selection(p, schedule, round, settled) {
+  function selection(p, schedule, round, settled, playerView) {
     const latest = (p.rounds || []).filter(h => h.round < round &&
       (h.final || h.games > 0 || settled[h.round] > 0) && schedule[h.round]?.team_games[p.team] > 0 &&
       !p.avail?.out_rounds?.includes(h.round))
@@ -22,13 +22,21 @@
     if (last.games) {
       const completed = last.final ? schedule[last.round].team_games[p.team] : settled[last.round];
       if (last.games < completed) return regular ? 0.75 : 0.55;
-      return 1;
+      if (!playerView) return 1;
+      // A full appearance is evidence of a place, not confirmation of the next XI.
+      const prior = p.price < 50000 ? 0.60 : p.price < 100000 ? 0.75 : 0.85;
+      return prior + (regular ? 0.03 : 0);
+    }
+    if (playerView) {
+      if (latest[1]?.games) return regular ? 0.55 : p.price >= 100000 ? 0.4 : 0.25;
+      if (latest[2]?.games) return regular ? 0.22 : 0.13;
+      return regular ? 0.25 : p.price < 50000 ? 0.11 : p.price >= 150000 ? 0.26 : 0.16;
     }
     if (latest.slice(1).some(h => h.games)) return regular ? 0.5 : 0.25;
     return regular ? 0.25 : 0.15;
   }
 
-  function forecast(p, data, schedule, rounds, now) {
+  function forecast(p, data, schedule, rounds, now, playerView = false) {
     const first = rounds[0], current = data.status?.live_round ?? data.status?.upcoming_round ?? first.round;
     const lock = first.team_lock?.[p.team] || (first.round === current && (p.nextLock || p.next_lock));
     const locked = (first.round === current && !!p.locked) || (!!lock && Date.parse(lock) <= now);
@@ -39,12 +47,18 @@
       settled[f.round] = (settled[f.round] || 0) + 1;
     }
     const history = (p.rounds || []).filter(h => h.round < first.round && (h.final || h.games));
-    const base = +(p.proj?.ppg ?? p.projPpg ?? 0);
+    let base = +(p.proj?.ppg ?? p.projPpg ?? 0);
+    // Separate player prediction from the objective used to rank whole squads.
+    const roleMean = {wk:36, ar:50, bat:34, bowl:44}[p.proj?.role];
+    if (playerView && roleMean && base > 0) {
+      const previous = p.lastGames ?? p.last_season?.games ?? 0;
+      base = (0.85*base + 0.15*roleMean) * (1 - 0.05*Math.max(0,1-previous/8));
+    }
     // Give current form extra weight without letting one big match dominate.
     const form = history.filter(h => h.games > 0 && Number.isFinite(h.points));
     const gamesPlayed = sum(form, "games");
     const ppg = rounds.length === 3 && gamesPlayed ? (base * 12 + sum(form,"points")) / (12 + gamesPlayed) : base;
-    const prob = selection(p, schedule, first.round, settled);
+    const prob = selection(p, schedule, first.round, settled, playerView);
     let price = p.price;
     const rows = rounds.map(({round,team_games}) => {
       const out = p.active === false || !!p.avail?.out_rounds?.includes(round) ||
@@ -406,7 +420,12 @@
     }
     return {evaluate,suggest,player:id=>model[id]};
   }
-  const api = {create};
+  function playerForecast(data,p,round,horizon=1,now=Date.now()) {
+    const schedule = Object.fromEntries(data.rounds.map(r => [r.round,r]));
+    const rounds = data.rounds.filter(r => r.round >= round).slice(0,horizon);
+    return rounds.length ? forecast(p,data,schedule,rounds,now,true) : null;
+  }
+  const api = {create,playerForecast};
   if (typeof module !== "undefined") module.exports = api;
   else root.BBLTradeEngine = api;
 })(typeof window === "undefined" ? globalThis : window);

@@ -151,6 +151,10 @@
           <div class="ta-chance ${pct >= 70 ? "up" : pct >= 55 ? "ta-warm" : ""}">${pct >= 70 ? "Likely" : pct >= 55 ? "Lean" : pct >= 45 ? "Coin flip" : "Unlikely"} ${pct}%<span><i style="width:${pct}%"></i></span></div>
           <div class="ta-act"><button data-add="${i}">+ Add</button><button data-details="${i}" aria-expanded="false">Details</button></div>
           <div id="taDetail${i}" class="ta-detail" hidden>
+            ${pairs.map(([,id]) => {
+              const forecast = BBLTradeEngine.playerForecast(data,map[id],ui.round,horizon);
+              return `<span>${esc(map[id].name)} · Expected points including selection risk · ${forecast.rounds.map(r => "R"+r.round+" "+r.points).join(" / ")}</span>`;
+            }).join("")}
             ${a.rounds.map((r,j) => `<span>R${r.round} ${sign(r.points-assessment.rounds[j].points)} pts ${fmtCash(r.growth-assessment.rounds[j].growth)} · Captain ${esc(map[r.captainId]?.name || "—")}</span>`).join("")}
             <span>Bank after ${fmtPrice(bank-a.cost)} · Combined plan ${sign(a.delta)} pts, ${fmtCash(a.cash)} growth</span>
           </div>
@@ -238,7 +242,7 @@
     root.innerHTML = `<div class="bbl-page ta">
       <div class="page-title-row"><h1 class="h1">Trade Advisor</h1><span class="h1-cnt">${plans} plan${plans > 1 ? "s" : ""}</span>
         <button id="taHelp">ⓘ How it works</button></div>
-      <p hidden id="taGuide">Pick your first round, goal and number of new trades. Choose Sell first or Hot buys to focus on a player. Add a suggestion or choose Out and In yourself. For single trades and weekly Balanced plans over three rounds, the advisor weighs the expected return and the simulated chance that the whole plan beats holding. Weekly two- and three-trade plans also give extra weight to the first round because you can trade again next round. These estimates can be overconfident. Three-round plans give extra weight to scores this season. Each plan checks your bank and position eligibility. The best 11 field scores count and the captain doubles. A fourth trade uses a boost. Changes apply only to SC Lab.</p>
+      <p hidden id="taGuide">Pick your first round, goal and number of new trades. Choose Sell first or Hot buys to focus on a player. Add a suggestion or choose Out and In yourself. For single trades and weekly Balanced plans over three rounds, the advisor weighs the expected return and the simulated chance that the whole plan beats holding. Weekly two- and three-trade plans also give extra weight to the first round because you can trade again next round. Details show individual forecasts adjusted for role and selection history. Team rankings use the separately tested lineup model. These estimates can be overconfident. Three-round plans give extra weight to scores this season. Each plan checks your bank and position eligibility. The best 11 field scores count and the captain doubles. A fourth trade uses a boost. Changes apply only to SC Lab.</p>
       <div>${group("view","Advisor view",[[0,"Advisor"],[1,"Schedule"]],Number(ui.schedule))}</div>
       ${ui.schedule ? `<p>Compare games by club. Choose a round to plan your trades.</p>${schedule()}` : `
         <p>The best trades for your squad ${horizon === 3 ? "over the next 3 rounds" : "for "+scope}, using SC Lab projections. Add the ones you like and your plan checks the total against your bank.</p>
