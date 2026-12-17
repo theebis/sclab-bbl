@@ -225,7 +225,14 @@
           }
         }
         next.sort(compare);
-        if (last) return next.slice(0,limit);
+        if (last) {
+          if (count === 1 && goal === "balanced" && rounds.length === 3) {
+            const shortlist = next.slice(0,8);
+            shortlist.sort((a,b) => b.rank-a.rank+5*(b.chance-a.chance) || compare(a,b));
+            next.splice(0,shortlist.length,...shortlist);
+          }
+          return next.slice(0,limit);
+        }
         const affordable = next.filter(p => p.cost<=bank);
         beam = [...new Set([...affordable.slice(0,4),...next.slice(0,2),
           ...affordable.sort((a,b) => b.rank-a.rank+(a.cost-b.cost)/1500).slice(0,2)])];

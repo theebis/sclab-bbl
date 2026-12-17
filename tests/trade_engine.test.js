@@ -177,3 +177,20 @@ test("three-round form uses previous scored games only and preserves a single-ro
   delete p.rounds[0].points;
   assert.equal(model(3).points,210);
 });
+
+test("Balanced single trades rerank eight finalists before applying the display limit", () => {
+  const input = {...pool(),goal:"balanced",horizon:3};
+  input.players[17].proj.ppg_hi=500;
+  input.players[17].proj.ppg_lo=0;
+  const engine=create(input);
+  const plans=engine.suggest(1,{limit:100});
+  const byValue=(a,b)=>b.rank-a.rank || b.delta-a.delta || b.cash-a.cash || a.cost-b.cost;
+  const ordered=[...plans].sort(byValue);
+  const top=ordered.slice(0,8).sort((a,b)=>b.rank-a.rank+5*(b.chance-a.chance)||byValue(a,b));
+  assert.deepEqual(plans,[...top,...ordered.slice(8)]);
+  assert.deepEqual(engine.suggest(1,{limit:1})[0].moves,top[0].moves);
+  for (const override of [{goal:"cash"},{goal:"points"},{horizon:1},{horizon:2}]) {
+    const list=create({...input,...override}).suggest(1);
+    assert.deepEqual(list,[...list].sort(byValue));
+  }
+});
