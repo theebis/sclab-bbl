@@ -1,7 +1,7 @@
 /* BBL Advisor uses the same workspace as SC Lab NBA, with BBL-specific fixtures and pricing. */
 (() => {
   "use strict";
-  const ui = { round:null, plan:0, goal:"balanced", count:3, boost:null, horizon:3, focus:null, open:true, schedule:false };
+  const ui = { round:null, plan:0, goal:"balanced", count:3, boost:null, focus:null, open:true, schedule:false };
   const label = i => "ABC"[i];
   const sign = n => (n > 0 ? "+" : "") + Math.round(n);
   const tone = n => n > 0 ? "up" : n < 0 ? "down" : "";
@@ -29,7 +29,7 @@
     ui.round = target.round;
     const future = ui.round > current;
     const available = rounds.at(-1).round - ui.round + 1;
-    const horizon = Math.min(ui.horizon, available);
+    const horizon = Math.min(3, available);
     const scope = horizon > 1 ? `Rounds ${ui.round}–${ui.round+horizon-1}` : `Round ${ui.round}`;
     const players = getAllPlayers(), owned = getSquadPlayers();
     const map = Object.fromEntries(players.map(p => [p.id,p]));
@@ -72,11 +72,8 @@
     const boostKey = [key,ui.plan,applied,moves.length,roster].join(":");
     const count = ui.boost === boostKey && remaining > regularLeft
       ? remaining : Math.min(regularLeft,ui.count);
-    const weeklyKey = prefix + "weekly_trades";
-    const weekly = read(weeklyKey,true);
-    const multiPlan = horizon === 3 && ui.goal === "balanced" && [2,3].includes(moves.length+count);
     const create = () => BBLTradeEngine.create({data,players,squad:state.squad,round:ui.round,
-      horizon,goal:ui.goal,bank,weekly,now:Date.now()});
+      horizon,goal:ui.goal,bank,weekly:true,now:Date.now()});
     const engine = create();
     const base = engine.evaluate([]), assessment = engine.evaluate(moves,{allowOverspend:true});
     const cost = moves.reduce((sum,[a,b]) => sum + (map[b]?.price || 0) - (map[a]?.price || 0),0);
@@ -164,7 +161,7 @@
         <div class="ta-list-h"><span>Suggested trade${count > 1 ? "s" : ""}</span><span>Expected ${horizon > 1 ? horizon + " rds" : ""}</span><span>Chance it helps</span><span></span></div>
         ${hold ? `<div class="ta-hold"><b>Holding looks just as good.</b> The leading plan has a ${Math.round(top.chance)}% estimated chance of beating your original squad. Consider saving the trade.</div>` : ""}
         ${shown.slice(0,4).map(i => row(advice[i],i)).join("") || `<p class="ta-foot">${!owned.length ? "Build your squad to get recommendations." : invalid || (!remaining ? "No trades left for this round." : !count ? "All regular trades are used or planned. Select + Boost above to explore a fourth trade." : "No eligible plan found. Try fewer trades, a different player or another round.")}</p>`}
-        <p class="ta-foot">Points and growth show the change from your current plan. Chance estimates whether the combined plan beats holding for your chosen goal. Balanced values $1,000 of growth at one point. ${multiPlan ? weekly ? "Trade weekly favours near-term points, money left in the bank and a higher simulated chance of beating your squad." : "Hold for 3 rounds ranks plans by projected points and price growth across the full period." : "Single trades over three rounds also account for the simulated chance of beating your squad."} Multi-trade searches are approximate.</p>
+        <p class="ta-foot">Points and growth show the change from your current plan. Chance estimates whether the combined plan beats holding for your chosen goal. Balanced values $1,000 of growth at one point.  Multi-trade searches are approximate.</p>
       </section>`;
     }
 
@@ -249,8 +246,6 @@
         <div class="ta-controls">
           ${group("goal","Goal",[["points","Most points"],["balanced","Balanced"],["cash","Most cash"]],ui.goal)}
           ${group("count","Number of trades",[1,2,3,4].map(n => [n,n === remaining && n > regularLeft ? n+" + Boost" : n,n>remaining]),count)}
-          ${group("horizon","Look ahead",[[1,"This round"],[3,available === 2 ? "Next 2 rounds" : "Next 3 rounds",available === 1]],horizon === 1 ? 1 : 3)}
-          ${multiPlan ? group("weekly","Trading frequency",[[1,"Trade weekly"],[0,"Hold for 3 rounds"]],Number(weekly)) : ""}
           <select aria-label="Starting round" id="tradeRound">${rounds.map(r =>
             `<option value="${r.round}" ${r === target ? "selected" : ""}>Round ${r.round}</option>`).join("")}</select>
           ${map[focusId] ? `<button class="ta-focus" data-clear>${ui.focus.out ? "Selling" : "Buying"} ${esc(map[focusId].name)} ×</button>` : ""}
@@ -371,14 +366,12 @@
       if ("inspect" in d) { SCLAB.openInspector(+d.inspect); return; }
       if ("view" in d) { ui.schedule = !!+d.view; render(); return; }
       if ("round" in d) { ui.boost = null; if (ui.round !== +d.round) ui.plan=0; ui.round = +d.round; ui.focus=null; ui.schedule=false; render(); return; }
-      if ("weekly" in d) { save(weeklyKey,!!+d.weekly); render(); return; }
       if ("goal" in d) { ui.goal = d.goal; render(); return; }
       if ("count" in d) {
         ui.boost = +d.count > regularLeft ? boostKey : null;
         if (!ui.boost) ui.count = +d.count;
         render(); return;
       }
-      if ("horizon" in d) { ui.horizon = +d.horizon; render(); return; }
       if ("focus" in d || "clear" in d) {
         ui.focus = d.focus && ui.focus?.[d.focus] !== +d.id ? {[d.focus]:+d.id} : null;
         render(); return;

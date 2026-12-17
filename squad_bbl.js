@@ -366,7 +366,6 @@ button.loop-row:hover { background: var(--hov); }
       const av = p.avail;
       return `
         <div class="sq-card ${isSel ? "selected" : ""} ${isSwappable ? "swappable" : ""} ${isCap ? "is-cap" : ""} ${isDrop ? "is-drop" : ""}" data-sq-slot="${slot.key}" data-sq-pid="${p.id}">
-          ${isDrop ? `<div class="sq-drop">Lowest of 12, not counted</div>` : ""}
           <div class="sq-card-top">
             ${tools.avatar(p)}
             <div class="sq-card-left">
@@ -397,8 +396,8 @@ button.loop-row:hover { background: var(--hov); }
               `}
               <button type="button" class="sq-mini-btn" data-sq-swap="${slot.key}" title="Move to another slot (dual-position players can swing)">${ic(isSel ? "x" : "swap")}<span>${isSel ? "Cancel" : "Swap"}</span></button>
             </div>
-            ${live && live.now.doubler === p.id ? `<span class="sq-double">${live.rows[p.id].pts} × 2</span>` : ""}
-            ${live ? tools.progress(live.rows[p.id]) : `<span class="game-progress">${bye ? "Bye" : dgr ? p.nextGames + " matches" : "1 match"}</span>`}
+
+            ${isDrop ? `<span class="game-progress" title="Lowest of 12">Not counted</span>` : live ? tools.progress(live.rows[p.id]) : `<span class="game-progress">${bye ? "Bye" : dgr ? p.nextGames + " matches" : "1 match"}</span>`}
             <button type="button" class="sq-rm-btn" data-sq-remove="${p.id}" title="Remove from squad" aria-label="Remove ${esc(p.name)}">${ic("x")}</button>
           </div>
         </div>`;
@@ -457,6 +456,8 @@ button.loop-row:hover { background: var(--hov); }
         </div>`;
     }
 
+    const faces = new Map([...root.querySelectorAll(".sq-card [data-face]")].map(el=>[el.dataset.face,el]));
+    const activeMode = root.querySelector(".mode-pick button:focus")?.id;
     root.innerHTML = `
       <div class="bbl-page">
         <div class="hero-bar">
@@ -497,7 +498,7 @@ button.loop-row:hover { background: var(--hov); }
               <div class="sq-bench">${BENCH_SLOTS.map((s) => renderSlotCard(s, true)).join("")}</div>
             </section>
 
-            ${players.length && !frozen ? tools.briefing(players,live,activeRound) : ""}
+            ${players.length ? tools.briefing(players,live,activeRound) : ""}
             <details class="sq-panel sq-loop">
               <summary>VC loophole</summary>
               <div class="sq-line-head"><span class="sq-line-title">VC loophole</span><span class="sq-line-cnt">Round ${activeRound}</span></div>
@@ -522,12 +523,17 @@ button.loop-row:hover { background: var(--hov); }
       ${pickerHtml}
     `;
 
+    root.querySelectorAll(".sq-card [data-face]").forEach(el=>{
+      const previous = faces.get(el.dataset.face);
+      if (previous) el.replaceWith(previous);
+    });
+    if (activeMode) root.querySelector("#"+activeMode)?.focus({preventScroll:true});
     tools.bindSwitcher(root, () => {
       selectedSlotKey = pickerSlotKey = null;
       renderSquad();
     });
     if (frozen) {
-      root.querySelectorAll(".controls, .sq-card-actions, .sq-side .sq-panel + .sq-panel, .sq-swap-banner").forEach(el => el.remove());
+      root.querySelectorAll(".controls button, .controls input, .controls select, .sq-card-actions button, .sq-rm-btn, .sq-side button:not([data-sq-inspect])").forEach(el => el.disabled = true);
       root.querySelectorAll("[data-sq-inspect]").forEach(btn => btn.onclick = () => openInspector(+btn.dataset.sqInspect));
       root.querySelectorAll("[data-sq-slot]").forEach(el => {
         el.removeAttribute("role");

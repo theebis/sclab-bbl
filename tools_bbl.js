@@ -27,7 +27,7 @@
     const initials = p.name.split(" ").map(word => word[0]).slice(0,2).join("");
     const photo = id ? "https://a.espncdn.com/i/headshots/cricket/players/full/" + id + ".png" : "";
     const img = (url,cls) => url ? `<img class="${cls}" alt="" src="${esc(url)}" loading="lazy" onload="this.classList.add('loaded')" onerror="this.remove()">` : "";
-    return `<span class="bbl-avatar" aria-hidden="true">${esc(initials)}${img(logo,"club")}${img(photo,"player")}</span>`;
+    return `<span class="bbl-avatar" data-face="${p.id}-${id || 0}" aria-hidden="true">${esc(initials)}${img(logo,"club")}${img(photo,"player")}</span>`;
   }
 
   let frozenRound = null;
@@ -150,6 +150,14 @@
     return {rows, info, ...SCLabLive.totals(info, rows)};
   }
   const factor = (total, id) => total.doubler === id ? 2 : 1;
+  function game(row,x) {
+    const current = row.bits.find(b => b.st === "in" && b.sc);
+    return `<span class="game-cell">${current ? `<b>${current.sc.total*x}</b>` : ""}</span>`;
+  }
+  function points(row,x) {
+    return `<span class="round-cell">${row.played || row.done ? row.pts*x : "–"}
+      <small class="${tone(row.heading-row.proj)}">→ ${Math.round(row.heading*x)}</small></span>`;
+  }
   function card(live, id) {
     const row = live.rows[id], x = factor(live.now,id);
     return `<div class="sq-proj" title="${x === 2 ? row.pts + ' × 2' : 'Points so far'}">${row.pts*x}</div>
@@ -197,8 +205,8 @@
       ${slot("Team Value",fmtPrice(value),players.length + "/17 · " + fmtPrice(bank) + " left")}
       </div>
       <div class="sq-hero-actions">
-      ${frozen ? '<span>Read only</span>' : `<button class="btn sm ${optimal ? "optimal" : "accent"}" id="sqOptimiseBtn" ${optimal || !players.length ? "disabled" : ""}>${optimal ? "✓ Lineup is optimal" : "Optimise field"}</button>
-        <button class="btn sm" id="sqUndo" ${read("undo_" + round(),[]).length ? "" : "disabled"}>↶ Undo</button>`}
+      <button class="btn sm ${optimal ? "optimal" : "accent"}" id="sqOptimiseBtn" ${frozen || optimal || !players.length ? "disabled" : ""}>${optimal ? "✓ Lineup is optimal" : "Optimise field"}</button>
+        <button class="btn sm" id="sqUndo" ${!frozen && read("undo_" + round(),[]).length ? "" : "disabled"}>↶ Undo</button>
       <button class="btn sm" id="sqHistory">History</button></div>
     </section>`;
   }
@@ -266,9 +274,10 @@
         if (margin > 0) wins++;
         if (!margin) ties++;
       }
-      host.textContent = "Estimated win " + Math.round(100*wins/trials) + "%  /  Draw " +
-        Math.round(100*ties/trials) + "%  /  Loss " + Math.round(100*(trials-wins-ties)/trials) +
-        "%  -  2,000 simulations using historical scores by role. Assumes selected players play.";
+      const pct = Math.round(100*wins/trials);
+      host.innerHTML = `<strong>${pct}%</strong> win chance <progress max="${trials}" value="${wins}" aria-label="Win chance"></progress>
+        ${Math.round(100*ties/trials)}% draw · ${Math.round(100*(trials-wins-ties)/trials)}% loss`;
+      host.title = "2,000 simulations using historical scores by role. Assumes selected players play.";
     }).catch(() => { model = null; host.textContent = "Win estimate unavailable offline."; });
   }
 
@@ -302,19 +311,36 @@
     const rows = SCLabLive.roundRows(data, getAllPlayers());
     const mine = score(state.squad, rows);
     const other = rival && score(rival.squad, rows);
-    function team(title, team, against) {
-      const {info,now,finish} = team;
-      const ids = info.field.filter(id => !differences || !against.info.field.includes(id) || factor(now,id) !== factor(against.now,id));
-      const list = ids.map(id => {
-        const row = rows[id], x = factor(now,id);
-        return `<button data-inspect="${id}" class="tool-row">
-          <span>${esc(row.p.name)}${info.captainId === id ? " · C" : info.vcId === id ? " · VC" : ""}
-          <small>${esc(row.p.team)} · ${row.left} to play${!now.counted.has(id) ? " · outside best 11" : ""}</small></span>
-          <span>${row.pts*x}${x === 2 ? " (×2)" : ""} <b class="forecast">→ ${row.heading*x}</b></span></button>`;
-      }).join("");
-      return panel(`${title} <span>${now.total} → ${finish.total}</span>`,
-        `<p>${info.field.length}/12 on field · ${Object.keys(info.ids).length}/17 selected</p>` +
-        (list || (info.field.length ? "No differences on field" : "No players on field")));
+    function groups(t,against) {
+      const out = [[],[],[]];
+      for (const id of Object.keys(t.info.ids).map(Number)) {
+        if (!rows[id]) continue;
+        const counts = t.now.counted.has(id);
+        const shared = counts === against.now.counted.has(id) &&
+          t.info.field.includes(id) === against.info.field.includes(id) &&
+          against.info.ids[id] && factor(t.now,id) === factor(against.now,id);
+        if (shared && differences) continue;
+        out[!counts ? 2 : shared ? 1 : 0].push(id);
+      }
+      return out.map(ids => ids.sort((a,b)=>Number(rows[b].liveNow)-Number(rows[a].liveNow)||rows[b].pts-rows[a].pts||a-b));
+    }
+    function side(t,id,right) {
+      if (!id) return "<span></span><span class='game-cell'></span><span></span>";
+      const r = rows[id], x = factor(t.now,id);
+      const label = t.info.captainId === id ? " C" : t.info.vcId === id ? " VC" : "";
+      const name = `<button class="duel-name" data-inspect="${id}">${avatar(r.p)}<span>${esc(r.p.name)}${label}${x===2?" ×2":""}
+        <small>${esc(r.p.team)} · ${!t.info.field.includes(id)?"Bench":!t.now.counted.has(id)?"Lowest":r.liveNow?"Live":r.bits.some(b=>b.waiting)?"Pending":r.outThisRound?"Out":!r.bits.length?"Bye":r.left?r.left+" to play":"Finished"}</small></span></button>`;
+      const cells = [name,game(r,x),points(r,x)];
+      return (right ? cells.reverse() : cells).join("");
+    }
+    function matchup() {
+      const a = groups(mine,other), b = groups(other,mine);
+      return ["Starters","Shared","Not counting"].map((title,i)=>{
+        const n = Math.max(a[i].length,b[i].length);
+        if (!n) return "";
+        return `<div class="duel band"><span>${title}</span><span class="game-cell">This game</span><span>Total</span><i></i><span>Total</span><span class="game-cell">This game</span><span></span></div>` +
+          Array.from({length:n},(_,j)=>`<div class="duel">${side(mine,a[i][j],false)}<i></i>${side(other,b[i][j],true)}</div>`).join("");
+      }).join("") || "<p>No differences</p>";
     }
     const diff = other && mine.finish.total - other.finish.total;
     root().innerHTML = `<div class="bbl-page"><div class="hero-bar">
@@ -326,13 +352,11 @@
         <button class="btn sm" id="replaceRival">Re-import</button><button class="btn sm danger" id="removeRival">Remove</button>
         <label><input id="different" type="checkbox" ${differences ? "checked" : ""}> Differences only</label>
         ${rival.round !== round() ? "Using Round " + rival.round + " lineup" : ""}</div>
-        <div class="score-strip">
-        ${metric("My score",mine.now.total,"Projected " + mine.finish.total)}
-        ${metric("Opponent",other.now.total,"Projected " + other.finish.total)}
-        ${metric("Live margin",signed(mine.now.total-other.now.total),"Best 11 with captain",tone(mine.now.total-other.now.total))}
-        ${metric("Projected margin",signed(diff),"From your perspective",tone(diff))}</div>
-        <p class="page-sub" id="winEstimate"></p>
-        <div class="tool-grid">${team("My squad",mine,other)}${team(esc(rival.name),other,mine)}</div>` :
+        <section class="duel-panel"><div class="duel-head">
+          <div>My squad<strong>${mine.now.total.toLocaleString()}</strong>Projected ${mine.finish.total.toLocaleString()}</div>
+          <div><div id="winEstimate"></div>Live ${signed(mine.now.total-other.now.total)} · Projected ${signed(diff)}</div>
+          <div>${esc(rival.name)}<strong>${other.now.total.toLocaleString()}</strong>Projected ${other.finish.total.toLocaleString()}</div>
+        </div>${matchup()}</section>` :
         panel("Track an opponent", "<p>Enter a team name, then import a screenshot or paste a player list. Check the bench and captains before saving. Opponents stay in this browser.</p>")}
       ${season(rival)}</div>`;
     const el = id => document.getElementById(id);
@@ -375,5 +399,5 @@
       if (name) document.getElementById("rivalName").value = name;
     }
   }
-  window.SCLabTools = {avatar, remember, briefing, historyPanel, showCurrent, capture, frozenTotal, selected, restorePlayers, switcher, bindSwitcher, score, strip, card, progress, render, refresh};
+  window.SCLabTools = {avatar, game, points, remember, briefing, historyPanel, showCurrent, capture, frozenTotal, selected, restorePlayers, switcher, bindSwitcher, score, strip, card, progress, render, refresh};
 })();

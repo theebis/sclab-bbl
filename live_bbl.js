@@ -845,60 +845,18 @@
     return `<span class="avail-tag" title="${esc(a.note)}">${esc(a.tag)}</span>`;
   }
 
-  const layouts = {scores:"Scores",compact:"Compact",full:"Full"};
-  let density = "compact";
-  try {
-    const pref = localStorage.getItem("sclab_bbl_live_density");
-    if (Object.hasOwn(layouts,pref)) density = pref;
-  } catch {}
-
-
   function squadRowHtml(data, info, r, opts) {
     const p = r.p;
     const SC = S();
     const isC = info.captainId === p.id, isV = info.vcId === p.id;
     const doubled = opts.doubler === p.id;
-    const parts = [];
-    const bits = displayBits(r);
-    const played = bits.filter((b) => b.pl);
-    if (played.length || (r.officialPoints != null && !bits.some(b => b.st === "in"))) {
-      for (const b of played) {
-        const opp = b.f.home === p.team ? b.f.away : b.f.home;
-        const settled = b.f.status === "post" && r.officialPoints != null;
-        const score = settled ? "" : " · " + b.sc.total + " pts (est.)";
-        parts.push('<span class="slv-performance"><b>vs ' + esc(opp) + score + '</b> ' + esc(statLine(b)) + '</span>');
-      }
-      if (r.officialPoints != null && !r.liveNow) parts.push("<span>Confirmed " + r.officialPoints + " pts</span>");
-      if (r.left) parts.push("<span>" + r.left + " to play</span>");
-    } else if (r.outThisRound) parts.push(`<span>${esc(p.avail.note)}</span>`);
-    else {
-      const nxt = bits.find((b) => b.st === "pre");
-      const dnp = bits.find((b) => b.dnp);
-      const waiting = bits.find((b) => b.waiting);
-      if (waiting) parts.push(`<span>Awaiting scorecard</span>`);
-      else if (nxt) { const opp = nxt.f.home === p.team ? nxt.f.away : nxt.f.home; parts.push(`<span>v ${esc(opp)}&ensp;${esc(fmtTime(nxt.f.start))}</span>`); }
-      else if (dnp) parts.push(`<span>Not in the XI</span>`);
-      else parts.push(`<span>Bye this round</span>`);
-    }
-    if (r.dPrice != null && !opts.bench) parts.push(`<span class="m ${r.dPrice > 0 ? "slv-up" : r.dPrice < 0 ? "slv-down" : ""}" title="Price change if he finishes the round on this pace">${esc(SC.fmtCash ? SC.fmtCash(r.dPrice) : signed(r.dPrice))}</span>`);
-    if (played.length && bits.some(b => b.waiting)) parts.push("<span>Awaiting scorecard</span>");
-    if (opts.dropped) parts.push(`<span>lowest, not counting</span>`);
-    const projCls = r.heading > r.proj + 0.5 ? "slv-up" : r.heading < r.proj - 0.5 ? "slv-down" : "";
-    const ptsTxt = r.played || r.done ? fmtInt(r.pts * (doubled ? 2 : 1)) : "&ndash;";
-    const isLiveNow = r.liveNow;
-    const open = density === "full";
-    return `<div class="slv-row ${open ? "expanded" : ""} ${isLiveNow ? "is-live" : ""} ${r.outThisRound ? "is-out" : ""} ${opts.dropped ? "dropped" : ""} ${opts.bench ? "bench" : ""}" data-pid="${p.id}" tabindex="0">
-      <div style="min-width:0">
-        <div class="slv-name">${isC ? `<span class="slv-cap" title="Captain">C${doubled ? " ×2" : ""}</span>` : isV ? `<span class="slv-cap vc" title="Vice-captain">VC${doubled ? " ×2" : ""}</span>` : ""}<span class="n">${esc(p.name)}</span>${SC.teamBadgeHtml ? SC.teamBadgeHtml(p.team) : esc(p.team)}${isLiveNow ? `<span class="slv-live-tag">Live</span>` : ""}${availTag(p)}</div>
-        <div class="slv-brief">${summaryLine(r,opts.dropped)}</div>
-        <div class="slv-sub">${parts.join("")}</div>
-      </div>
-      <div class="slv-pts">
-        <div class="big ${r.played || r.done ? "" : "wait"}" title="${doubled ? r.pts + ' × 2' : 'Points so far'}">${ptsTxt}</div>
-        ${doubled ? '<div class="hd slv-math">' + r.pts + ' × 2</div>' : ''}
-        <div class="hd" title="Projected before the round: ${esc(fmtInt(r.proj * (doubled ? 2 : 1)))}. Heading for = so far plus the rest of his matches at his projection.">&rarr; <span class="${projCls}">${fmtInt(r.heading * (doubled ? 2 : 1))}</span></div>
-      </div>
-    </div>`;
+    const x = doubled ? 2 : 1;
+    const tools = root.SCLabTools;
+    return `<div class="slv-row ${r.liveNow ? "is-live":""} ${opts.dropped?"dropped":""} ${opts.bench?"bench":""}" data-pid="${p.id}" tabindex="0">
+      ${tools.avatar(p)}
+      <div style="min-width:0"><div class="slv-name">${isC || isV ? `<span class="slv-cap">${isC?"C":"VC"}${doubled?" ×2":""}</span>`:""}<span class="n">${esc(p.name)}</span>${availTag(p)}</div>
+      <div class="slv-brief">${esc(p.team)} · ${summaryLine(r,opts.dropped)}</div></div>
+      ${tools.game(r,x)}${tools.points(r,x)}</div>`;
   }
 
   function squadCardHtml(data, info, lines) {
@@ -918,17 +876,19 @@
     const dropped = field.every((r) => r.played || r.done) ? T.dropped : null;
     const baseline = info.demo ? null : root.SCLabTools.frozenTotal();
     const before = baseline ?? projBefore.total;
+    const order = (a,b) => Number(b.liveNow)-Number(a.liveNow) || b.pts-a.pts;
+    field.sort(order);
+    bench.sort(order);
     const hCls = H.total > before ? "slv-up" : H.total < before ? "slv-down" : "";
-    return `<div class="slv-card slv-roster" data-density="${density}">
+    return `<div class="slv-card slv-roster">
       <div class="slv-card-head"><div><div class="slv-card-title">${info.demo ? "Demo squad" : "Your squad"}</div><div class="slv-card-note">${started} of ${info.field.length} have played</div></div>
-      <div class="mode-pick" role="group" aria-label="Row layout">${Object.entries(layouts).map(([key,label]) =>
-        `<button type="button" data-density-choice="${key}" aria-pressed="${density === key}">${label}</button>`).join("")}</div></div>
+      </div>
       <div class="slv-total">
-        <div><span class="k">So far</span><span class="v">${fmtInt(T.total)}</span></div>
-        <div><span class="k">Heading for</span><span class="v ${hCls}">${fmtInt(H.total)}</span></div>
+        <div><span class="k">Scored so far</span><span class="v">${fmtInt(T.total)}</span><progress value="${started}" max="${field.length}" aria-label="Starters played"></progress></div>
+        <div><span class="k">Heading for</span><span class="v ${hCls}">${fmtInt(H.total)}</span><small>${signed(H.total-before)} vs proj</small></div>
         <div><span class="k">Projected</span><span class="v sm">${fmtInt(before)}</span></div>
       </div>
-      <div class="slv-sec"><span>On field (${info.field.length})</span><span>Round pts → forecast</span></div>
+      <div class="slv-sec"><span>Starters (${info.field.length})</span><span>This game</span><span>Total</span></div>
       ${field.map((r) => squadRowHtml(data, info, r, { doubler: T.doubler, dropped: dropped === r.p.id })).join("")}
       ${bench.length ? `<div class="slv-sec"><span>Bench (${bench.length}), not counting</span><span></span></div>${bench.map((r) => squadRowHtml(data, info, r, { bench: true })).join("")}` : ""}
     </div>`;
@@ -1016,7 +976,7 @@
       const mineN = Object.values(m.players).filter((p) => p.team === t.espnId && scIdOf[p.id] && yours.has(scIdOf[p.id])).length;
       return `<button type="button" class="slv-tab ${t.espnId === cur ? "on" : ""}" role="tab" aria-selected="${t.espnId === cur}" data-slv-team="${esc(t.espnId)}" data-slv-tfx="${esc(f.id)}">${esc(codeOf(t.espnId) || t.abbrev)} <span class="num">${sum}</span>${mineN ? `<span class="slv-mine-t" title="${mineN} of your players">${icon("star")}${mineN}</span>` : ""}</button>`;
     }).join("");
-    const result = m.result || m.detail;
+    const result = st === "post" && !/toss/i.test(m.result) && m.result;
     return `<div class="slv-card">${head}
       ${result ? `<div class="slv-result">${esc(result)}</div>` : ""}
       <div class="slv-tabs-row"><div><div class="slv-card-title">SuperCoach points</div><div class="slv-card-note">${m.dotsExact ? "Checked ball by ball" : "Dots from the scorecard until the ball-by-ball loads"}</div></div><div class="slv-tabs" role="tablist">${tabs}</div></div>
@@ -1077,13 +1037,6 @@
   document.addEventListener("click", (e) => {
     const el = document.getElementById("liveViewRoot");
     if (!el || !el.contains(e.target)) return;
-    const choice = e.target.closest("[data-density-choice]");
-    if (choice) {
-      density = choice.dataset.densityChoice;
-      try { localStorage.setItem("sclab_bbl_live_density",density); } catch {}
-      render();
-      return;
-    }
     const fx = e.target.closest("[data-slv-fx]");
     if (fx) { selectedFx = fx.dataset.slvFx; render(); return; }
     const tb = e.target.closest("[data-slv-team]");

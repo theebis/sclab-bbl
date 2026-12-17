@@ -81,24 +81,16 @@
 .mode-pick button:hover { background:var(--hov) }
 .mode-pick button[aria-pressed=true] { background:var(--raise); color:var(--ink); font-weight:600 }
 .mode-pick button:disabled { opacity:.45; cursor:default }
-#liveViewRoot .slv-roster .slv-row { grid-template-columns:minmax(0,1fr) auto; gap:5px; align-items:center }
-.slv-roster .expanded .slv-brief,
-.slv-roster[data-density=scores] .slv-brief { display:none }
-#liveViewRoot .slv-roster .slv-row:not(.expanded) :is(.slv-sub,.slv-math) { display:none }
 .slv-brief { color:var(--ink-2); margin-top:3px; font:400 12px/1.2 var(--ui); white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
-#liveViewRoot .slv-roster .slv-row:not(.expanded) { padding:6px 4px }
-#liveViewRoot .slv-roster .slv-row:not(.expanded) .slv-pts { display:flex; gap:8px; align-items:center }
-#liveViewRoot .slv-roster .slv-row:not(.expanded) .big { font-size:18px }
-#liveViewRoot .slv-roster .slv-row:not(.expanded) .hd { margin:0; font-size:13px; min-width:38px }
+#liveViewRoot .slv-roster .slv-row { padding:6px 4px }
 
 #liveViewRoot .slv-roster .slv-cap { white-space:nowrap }
 #liveViewRoot .slv-roster .slv-card-head { align-items:center; flex-wrap:wrap; gap:6px }
-#liveViewRoot .slv-roster .mode-pick button { padding:7px 8px; font-size:12px }
-#liveViewRoot .slv-roster .slv-row.dropped:not(.expanded) .slv-name .n { text-decoration:line-through }
+#liveViewRoot .slv-roster .slv-row.dropped .slv-name .n { text-decoration:line-through }
 @media(max-width:480px) {
   #liveViewRoot .slv-roster .slv-name .t-badge { display:none }
   #liveViewRoot .slv-roster .slv-name { gap:4px }
-  #liveViewRoot .slv-roster .slv-row:not(.expanded) .slv-pts { gap:5px }
+  #liveViewRoot .slv-roster .slv-row .slv-pts { gap:5px }
 }
 
 /* Match the NBA court's hierarchy, with room for cricket's five-player lines. */
@@ -218,4 +210,54 @@
   #squadViewRoot .sq-card-actions .game-progress { margin-left:auto }
   #squadViewRoot .sq-card-actions .sq-double { display:none }
   #squadViewRoot .bbl-avatar { width:30px; height:30px }
+}
+
+.game-cell,.round-cell,.duel { font-variant-numeric:tabular-nums }
+.game-cell { text-align:center }
+.game-cell b { display:inline-block; min-width:34px; padding:5px; background:color-mix(in srgb,var(--up) 12%,transparent); color:var(--up); border-radius:5px; font:500 17px var(--num) }
+.round-cell { display:grid; text-align:right; font:500 21px/1.1 var(--num) }
+.round-cell small { font:400 13px/1.4 var(--num) }
+.round-cell .up { color:var(--up) }
+.round-cell .down { color:var(--down) }
+#liveViewRoot .slv-roster .slv-row { grid-template-columns:32px minmax(0,1fr) 64px 54px; gap:6px; min-height:54px }
+#liveViewRoot .slv-roster .slv-sec:has(span:nth-child(3)) { display:grid; grid-template-columns:1fr 64px 54px; gap:6px; padding-inline:4px; font-size:11px }
+.slv-roster .slv-sec span:nth-child(2) { text-align:center }
+.slv-roster .slv-sec span:last-child { text-align:right }
+.slv-roster progress,#winEstimate progress { display:block; accent-color:var(--up); width:100%; height:5px; margin:6px auto }
+.slv-total small { font-size:11px; color:var(--ink-2) }
+.duel-panel { background:var(--surface) var(--panel-grain); border:1px solid var(--line); border-radius:10px; overflow:hidden }
+.duel-head { display:grid; grid-template-columns:1fr 1fr 1fr; align-items:center; padding:20px; gap:10px; font-size:14px; color:var(--ink-2); overflow-wrap:anywhere }
+.duel-head strong { display:block; font:500 clamp(26px,3vw,48px) var(--num); color:var(--ink) }
+.duel-head>div:nth-child(2) { text-align:center; font-size:13px; line-height:1.6 }
+.duel-head>div:last-child { text-align:right }
+#winEstimate strong { color:var(--up); font-size:26px; display:inline }
+#winEstimate progress { max-width:220px }
+.duel { display:grid; grid-template-columns:minmax(0,1fr) 64px 76px 44px 76px 64px minmax(0,1fr); align-items:center; padding:0 18px; min-height:52px; border-top:1px solid var(--line) }
+.duel i { justify-self:center; height:100%; border-left:1px solid var(--line) }
+.duel.band { font-size:12px; min-height:32px; background:var(--hov); color:var(--ink-2) }
+.duel>:nth-child(3) { text-align:right }
+.duel>:nth-child(5) { text-align:left }
+.duel-name { display:flex; align-items:center; gap:10px; padding:6px 0; background:none; border:none; color:inherit; cursor:pointer; text-align:left; font:500 14px var(--ui); min-width:0; overflow-wrap:anywhere }
+.duel-name:last-child { flex-direction:row-reverse; text-align:right }
+.duel-name small { display:block; color:var(--ink-2); margin-top:3px; font-weight:400 }
+.duel-name:hover { color:var(--hi) }
+#squadViewRoot .sq-card-right :is(.forecast,.sq-be) { margin-top:3px; font:400 12px/14px var(--num) }
+#squadViewRoot .sq-card-actions button:disabled { opacity:.45; cursor:default }
+@media(max-width:760px){
+ .duel { grid-template-columns:minmax(0,1fr) 45px 1px 45px minmax(0,1fr); gap:5px; padding:0 7px }
+ .duel .game-cell,.duel-name .bbl-avatar { display:none }
+ .duel-head { padding:10px; font-size:12px }
+ .duel-name { font-size:12px }
+ .duel.band>:nth-child(3),.duel.band>:nth-child(5) { font-size:10px }
+}
+
+.sq-score > span { display:flex; align-items:center; gap:5px; height:16px }
+#squadViewRoot #sqOptimiseBtn { min-width:145px; padding-inline:8px }
+#liveViewRoot .slv-roster .bbl-avatar { width:30px; height:30px }
+@media(max-width:760px) {
+ .duel .game-cell:has(b) { display:block; grid-row:2; padding-bottom:4px }
+ .duel .game-cell:nth-child(2) { grid-column:1; text-align:left }
+ .duel .game-cell:nth-child(6) { grid-column:5; text-align:right }
+ .duel .game-cell b { font-size:12px; padding:2px }
+ .duel .game-cell b::before { content:"This game "; font:11px var(--ui) }
 }
