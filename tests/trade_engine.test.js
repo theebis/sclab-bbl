@@ -194,3 +194,36 @@ test("Balanced single trades rerank eight finalists before applying the display 
     assert.deepEqual(list,[...list].sort(byValue));
   }
 });
+
+test("Balanced two and three trades keep the same winner at every display limit", () => {
+  for (const count of [2,3]) {
+    const input=pool();
+    input.players[17].team="B";
+    const e=create({...input,goal:"balanced",horizon:3});
+    const plans=e.suggest(count,{limit:20});
+    assert.equal(plans.length,20);
+    const held=create({...input,goal:"balanced",horizon:3,weekly:false}).suggest(count);
+    assert(held.every((p,i)=>!i || p.rank<=held[i-1].rank));
+    const score=p=>p.rank+5*p.chance+0.5*p.rounds[0].delta-p.cost/4000;
+    assert.equal(score(plans[0]),Math.max(...plans.slice(0,16).map(score)));
+    assert.deepEqual(e.suggest(count,{limit:1})[0].moves,plans[0].moves);
+    for(const p of plans) {
+      assert.equal(new Set(p.moves.flat()).size,count*2);
+      assert(p.cost<=input.bank);
+      assert.deepEqual(e.evaluate(p.moves).slots,p.slots);
+    }
+  }
+});
+
+test("three-trade suggestions preserve fixed moves, player focus and locked slots", () => {
+  for (const locked of [false,true]) {
+    const input=pool();
+    input.players[0].locked=locked;
+    const e=create({...input,horizon:3,goal:"balanced"});
+    const options={moves:[[2,18]],out:7,in:19};
+    const result=e.suggest(3,options)[0];
+    assert.deepEqual(result.moves.slice(0,2),[[2,18],[7,19]]);
+    if (locked) assert.equal(result.slots.WKP1,1);
+    assert.equal(e.suggest(3,{...options,limit:0}).length,0);
+  }
+});

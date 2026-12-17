@@ -103,7 +103,7 @@
     };
   }
 
-  function create({data, players = data.players, squad, round, horizon = 1, goal = "balanced", bank = 0, now = Date.now()}) {
+  function create({data, players = data.players, squad, round, horizon = 1, goal = "balanced", weekly = true, bank = 0, now = Date.now()}) {
     round ??= data.status?.live_round ?? data.status?.upcoming_round ?? data.rounds[0].round;
     const rounds = data.rounds.filter(r => r.round >= round).slice(0,horizon);
     const schedule = Object.fromEntries(data.rounds.map(r => [r.round,r]));
@@ -201,6 +201,26 @@
     // partial plans, including cash releases that can fund an otherwise unaffordable buy.
     function suggest(count=1, {moves=[],out=0,in:incoming=0,limit=6}={}) {
       if (!baseline || count > 4 || count < 1 || count <= moves.length) return [];
+      const multiple = count === 2 || count === 3;
+      const balancedWindow = multiple && goal === "balanced" && rounds.length === 3;
+      const risk = balancedWindow && weekly;
+      // Compare the same finalists even when only the best plan is requested.
+      // Frequent trading makes the first round especially important.
+      function finish(list) {
+        if (risk) {
+          // Retain cash for the next trade window. This affects ranking only.
+          const weight = 0.5;
+          const top = list.slice(0,16);
+          top.sort((a,b) => b.rank-a.rank + 5*(b.chance-a.chance)
+            + weight*(b.rounds[0].delta-a.rounds[0].delta)
+            + (a.cost-b.cost)/4000 || compare(a,b));
+          list.splice(0,top.length,...top);
+        }
+        return list.slice(0,limit);
+      }
+      if (risk && limit > 0 && team.length === 17 && !team.some(id => model[id].locked)) {
+        return finish(multi(count,moves,out,incoming,Math.max(16,limit)));
+      }
       const pool = count-moves.length > 1 && !incoming ? shortlist() : buyers;
       let beam = [evaluate(moves,{allowOverspend:true})].filter(Boolean);
       for (let depth=moves.length; depth<count && beam.length; depth++) {
@@ -231,13 +251,90 @@
             shortlist.sort((a,b) => b.rank-a.rank+5*(b.chance-a.chance) || compare(a,b));
             next.splice(0,shortlist.length,...shortlist);
           }
-          return next.slice(0,limit);
+          return finish(next);
         }
         const affordable = next.filter(p => p.cost<=bank);
         beam = [...new Set([...affordable.slice(0,4),...next.slice(0,2),
           ...affordable.sort((a,b) => b.rank-a.rank+(a.cost-b.cost)/1500).slice(0,2)])];
       }
       return [];
+    }
+
+    // Every buyer is considered. Bound the best possible score before solving
+    // a lineup by allowing every player to occupy every field position.
+    function multi(count, moves, out, incoming, limit) {
+      let beam = [evaluate(moves,{allowOverspend:true})].filter(Boolean);
+      const masks = {};
+      for (const p of players) masks[p.id] = (p.positions.includes("WKP") ? 1 : 0)
+        | (p.positions.includes("BAT") ? 2 : 0) | (p.positions.includes("BWL") ? 4 : 0);
+      for (let depth=moves.length; depth<count && beam.length; depth++) {
+        const last = depth === count-1, seen = new Set(), candidates = [];
+        for (const partial of beam) {
+          const used = new Set(partial.moves.flat());
+          const ids = Object.values(partial.slots);
+          for (const a of team) {
+            if (used.has(a) || (depth===moves.length && out && a!==out)) continue;
+            const remaining = ids.filter(id=>id!==a);
+            // Each subset of the three roles must cover its assigned slots.
+            // The 17th slot is unrestricted flex.
+            let required=0, feasible=true;
+            for (let mask=1;mask<7;mask++) {
+              let need=(mask&1?2:0)+(mask&2?7:0)+(mask&4?7:0);
+              for (const id of remaining) if (masks[id]&mask) need--;
+              if (need>1) {feasible=false;break;}
+              if (need===1) required|=1<<mask;
+            }
+            if (!feasible) continue;
+            const bounds = rounds.map((_,k)=>{
+              const scores=remaining.map(id=>model[id].rounds[k].points).sort((x,y)=>y-x);
+              let base=0;
+              for(let j=0;j<10;j++)base+=scores[j];
+              return {base,cap:scores[0],cut:scores[10]};
+            });
+            const cash=partial.cash-model[a].growth;
+            const cost0=partial.cost-map[a].price;
+            for (const b of buyers) {
+              if (used.has(b.id) || (depth===moves.length && incoming && b.id!==incoming)) continue;
+              const cost=cost0+b.price;
+              if (last && cost>bank) continue;
+              if (required) {
+                let missing=false;
+                for (let m=1;m<7;m++) if ((required&(1<<m)) && !(masks[b.id]&m)) {missing=true;break;}
+                if (missing) continue;
+              }
+              const buyer=model[b.id];
+              let score=-baseline.points;
+              for(let k=0;k<bounds.length;k++) {
+                const x=buyer.rounds[k].points, row=bounds[k];
+                score+=row.base+Math.max(x,row.cut)+Math.max(x,row.cap);
+              }
+              candidates.push({partial,a,b:b.id,cost,upper:objective(score,cash+buyer.growth)});
+            }
+          }
+        }
+        candidates.sort((a,b)=>b.upper-a.upper);
+        const keep=last?[{size:limit,all:false,weight:0,list:[]}]:[
+          {size:4,all:false,weight:0,list:[]},{size:2,all:true,weight:0,list:[]},
+          {size:2,all:false,weight:1/1500,list:[]},{size:1,all:false,weight:1/700,list:[]},
+          {size:1,all:false,weight:1/3000,list:[]}];
+        for (const c of candidates) {
+          if (!keep.some(g=>(g.all||c.cost<=bank) && (g.list.length<g.size || c.upper-g.weight*c.cost>=g.list.at(-1).rank-g.weight*g.list.at(-1).cost))) continue;
+          const proposed=[...c.partial.moves,[c.a,c.b]];
+          const key=proposed.map(x=>x[0]).sort().join(',')+'/'+proposed.map(x=>x[1]).sort().join(',');
+          if(seen.has(key))continue;
+          seen.add(key);
+          const p=evaluate(proposed,{allowOverspend:!last});
+          if(!p)continue;
+          for(const g of keep) {
+            if(!g.all && p.cost>bank)continue;
+            g.list.push(p);
+            g.list.sort((a,b)=>g.weight ? b.rank-a.rank+g.weight*(a.cost-b.cost)||compare(a,b) : compare(a,b));
+            if(g.list.length>g.size)g.list.pop();
+          }
+        }
+        beam=[...new Set(keep.flatMap(g=>g.list))];
+      }
+      return beam;
     }
 
     // Draw correlated score and price outcomes for both squads. Identical players

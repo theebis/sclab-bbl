@@ -1,7 +1,7 @@
 /* BBL Advisor uses the same workspace as SC Lab NBA, with BBL-specific fixtures and pricing. */
 (() => {
   "use strict";
-  const ui = { round:null, plan:0, goal:"balanced", count:1, horizon:3, focus:null, open:true, schedule:false };
+  const ui = { round:null, plan:0, goal:"balanced", count:3, boost:null, horizon:3, focus:null, open:true, schedule:false };
   const label = i => "ABC"[i];
   const sign = n => (n > 0 ? "+" : "") + Math.round(n);
   const tone = n => n > 0 ? "up" : n < 0 ? "down" : "";
@@ -45,16 +45,38 @@
     const plan = setup.plans[ui.plan];
     const moves = full(plan);
     const spent = owned.reduce((sum,p) => sum + p.price,0);
-    const bank = setup.bank ?? (data.rules.salary_cap - spent);
+    // Player price movements affect squad value, not bank. Never reuse a
+    // balance belonging to a different roster, even across saved previews.
+    const bankKey = prefix + "advisor_bank";
+    const roster = Object.keys(state.squad.ids).sort().join(",");
+    const savedBank = read(bankKey,null);
+    const carried = savedBank?.roster === roster && Number.isFinite(savedBank.amount) ? savedBank : null;
+    const preview = future && setup.bankRoster === roster && setup.bankRound === current &&
+      Number.isFinite(setup.bank) ? setup.bank : null;
+    const opening = current > 1 && !carried ? read(prefix+"snapshots",{})[1]?.players : null;
+    const unchanged = Array.isArray(opening) && opening.map(p => p.id).sort().join(",") === roster &&
+      opening.every(p => Number.isFinite(p.price));
+    const originalSpend = unchanged ? opening.reduce((sum,p) => sum+p.price,0) : spent;
+    const bank = preview ?? carried?.amount ?? Math.max(0, data.rules.salary_cap - originalSpend);
+    const estimated = !carried || carried.estimated;
+    const bankNote = preview != null ? "Preview bank only. Confirm your balance when the round opens."
+      : estimated ? "Estimated bank. Check against your SuperCoach balance before trading."
+      : "Saved local bank. Check it against SuperCoach after any outside trades.";
     const budgetKey = prefix + "trade_budget";
     const budget = read(budgetKey, {trades:data.rules.trades_total,boosts:data.rules.boosts});
     const regular = data.rules.trades_per_round || 3;
     const applied = setup.applied || 0;
     const max = Math.max(0, Math.min(budget.trades,regular + Number(budget.boosts > 0) - applied));
     const remaining = Math.max(0,max-moves.length);
-    ui.count = Math.min(Math.max(remaining,1),ui.count);
+    const regularLeft = Math.max(0,Math.min(remaining,regular-applied-moves.length));
+    const boostKey = [key,ui.plan,applied,moves.length,roster].join(":");
+    const count = ui.boost === boostKey && remaining > regularLeft
+      ? remaining : Math.min(regularLeft,ui.count);
+    const weeklyKey = prefix + "weekly_trades";
+    const weekly = read(weeklyKey,true);
+    const multiPlan = horizon === 3 && ui.goal === "balanced" && [2,3].includes(moves.length+count);
     const create = () => BBLTradeEngine.create({data,players,squad:state.squad,round:ui.round,
-      horizon,goal:ui.goal,bank,now:Date.now()});
+      horizon,goal:ui.goal,bank,weekly,now:Date.now()});
     const engine = create();
     const base = engine.evaluate([]), assessment = engine.evaluate(moves,{allowOverspend:true});
     const cost = moves.reduce((sum,[a,b]) => sum + (map[b]?.price || 0) - (map[a]?.price || 0),0);
@@ -71,8 +93,8 @@
     const eligible = p => !selected.has(p.id) && !info(p).locked;
     const sellPool = owned.filter(eligible);
     const buyPool = players.filter(p => !state.squad.ids[p.id] && eligible(p) && !info(p).out && info(p).games);
-    const advice = !ui.schedule && owned.length && assessment && remaining
-      ? engine.suggest(moves.length+ui.count,{moves,out:ui.focus?.out || 0,in:ui.focus?.in || 0,limit:8}) : [];
+    const advice = !ui.schedule && owned.length && assessment && count
+      ? engine.suggest(moves.length+count,{moves,out:ui.focus?.out || 0,in:ui.focus?.in || 0,limit:8}) : [];
     const extra = a => a.moves.filter(([id]) => !selected.has(id));
     function priorityList() {
       const sells = sellPool.slice().sort((a,b) => Number(info(b).out)-Number(info(a).out) ||
@@ -104,7 +126,7 @@
       const shown = [];
       advice.forEach((a,i) => {
         const id = extra(a)[0][0];
-        if (ui.count > 1 || ui.focus?.out || !unique.has(id)) shown.push(i);
+        if (count > 1 || ui.focus?.out || !unique.has(id)) shown.push(i);
         unique.add(id);
       });
       const row = (a,i) => {
@@ -135,10 +157,10 @@
         </article>`;
       };
       return `<section class="ta-list" aria-label="Suggested trades">
-        <div class="ta-list-h"><span>Suggested trade${ui.count > 1 ? "s" : ""}</span><span>Expected ${horizon > 1 ? horizon + " rds" : ""}</span><span>Chance it helps</span><span></span></div>
+        <div class="ta-list-h"><span>Suggested trade${count > 1 ? "s" : ""}</span><span>Expected ${horizon > 1 ? horizon + " rds" : ""}</span><span>Chance it helps</span><span></span></div>
         ${hold ? `<div class="ta-hold"><b>Holding looks just as good.</b> The leading plan has a ${Math.round(top.chance)}% estimated chance of beating your original squad. Consider saving the trade.</div>` : ""}
-        ${shown.slice(0,4).map(i => row(advice[i],i)).join("") || `<p class="ta-foot">${!owned.length ? "Build your squad to get recommendations." : invalid || (!remaining ? "No trades left for this round." : "No eligible plan found. Try fewer trades, a different player or another round.")}</p>`}
-        <p class="ta-foot">Points and growth show the change from your current plan. Chance estimates whether the combined plan beats holding for your chosen goal. Balanced values $1,000 of growth at one point. For one trade over three rounds, it also weighs the simulated chance of beating your current squad when ranking the top eight options. Multi-trade searches are approximate.</p>
+        ${shown.slice(0,4).map(i => row(advice[i],i)).join("") || `<p class="ta-foot">${!owned.length ? "Build your squad to get recommendations." : invalid || (!remaining ? "No trades left for this round." : !count ? "All regular trades are used or planned. Select + Boost above to explore a fourth trade." : "No eligible plan found. Try fewer trades, a different player or another round.")}</p>`}
+        <p class="ta-foot">Points and growth show the change from your current plan. Chance estimates whether the combined plan beats holding for your chosen goal. Balanced values $1,000 of growth at one point. ${multiPlan ? weekly ? "Trade weekly favours near-term points, money left in the bank and a higher simulated chance of beating your squad." : "Hold for 3 rounds ranks plans by projected points and price growth across the full period." : "Single trades over three rounds also account for the simulated chance of beating your squad."} Multi-trade searches are approximate.</p>
       </section>`;
     }
 
@@ -176,12 +198,13 @@
           ${manual.length < max ? '<button class="ta-own" data-manual>＋ Add a trade yourself</button>' : ""}
         </div>
         <div class="ta-money">
-          <label>Bank $<input id="bank" type="number" inputmode="numeric" value="${bank}" step="1" aria-label="Your bank in dollars"></label>
+          <label>Bank $<input id="bank" type="number" min="0" inputmode="numeric" value="${bank}" step="1" aria-label="Your bank in dollars"></label>
           <label>Trades left <input id="taTrades" type="number" min="0" max="${data.rules.trades_total}" value="${budget.trades}"></label>
           <label>Boosts <input id="taBoosts" type="number" min="0" max="${data.rules.boosts}" value="${budget.boosts}"></label>
         </div>
         <div class="ta-after"><span>Left after <b class="${tone(left)}">${fmtPrice(left)}</b></span>
-          <span>R${target.round} value after <b>${fmtPrice(spent-cost+first.growth)}</b></span></div>
+          <span>R${target.round} value after <b>${fmtPrice(spent+cost+first.growth)}</b></span></div>
+        <p class="ta-message">${bankNote}</p>
         ${invalid ? `<p class="ta-message down">${invalid}</p>` : ""}
         ${applied + moves.length > regular ? '<p class="ta-message">Uses one boost for a fourth trade.</p>' : ""}
         ${future ? `<p class="ta-message">Planning for Round ${target.round} at current prices. Apply when the round opens.</p>` : ""}
@@ -215,14 +238,15 @@
     root.innerHTML = `<div class="bbl-page ta">
       <div class="page-title-row"><h1 class="h1">Trade Advisor</h1><span class="h1-cnt">${plans} plan${plans > 1 ? "s" : ""}</span>
         <button id="taHelp">ⓘ How it works</button></div>
-      <p hidden id="taGuide">Pick your first round, goal and number of new trades. Choose Sell first or Hot buys to focus on a player. Add a suggestion or choose Out and In yourself. For a single Balanced trade over three rounds, each percentage point of estimated chance adds five ranking points to the top eight options. These estimates can be overconfident. Three-round plans give extra weight to scores this season. Each plan checks your bank and position eligibility. The best 11 field scores count and the captain doubles. A fourth trade uses a boost. Changes apply only to SC Lab.</p>
+      <p hidden id="taGuide">Pick your first round, goal and number of new trades. Choose Sell first or Hot buys to focus on a player. Add a suggestion or choose Out and In yourself. For single trades and weekly Balanced plans over three rounds, the advisor weighs the expected return and the simulated chance that the whole plan beats holding. Weekly two- and three-trade plans also give extra weight to the first round because you can trade again next round. These estimates can be overconfident. Three-round plans give extra weight to scores this season. Each plan checks your bank and position eligibility. The best 11 field scores count and the captain doubles. A fourth trade uses a boost. Changes apply only to SC Lab.</p>
       <div>${group("view","Advisor view",[[0,"Advisor"],[1,"Schedule"]],Number(ui.schedule))}</div>
       ${ui.schedule ? `<p>Compare games by club. Choose a round to plan your trades.</p>${schedule()}` : `
         <p>The best trades for your squad ${horizon === 3 ? "over the next 3 rounds" : "for "+scope}, using SC Lab projections. Add the ones you like and your plan checks the total against your bank.</p>
         <div class="ta-controls">
           ${group("goal","Goal",[["points","Most points"],["balanced","Balanced"],["cash","Most cash"]],ui.goal)}
-          ${group("count","Number of trades",[1,2,3,4].map(n => [n,n,n>remaining]),ui.count)}
+          ${group("count","Number of trades",[1,2,3,4].map(n => [n,n === remaining && n > regularLeft ? n+" + Boost" : n,n>remaining]),count)}
           ${group("horizon","Look ahead",[[1,"This round"],[3,available === 2 ? "Next 2 rounds" : "Next 3 rounds",available === 1]],horizon === 1 ? 1 : 3)}
+          ${multiPlan ? group("weekly","Trading frequency",[[1,"Trade weekly"],[0,"Hold for 3 rounds"]],Number(weekly)) : ""}
           <select aria-label="Starting round" id="tradeRound">${rounds.map(r =>
             `<option value="${r.round}" ${r === target ? "selected" : ""}>Round ${r.round}</option>`).join("")}</select>
           ${map[focusId] ? `<button class="ta-focus" data-clear>${ui.focus.out ? "Selling" : "Buying"} ${esc(map[focusId].name)} ×</button>` : ""}
@@ -237,7 +261,7 @@
       setup.size = setup.plans.length;
       if (save(key,setup) && future) save(prefix + `preview_${target.round}`,setup);
     }
-    function update() { persist(); ui.focus = null; render(); }
+    function update() { persist(); ui.boost = null; ui.focus = null; render(); }
     function pick(index,side) {
       const modal = root.querySelector("#taPicker");
       const input = modal.querySelector("input");
@@ -282,10 +306,12 @@
       for (const slot of SCLabSquad.BENCH_SLOTS) {
         if (state.squad.emergencies[state.squad.slots[slot.key]] && slots[slot.key]) emergencies[slots[slot.key]]=true;
       }
-      const previousIds = Object.keys(state.squad.ids).sort().join(",");
-      const undo = structuredClone({budget,setup,round:current});
+      const previousIds = roster;
+      const undo = structuredClone({budget,setup,round:current,savedBank});
       state.squad = {ids,slots,emergencies,captainId:checked.captainId,vcId:checked.vcId};
-      setup.bank = left; setup.applied = applied+moves.length;
+      save(bankKey,{roster:Object.keys(ids).sort().join(","),amount:left,estimated});
+      setup.bank = null; setup.applied = applied+moves.length;
+      ui.boost = null;
       budget.trades -= moves.length;
       if (setup.applied > regular) budget.boosts--;
       save(budgetKey,budget);
@@ -306,8 +332,22 @@
     root.onchange = e => {
       if (state.nav !== "trades") return;
       const el = e.target, n = Math.trunc(+el.value);
-      if (el.id === "tradeRound") { ui.round = n; ui.focus = null; ui.plan = 0; render(); return; }
-      if (el.id === "bank") setup.bank = !el.value ? null : n;
+      if (el.id === "tradeRound") { ui.boost = null; ui.round = n; ui.focus = null; ui.plan = 0; render(); return; }
+      if (el.id === "bank") {
+        if (el.value && (!Number.isSafeInteger(+el.value) || n < 0)) {
+          el.value = bank;
+          SCLAB.showToast("Enter a non-negative bank balance.");
+          return;
+        }
+        if (future) {
+          setup.bank = el.value ? n : null;
+          setup.bankRoster = roster;
+          setup.bankRound = current;
+        } else {
+          save(bankKey,el.value ? {roster,amount:n,estimated:false} : null);
+          setup.bank = null;
+        }
+      }
       else if (el.id === "taTrades" || el.id === "taBoosts") {
         budget[el.id === "taTrades" ? "trades" : "boosts"] = Math.max(0,Math.min(+el.max,n));
         save(budgetKey,budget);
@@ -326,9 +366,14 @@
       if ("squad" in d) { SCLAB.setNav("squad"); return; }
       if ("inspect" in d) { SCLAB.openInspector(+d.inspect); return; }
       if ("view" in d) { ui.schedule = !!+d.view; render(); return; }
-      if ("round" in d) { if (ui.round !== +d.round) ui.plan=0; ui.round = +d.round; ui.focus=null; ui.schedule=false; render(); return; }
+      if ("round" in d) { ui.boost = null; if (ui.round !== +d.round) ui.plan=0; ui.round = +d.round; ui.focus=null; ui.schedule=false; render(); return; }
+      if ("weekly" in d) { save(weeklyKey,!!+d.weekly); render(); return; }
       if ("goal" in d) { ui.goal = d.goal; render(); return; }
-      if ("count" in d) { ui.count = +d.count; render(); return; }
+      if ("count" in d) {
+        ui.boost = +d.count > regularLeft ? boostKey : null;
+        if (!ui.boost) ui.count = +d.count;
+        render(); return;
+      }
       if ("horizon" in d) { ui.horizon = +d.horizon; render(); return; }
       if ("focus" in d || "clear" in d) {
         ui.focus = d.focus && ui.focus?.[d.focus] !== +d.id ? {[d.focus]:+d.id} : null;
@@ -370,6 +415,7 @@
     if (!saved) return;
     const prefix = `sclab_bbl_${SCLAB.data.season}_`;
     save(prefix+"trade_budget",saved.budget);
+    save(prefix+"advisor_bank",saved.savedBank ?? null);
     save(prefix+`plans_${saved.round}_${saved.round}`,saved.setup);
   }
   window.BBLAdvisor = {render, restore};
