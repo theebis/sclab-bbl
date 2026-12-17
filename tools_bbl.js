@@ -344,7 +344,7 @@
     }
     const diff = other && mine.finish.total - other.finish.total;
     root().innerHTML = `<div class="bbl-page"><div class="hero-bar">
-      <div><h1 class="h1">Versus</h1><p class="page-sub">Round ${round()} · Compare points so far and projected finishes.</p></div>
+      <div><h1 class="h1">Versus</h1></div>
       <div class="tool-bar"><input id="rivalName" maxlength="40" aria-label="Opponent name" placeholder="Opponent name">
       <button class="btn accent" id="addRival">Import opponent</button></div></div>
       ${rival ? `<div class="tool-bar">
@@ -353,9 +353,9 @@
         <label><input id="different" type="checkbox" ${differences ? "checked" : ""}> Differences only</label>
         ${rival.round !== round() ? "Using Round " + rival.round + " lineup" : ""}</div>
         <section class="duel-panel"><div class="duel-head">
-          <div>My squad<strong>${mine.now.total.toLocaleString()}</strong>Projected ${mine.finish.total.toLocaleString()}</div>
+          <div>My squad<strong>${mine.now.total.toLocaleString()}</strong>Heading for ${mine.finish.total.toLocaleString()}</div>
           <div><div id="winEstimate"></div>Live ${signed(mine.now.total-other.now.total)} · Projected ${signed(diff)}</div>
-          <div>${esc(rival.name)}<strong>${other.now.total.toLocaleString()}</strong>Projected ${other.finish.total.toLocaleString()}</div>
+          <div>${esc(rival.name)}<strong>${other.now.total.toLocaleString()}</strong>Heading for ${other.finish.total.toLocaleString()}</div>
         </div>${matchup()}</section>` :
         panel("Track an opponent", "<p>Enter a team name, then import a screenshot or paste a player list. Check the bench and captains before saving. Opponents stay in this browser.</p>")}
       ${season(rival)}</div>`;

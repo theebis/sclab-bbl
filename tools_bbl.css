@@ -261,3 +261,123 @@
  .duel .game-cell b { font-size:12px; padding:2px }
  .duel .game-cell b::before { content:"This game "; font:11px var(--ui) }
 }
+
+/* Match the NBA live rail and use the available height for BBL's 17 slots. */
+#liveViewRoot .slv { gap:10px; padding-top:10px }
+#liveViewRoot .slv-head { align-items:center }
+#liveViewRoot .slv-games :is(.slv-state,.slv-mine-t) { font-size:11px }
+#liveViewRoot .slv-games .slv-mine-t { color:var(--brand-ink) }
+#liveViewRoot .slv-games .slv-tname { gap:5px }
+#liveViewRoot .slv-roster { padding:0; overflow:hidden }
+#liveViewRoot .slv-roster .slv-card-head { padding:9px 14px }
+.slv-roster .slv-card-head>div { display:flex; align-items:baseline; justify-content:space-between; width:100% }
+#liveViewRoot .slv-card-title { font-size:21px }
+#liveViewRoot .slv-card-note { margin:0; font-size:12px }
+#liveViewRoot .slv-total>div { padding:8px 12px; gap:4px }
+#liveViewRoot .slv-total .v { font-size:31px; padding:0 }
+#liveViewRoot .slv-total progress { margin:3px 0 }
+#liveViewRoot .slv-roster .slv-sec { padding:5px 14px; font-size:12px }
+#liveViewRoot .slv-roster .slv-row { min-height:0; height:clamp(38px,calc((100dvh - 450px)/17),46px); padding:0 14px; margin:0 }
+#liveViewRoot .slv-brief { margin:1px 0 0; line-height:14px }
+#liveViewRoot .slv-name { font:500 14.5px/1.2 var(--ui) }
+#liveViewRoot .round-cell { font-size:17px; line-height:1.12 }
+#liveViewRoot .round-cell small { font-size:12.5px; line-height:1.12 }
+.game-cell b { border:1px solid color-mix(in srgb,var(--up) 36%,transparent); font-size:15px; padding:4px 7px }
+.slv-games .slv-fx:active { transform:scale(.97) }
+@media(min-width:761px){
+ #liveViewRoot .slv-match { padding:0 0 12px; align-items:center }
+ #liveViewRoot .slv-mteam { gap:8px }
+ #liveViewRoot .slv-mteam .scr { font-size:44px }
+ #liveViewRoot .slv-mteam .nm { font-size:22px }
+ #liveViewRoot .slv-tabs-row { padding:12px 0; align-items:center }
+ #liveViewRoot .slv-table :is(th,td) { padding:9px 8px }
+ #liveViewRoot .slv-table td.sc { font-size:18px }
+}
+@media(min-width:901px) and (max-height:1119px){
+ #liveViewRoot .slv { gap:7px; padding-top:6px }
+ #liveViewRoot .slv-ticker { padding:5px 8px }
+ #liveViewRoot .slv-day { padding:4px 6px }
+ #liveViewRoot .slv-games .slv-fx { padding:3px 8px }
+ #liveViewRoot .slv-roster .slv-card-head { padding:5px 12px }
+ #liveViewRoot .slv-total>div { padding:5px 10px; gap:2px }
+ #liveViewRoot .slv-total .v { font-size:25px }
+ #liveViewRoot .slv-roster .slv-row { height:clamp(24px,calc((100dvh - 400px)/17),41px) }
+}
+@media(min-width:901px) and (max-height:1060px){
+ #liveViewRoot .slv-roster .slv-row { grid-template-columns:22px minmax(0,1fr) 64px 90px }
+ #liveViewRoot .slv-roster .slv-sec:has(span:nth-child(3)) { grid-template-columns:1fr 64px 90px }
+ #liveViewRoot .slv-roster .bbl-avatar { width:21px; height:21px }
+ #liveViewRoot .slv-roster .slv-row>div { display:flex; gap:6px; align-items:center }
+ #liveViewRoot .slv-name { flex:none; font-size:13px }
+ #liveViewRoot .slv-brief { font-size:11px; min-width:0 }
+ #liveViewRoot .round-cell { display:flex; align-items:center; justify-content:flex-end; gap:6px; font-size:16px }
+ #liveViewRoot .round-cell small { min-width:43px }
+ #liveViewRoot .game-cell b { padding:2px 5px; font-size:14px }
+}
+@media(max-width:760px){
+ #liveViewRoot .slv-games .slv-fx { width:138px; padding:4px 6px }
+ #liveViewRoot .slv-games .slv-fx-team { height:17px; font-size:11.5px }
+ #liveViewRoot .slv-roster .slv-row { height:42px; grid-template-columns:26px minmax(0,1fr) 55px 45px; padding:0 9px }
+ #liveViewRoot .slv-roster .slv-sec:has(span:nth-child(3)) { grid-template-columns:1fr 55px 45px; padding-inline:9px; font-size:11px }
+ #liveViewRoot .slv-total .v { font-size:24px }
+ #liveViewRoot .slv-total>div { padding:7px }
+ #liveViewRoot .slv-name { font-size:13px }
+ #liveViewRoot .slv-head { flex-wrap:nowrap }
+}
+
+#liveViewRoot .slv-roster .slv-sec:has(span:nth-child(3)) { padding-inline:14px }
+#liveViewRoot .slv-games .slv-sc small { font-size:10px; margin-left:2px }
+#liveViewRoot .slv-games .slv-fx-team { gap:2px }
+.slv-pips { display:inline-flex; gap:3px; margin-left:auto; flex:none }
+.slv-pips i { width:6px; height:6px; border-radius:2px; background:var(--line-2) }
+.slv-pips .post { background:var(--ink-3) }
+.slv-pips .in { background:var(--up) }
+@media(min-width:901px) and (max-height:810px) {
+ #liveViewRoot .slv-head .h1 { font-size:27px }
+ #liveViewRoot .slv-ticker { padding:3px 6px }
+ #liveViewRoot .slv { gap:5px; padding-top:4px }
+ #liveViewRoot .slv-roster .slv-row { height:clamp(24px,calc((100dvh - 369px)/17),27px) }
+ #liveViewRoot .slv-roster .slv-sec { padding-block:3px }
+ #liveViewRoot .slv-games .slv-fx-team { height:17px }
+ #liveViewRoot .slv-roster .slv-card-head { padding-block:3px }
+ #liveViewRoot .game-cell b { padding:1px 4px }
+}
+@media(max-width:760px){
+ #liveViewRoot .slv-roster .slv-sec:has(span:nth-child(3)) { padding-inline:9px }
+ .slv-pips { display:none }
+}
+
+/* SC Lab market, court and matchup sizing */
+.mkt-island .views { overflow-x:auto; scrollbar-width:thin; scrollbar-color:var(--ink-3) transparent }
+.mkt-island .view-btn { flex:none }
+.duel-panel,.ta .ta-sug,.ta .ta-priorities section { box-shadow:var(--island-shadow) }
+.duel-head { padding:14px 18px; font-size:12.5px }
+.duel-head strong { font-size:32px; line-height:1.1; margin:3px 0 }
+#winEstimate strong { font-size:28px }
+#winEstimate progress { height:3px; max-width:100px }
+.duel-panel .round-cell { font-size:17px }
+.duel-panel .round-cell small { font-size:12px }
+#squadViewRoot #sqOptimiseBtn:not(.optimal) { border-radius:0; background:var(--sel,var(--mine)); color:var(--ink); border:1px solid var(--brand-ink); font:600 13px/1 var(--ui); height:36px }
+#squadViewRoot .sq-stat strong { line-height:1.2; letter-spacing:-.025em }
+#squadViewRoot .sq-stat>span:last-child { font:400 12.5px/1.3 var(--ui) }
+@media(min-width:761px){
+ .mkt-table tbody td:not(.num) { font-size:15px }
+ .mkt-table thead th { padding-block:15px 13px }
+ .ta .ta-view button { height:30px; padding:0 14px; border-radius:7px; font-size:13px }
+}
+@media(min-width:761px) and (max-height:1250px) {
+ #squadViewRoot .sq-card { min-height:78px; padding:7px 12px 6px; gap:3px }
+ #squadViewRoot .sq-card .sq-card-actions { min-height:22px }
+}
+@media(min-width:761px) and (max-height:1020px) {
+ #squadViewRoot .sq-card { min-height:60px; padding:4px 10px 3px; gap:1px }
+ #squadViewRoot .sq-card .sq-card-actions { min-height:18px; padding-top:1px }
+ #squadViewRoot .sq-name { font-size:13.5px }
+ #squadViewRoot .sq-proj { font-size:18px }
+ #squadViewRoot .sq-grid,#squadViewRoot .sq-bench { gap:6px }
+}
+@media(max-width:760px){
+ .duel-head { padding:10px }
+ .duel-head strong { font-size:24px }
+ #winEstimate strong { font-size:21px }
+}

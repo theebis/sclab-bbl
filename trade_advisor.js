@@ -242,8 +242,7 @@
       <p hidden id="taGuide">Pick your first round, goal and number of new trades. Choose Sell first or Hot buys to focus on a player. Add a suggestion or choose Out and In yourself. For single trades and weekly Balanced plans over three rounds, the advisor weighs the expected return and the simulated chance that the whole plan beats holding. Weekly two- and three-trade plans also give extra weight to the first round because you can trade again next round. Details show individual forecasts adjusted for role and selection history. Team rankings use the separately tested lineup model. These estimates can be overconfident. Three-round plans give extra weight to scores this season. Each plan checks your bank and position eligibility. The best 11 field scores count and the captain doubles. A fourth trade uses a boost. Changes apply only to SC Lab.</p>
       <div>${group("view","Advisor view",[[0,"Advisor"],[1,"Schedule"]],Number(ui.schedule))}</div>
       ${ui.schedule ? `<p>Compare games by club. Choose a round to plan your trades.</p>${schedule()}` : `
-        <p>The best trades for your squad ${horizon === 3 ? "over the next 3 rounds" : "for "+scope}, using SC Lab projections. Add the ones you like and your plan checks the total against your bank.</p>
-        <div class="ta-controls">
+        <div class="ta-controls"><span class="h1-cnt">${scope}</span>
           ${group("goal","Goal",[["points","Most points"],["balanced","Balanced"],["cash","Most cash"]],ui.goal)}
           ${group("count","Number of trades",[1,2,3,4].map(n => [n,n === remaining && n > regularLeft ? n+" + Boost" : n,n>remaining]),count)}
           <select aria-label="Starting round" id="tradeRound">${rounds.map(r =>

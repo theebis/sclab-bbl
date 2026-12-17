@@ -630,24 +630,20 @@
 }
 .slv-demo b { font: 600 11px/1 var(--ui); letter-spacing: 0.07em; text-transform: uppercase; color: var(--brand-ink); white-space: nowrap; }
 .slv-demo .btn { margin-left: auto; }
-.slv-ticker {
-  display: flex; gap: 8px; overflow-x: auto; padding: 8px 24px 8px 8px;
-  background: var(--surface) var(--panel-grain) repeat; border: 1px solid var(--line); border-radius: 10px;
-  box-shadow: var(--island-shadow); scrollbar-width: none; scroll-snap-type: x proximity;
-  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
-  mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
-}
-.slv-ticker::-webkit-scrollbar { display: none; }
-.slv-fx {
-  flex: 1 1 0; min-width: 172px; scroll-snap-align: start; text-align: left; padding: 13px 15px 14px;
-  display: flex; flex-direction: column; gap: 9px; position: relative;
-  background: var(--field); border: 1px solid var(--line); border-radius: 7px;
-  transition: background-color 120ms ease, border-color 120ms ease;
-}
-.slv-fx:hover { background: var(--hov); border-color: var(--line-2); }
-.slv-fx.sel { background: var(--raise); border-color: var(--line-2); }
-.slv-fx.sel::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 1.5px; background: var(--brand-ink); }
-.slv-fx-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font: 400 12.5px/1 var(--ui); color: var(--ink-3); white-space: nowrap; }
+.slv-ticker { display:flex; gap:8px; overflow-x:auto; padding:9px 12px; background:var(--surface) var(--panel-grain); border:1px solid var(--line); border-radius:10px; box-shadow:var(--island-shadow); scrollbar-width:thin; scrollbar-color:var(--ink-3) transparent }
+.slv-day { flex:none; border:1px solid rgba(var(--day),.34); background:rgba(var(--day),.055); border-radius:8px; padding:6px 8px }
+.slv-day-label { display:flex; justify-content:space-between; gap:8px; color:rgb(var(--day)); padding:0 4px; font:600 12px/1 var(--ui); margin-bottom:5px }
+.slv-day-label span { color:var(--ink-3); font-weight:400 }
+.slv-games { display:flex; gap:6px }
+.slv-games .slv-fx { width:148px; flex:none; min-width:0; text-align:left; padding:6px 10px; background:transparent; border:0; cursor:pointer }
+.slv-fx + .slv-fx { border-left:1px solid var(--line) }
+.slv-fx:hover { background:var(--hov) }
+.slv-fx.sel { background:var(--sel,var(--mine)) }
+.slv-fx-top { display:flex; justify-content:space-between; align-items:center; font:400 11px/1.2 var(--ui); color:var(--ink-3); margin-bottom:4px }
+.slv-games .slv-fx-team { height:19px; font-size:12.5px; gap:4px }
+.slv-games .slv-fx-team .slv-sc { font-size:13px; font-weight:600 }
+.slv-games .slv-sc small { font-size:10px }
+.slv-games img { width:16px; height:16px }
 .slv-state { display: inline-flex; align-items: center; gap: 6px; font: 400 12.5px/1 var(--ui); color: var(--ink-2); white-space: nowrap; }
 .slv-state.live { font: 600 11px/1 var(--ui); letter-spacing: 0.07em; text-transform: uppercase; color: var(--down); }
 .slv-state.final { color: var(--ink-2); }
@@ -661,7 +657,7 @@
 .slv-logo { width: 18px; height: 18px; object-fit: contain; flex-shrink: 0; }
 .slv-tname { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
 .slv-livebat { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--up); margin-left: 2px; flex-shrink: 0; }
-.slv-grid { display: grid; grid-template-columns: 408px minmax(0, 1fr); gap: 14px; align-items: start; }
+.slv-grid { display: grid; grid-template-columns: clamp(410px,31%,468px) minmax(0, 1fr); gap: 14px; align-items: start; }
 .slv-card {
   min-width: 0; background: var(--surface) var(--panel-grain) repeat;
   border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; box-shadow: var(--island-shadow);
@@ -822,7 +818,14 @@
   }
 
   function tickerHtml(data, fxs, yoursByTeam) {
-    return `<div class="slv-ticker" role="list">${fxs.map((f) => {
+    const days = new Map();
+    const hues = ["91,134,240","95,195,154","217,178,106","149,228,236","232,115,90"];
+    for (const f of fxs) {
+      const day = new Date(f.start).toLocaleDateString("en-AU",{weekday:"short",day:"numeric",month:"short",timeZone:"Australia/Sydney"});
+      if (!days.has(day)) days.set(day,[]);
+      days.get(day).push(f);
+    }
+    const card = f => {
       const st = fxState(f);
       const m = matches[f.espn_event_id];
       const n = (yoursByTeam[f.home] || 0) + (yoursByTeam[f.away] || 0);
@@ -831,12 +834,18 @@
         return `<div class="slv-fx-team ${inn && !inn.batting && st === "in" ? "dim" : ""}"><span class="slv-tname">${teamLogo(data, code)}${esc(code)}${inn && inn.batting ? `<span class="slv-livebat" title="Batting"></span>` : ""}</span><span class="slv-sc">${inn ? scoreHtml(inn) : st === "pre" ? "" : "&ndash;"}</span></div>`;
       };
       const foot = st === "post" && m && m.result ? m.result : st === "pre" ? `${fmtStart(f.start)} AEDT` : f.demo ? "BBL|15 replay, 10 Jan 2026" : (f.venue_short || f.venue || "");
-      return `<button type="button" role="listitem" class="slv-fx ${String(selectedFx) === String(f.id) ? "sel" : ""}" data-slv-fx="${esc(f.id)}" aria-pressed="${String(selectedFx) === String(f.id)}">
-        <div class="slv-fx-top">${stateFor(f, st)}${n ? `<span class="slv-mine-t" title="${n} of your players">${icon("star")}${n}</span>` : `<span>${f.demo ? "Demo" : `Match ${esc(f.id)}`}</span>`}</div>
+      const clock = new Date(f.start).toLocaleTimeString("en-AU",{hour:"numeric",minute:"2-digit",timeZone:"Australia/Sydney"});
+      const selected = String(selectedFx) === String(f.id);
+      return `<button type="button" class="slv-fx ${selected?"sel":""}" title="${esc(foot)}" data-slv-fx="${esc(f.id)}" aria-pressed="${selected}">
+        <div class="slv-fx-top">${st==="pre"?clock:stateFor(f,st)}${n?`<span class="slv-mine-t">${n} yours</span>`:""}</div>
         ${row(f.home)}${row(f.away)}
-        <div class="slv-fx-foot" title="${esc(foot)}">${esc(foot)}</div>
       </button>`;
-    }).join("")}</div>`;
+    };
+    return `<div class="slv-ticker" aria-label="Round schedule, Sydney time">${[...days].map(([day,games],i)=>
+      `<section class="slv-day" style="--day:${hues[i%hues.length]}">
+        <div class="slv-day-label">${day}<span>${games.length} game${games.length===1?"":"s"}</span></div>
+        <div class="slv-games">${games.map(card).join("")}</div>
+      </section>`).join("")}</div>`;
   }
 
   function availTag(p) {
@@ -852,9 +861,9 @@
     const doubled = opts.doubler === p.id;
     const x = doubled ? 2 : 1;
     const tools = root.SCLabTools;
-    return `<div class="slv-row ${r.liveNow ? "is-live":""} ${opts.dropped?"dropped":""} ${opts.bench?"bench":""}" data-pid="${p.id}" tabindex="0">
+    return `<div title="${esc(p.name)} · ${esc(summaryLine(r,opts.dropped))}" class="slv-row ${r.liveNow ? "is-live":""} ${opts.dropped?"dropped":""} ${opts.bench?"bench":""}" data-pid="${p.id}" tabindex="0">
       ${tools.avatar(p)}
-      <div style="min-width:0"><div class="slv-name">${isC || isV ? `<span class="slv-cap">${isC?"C":"VC"}${doubled?" ×2":""}</span>`:""}<span class="n">${esc(p.name)}</span>${availTag(p)}</div>
+      <div style="min-width:0"><div class="slv-name">${isC || isV ? `<span class="slv-cap">${isC?"C":"VC"}${doubled?" ×2":""}</span>`:""}<span class="n">${esc(p.name)}</span>${availTag(p)}<span class="slv-pips" aria-hidden="true">${r.bits.map(b=>`<i class="${b.st}"></i>`).join("")}</span></div>
       <div class="slv-brief">${esc(p.team)} · ${summaryLine(r,opts.dropped)}</div></div>
       ${tools.game(r,x)}${tools.points(r,x)}</div>`;
   }
@@ -979,8 +988,8 @@
     const result = st === "post" && !/toss/i.test(m.result) && m.result;
     return `<div class="slv-card">${head}
       ${result ? `<div class="slv-result">${esc(result)}</div>` : ""}
-      <div class="slv-tabs-row"><div><div class="slv-card-title">SuperCoach points</div><div class="slv-card-note">${m.dotsExact ? "Checked ball by ball" : "Dots from the scorecard until the ball-by-ball loads"}</div></div><div class="slv-tabs" role="tablist">${tabs}</div></div>
-      <div class="tool-bar"><span>Match points before captain bonuses</span></div>
+      <div class="slv-tabs-row"><div><div class="slv-card-title" title="Match points before captain bonuses">SuperCoach points</div>${m.dotsExact?"":'<div class="slv-card-note">Provisional dot balls</div>'}</div><div class="slv-tabs" role="tablist">${tabs}</div></div>
+
       ${breakdownTable(data, m, cur, yours, scIdOf)}
     </div>`;
   }
@@ -1016,10 +1025,9 @@
       ? `<span class="slv-status"><span class="live-dot"></span><b>${liveN} live</b><span>refreshes every 30 s</span></span>`
       : next ? `<span class="slv-status">Next<b class="idle">${esc(next.home)} v ${esc(next.away)}</b><span class="num">${esc(countdown(new Date(next.start).getTime() - nowMs()))}</span></span>`
       : `<span class="slv-status">Round ${r} complete</span>`;
+    const previousLeft = el.querySelector(".slv-ticker")?.scrollLeft;
     el.innerHTML = `<div class="bbl-page slv">
-      <div class="slv-head">
-        <div><h1 class="h1">Live</h1>
-          <p class="page-sub" title="ESPN ball by ball, scored with SuperCoach's formula (98.5% exact on every BBL|15 match)">Round ${r}, scored ball by ball, times AEDT</p></div>
+      <div class="slv-head"><h1 class="h1">Live</h1>
         ${status}
       </div>
       ${demo ? `<div class="slv-demo"><b>Demo replay</b><span>Renegades v Stars, 10 Jan 2026 (BBL|15), with a demo squad. Nothing is saved.</span><button type="button" class="btn sm" data-slv-exitdemo>Exit</button></div>` : ""}
@@ -1029,6 +1037,10 @@
         ${matchCardHtml(data, sel, yours)}
       </div>
     </div>`;
+    const strip = el.querySelector(".slv-ticker");
+    const active = strip.querySelector(".sel");
+    if (previousLeft != null) strip.scrollLeft = previousLeft;
+    else if (active) strip.scrollLeft = Math.max(0,active.getBoundingClientRect().left-strip.getBoundingClientRect().left-175);
     if (!pollTimer && !inflight) refresh();
     if (SC.paintSurfaces) SC.paintSurfaces();
   }
