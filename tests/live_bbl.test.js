@@ -142,3 +142,23 @@ test("new live match resets double-round figures even with a pending XI", () => 
   assert.equal(L.summaryLine(row,true),"Not counted · 2 (3)");
   assert.equal(L.summaryLine({bits:[]},false),"Bye");
 });
+
+test("a blank dismissal card cannot override a wicket, even with stale active flags", () => {
+  const batter = (id,outs,active) => ({
+    athlete:{id},active,linescores:[{period:1,
+      statistics:{categories:[{stats:Object.entries({runs:25,ballsFaced:27,outs,notouts:0,dismissalCard:""})
+        .map(([name,value])=>({name,value}))}]},
+      linescores:[{statistics:{batting:{active,outDetails:outs?{shortText:" b C Overton"}:{}}}}]}]
+  });
+  const bowl = (id,balls) => ({athlete:{id},active:true,linescores:[{period:1,
+    statistics:{categories:[{stats:[{name:"balls",value:balls}]}]}}]});
+  const m=L.parseSummary({header:{competitions:[{status:{type:{state:"in"},period:1,battingTeamId:1}}]},
+    rosters:[{team:{id:1},roster:[batter(1,1,true),batter(2,0,true),{athlete:{id:3}}]},
+      {team:{id:2},roster:[bowl(4,15),bowl(5,24)]}]});
+  const p=m.players;
+  assert.equal(p[1].bat.dismissal,"b C Overton");
+  assert.equal(p[1].bat.active,false);
+  assert.equal(L.statLine({pl:p[1]}),"25 (27)");
+  assert.equal(L.statLine({pl:p[2]}),"25* (27)");
+  assert.deepEqual([1,2,3,4,5].map(i=>p[i].status),["Out","Batting","Yet to bat","Bowling","Fielding"]);
+});

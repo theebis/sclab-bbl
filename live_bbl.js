@@ -10,7 +10,7 @@
  *
  * Network rules: nothing is fetched for a match before its start time (so zero requests and zero
  * console errors before Round 1); summaries are polled every 30 s ONLY while a match is live;
- * finished matches are cached in localStorage (sclab_live_box_v1) and never fetched again.
+ * finished matches are cached in localStorage (sclab_live_box_v2) and never fetched again.
  * Demo: ?live_demo=1 (or SCLabLive.previewMock()) replays a real finished BBL|15 match
  * (Renegades v Stars, 10 Jan 2026) as if it were live, with a demo squad, so the screen can be
  * checked before the season starts. Nothing in the demo is saved.
@@ -23,7 +23,7 @@
   const POLL_MS = 30000;
   const MATCH_HOURS = 3.5;            // same as update_bbl.py: a T20 is "probably finished" after this
   const PRE_FETCH_MIN = 45;           // start reading a match this many minutes before the start (toss, XIs)
-  const CACHE_KEY = "sclab_live_box_v1";
+  const CACHE_KEY = "sclab_live_box_v2";
   const DEMO_EVENT = "1493267";       // BBL|15 30th match, Renegades v Stars, Docklands, 10 Jan 2026
   const DEMO_URL = "tests/fixtures/espn_bbl15_1493267.json";
 
@@ -121,10 +121,16 @@
             p.batted = true;
             p.line.runs += num(s.runs); p.line.balls += num(s.ballsFaced);
             p.line.fours += num(s.fours); p.line.sixes += num(s.sixes);
-            const notOut = /not out/i.test(card) || num(s.notouts) > 0 || !card;
+            // Bowled dismissals can have a blank dismissalCard even with outs=1.
+            const description = String(out?.shortText || out?.dismissalCard || card).trim()
+              .replace(/&(?:amp;)?dagger;/gi, "\u2020").replace(/&amp;/g, "&");
+            const retired = /retired (hurt|ill|not out)/i.test(description);
+            const dismissed = num(s.outs)>0 || (!retired && !!description && !/not out/i.test(description));
+            const notOut = !dismissed && (retired || /not out/i.test(description) ||
+              num(s.notouts)>0 || !!batting?.active || !!r.active);
             const b = { id, runs: num(s.runs), balls: num(s.ballsFaced), fours: num(s.fours), sixes: num(s.sixes),
-                        order: num(s.battingPosition) || 99, dismissal: (out && out.shortText) || card || "not out",
-                        notOut, active: !!(batting && batting.active) || (r.active && notOut) };
+                        order: num(s.battingPosition) || 99, dismissal: description || (dismissed ? "Out" : notOut ? "not out" : ""),
+                        notOut, dismissed, retired, active: notOut && !retired && !!(batting?.active || r.active) };
             p.bat = b;
             const I = inn(period); I.batTeam = teamId; I.batting.push(b);
             if (/run out/i.test(card) && out) {
@@ -184,6 +190,26 @@
       if (!I.batTeam && I.bowlTeam) I.batTeam = (teams.find((t) => t.espnId !== I.bowlTeam) || {}).espnId || null;
     }
     const state = st.state === "in" ? "in" : st.state === "post" ? "post" : "pre";
+    const period = num(comp.status?.period) || list.at(-1)?.period;
+    const current = list.find(i => i.period === period);
+    const battingTeam = String(comp.status?.battingTeamId || current?.batTeam || "");
+    // ESPN flags both bowlers from the last two overs as active. Only an
+    // incomplete over identifies the bowler reliably between deliveries.
+    const bowling = current?.bowling.filter(w => w.balls % 6 !== 0) || [];
+    const between = /innings break|between innings|rain delay|suspended/i.test([st.detail,st.shortDetail,comp.status?.summary].join(" "));
+    for (const p of Object.values(players)) {
+      const bat = p.bat;
+      const result = bat?.dismissed ? "Out" : bat?.retired ? "Retired hurt" : bat?.notOut ? "Not out" : "";
+      p.status = result;
+      if (state !== "in" || !p.xi || !battingTeam || between) continue;
+      if (p.team === battingTeam) {
+        p.status = bat?.active ? "Batting" : result || (p.batted ? "Batted" : "Yet to bat");
+      } else {
+        const bowlingNow = bowling.length === 1 && bowling[0].id === p.id;
+        p.status = bowlingNow ? "Bowling" : "Fielding";
+        if (result) p.status += " / " + result;
+      }
+    }
     return {
       id: String(hdr.id || comp.id || ""),
       state,
@@ -619,6 +645,7 @@
     st.textContent = `
 .slv { gap: 16px; }
 .slv-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 0 2px; }
+.slv-livebat { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--up); margin-left: 2px; flex-shrink: 0; }
 .slv-status { display: inline-flex; align-items: center; gap: 9px; font: 500 14px/1 var(--ui); color: var(--ink-2); white-space: nowrap; padding-bottom: 4px; }
 .slv-status b { color: var(--down); font-weight: 600; }
 .slv-status b.idle { color: var(--ink); font-weight: 500; }
@@ -657,6 +684,11 @@
 .slv-logo { width: 18px; height: 18px; object-fit: contain; flex-shrink: 0; }
 .slv-tname { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
 .slv-livebat { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--up); margin-left: 2px; flex-shrink: 0; }
+.slv-status { display:inline-block; font:700 10px/14px var(--ui); text-transform:uppercase; letter-spacing:.035em; padding:0 5px; border-radius:4px; margin-right:5px; color:#c5cfdf; background:#26303c; white-space:nowrap; vertical-align:top }
+.slv-status.is-out { color:#ffb2a4; background:#50231f }
+.slv-status.is-batting { color:#78ffbd; background:#10432e }
+.slv-status.is-bowling { color:#8de3ff; background:#103e54 }
+.slv-status.is-yet { color:#ffda8d; background:#44341a }
 .slv-grid { display: grid; grid-template-columns: clamp(410px,31%,468px) minmax(0, 1fr); gap: 14px; align-items: start; }
 .slv-card {
   min-width: 0; background: var(--surface) var(--panel-grain) repeat;
@@ -854,6 +886,14 @@
     return `<span class="avail-tag" title="${esc(a.note)}">${esc(a.tag)}</span>`;
   }
 
+  function statusBadge(pl) {
+    if (!pl?.status) return "";
+    return pl.status.split(" / ").map(label => {
+      const kind = label.split(" ")[0].toLowerCase();
+      return `<span class="slv-status is-${kind}">${esc(label)}</span>`;
+    }).join("");
+  }
+
   function squadRowHtml(data, info, r, opts) {
     const p = r.p;
     const SC = S();
@@ -864,7 +904,7 @@
     return `<div title="${esc(p.name)} · ${esc(summaryLine(r,opts.dropped))}" class="slv-row ${r.liveNow ? "is-live":""} ${opts.dropped?"dropped":""} ${opts.bench?"bench":""}" data-pid="${p.id}" tabindex="0">
       ${tools.avatar(p)}
       <div style="min-width:0"><div class="slv-name">${isC || isV ? `<span class="slv-cap">${isC?"C":"VC"}${doubled?" ×2":""}</span>`:""}<span class="n">${esc(p.name)}</span>${availTag(p)}<span class="slv-pips" aria-hidden="true">${r.bits.map(b=>`<i class="${b.st}"></i>`).join("")}</span></div>
-      <div class="slv-brief">${esc(p.team)} · ${summaryLine(r,opts.dropped)}</div></div>
+      <div class="slv-brief">${statusBadge(displayBits(r).find(b => b.st === "in")?.pl)}${esc(p.team)} · ${summaryLine(r,opts.dropped)}</div></div>
       ${tools.game(r,x)}${tools.points(r,x)}</div>`;
   }
 
@@ -885,7 +925,8 @@
     const dropped = field.every((r) => r.played || r.done) ? T.dropped : null;
     const baseline = info.demo ? null : root.SCLabTools.frozenTotal();
     const before = baseline ?? projBefore.total;
-    const order = (a,b) => Number(b.liveNow)-Number(a.liveNow) || b.pts-a.pts;
+    const activity = r => r.bits.some(b => b.st === "in" && /^(Batting|Bowling)/.test(b.pl?.status)) ? 2 : Number(r.liveNow);
+    const order = (a,b) => activity(b)-activity(a) || b.pts-a.pts;
     field.sort(order);
     bench.sort(order);
     const hCls = H.total > before ? "slv-up" : H.total < before ? "slv-down" : "";
@@ -920,10 +961,10 @@
       const econ = p.bowled && l.bowlBalls ? (6 * l.conceded / l.bowlBalls).toFixed(2) : "";
       const ex = l.wides + l.noballs;
       const fld = [l.catches ? `${l.catches} ct` : "", l.runouts ? `${l.runouts} ro` : "", l.stumpings ? `${l.stumpings} st` : ""].filter(Boolean).join(" ");
-      const ds = p.batted && !p.bat?.notOut ? p.bat?.dismissal : "";
+      const ds = p.bat?.dismissed && p.bat.dismissal !== "Out" ? p.bat.dismissal : "";
       const z = (v) => (v ? "" : "z");
       return `<tr class="${mine ? "yours" : ""}" ${sid ? `data-pid="${sid}"` : ""}>
-        <td class="pl"><div class="nm"><span>${esc((sid && scName[sid]) || p.name)}</span>${p.captain ? `<span class="tag" title="Club captain">(c)</span>` : ""}${p.keeper ? `<span class="tag" title="Wicketkeeper">&dagger;</span>` : ""}${mine ? `<span title="In your squad" style="display:inline-flex">${icon("star", "mine")}</span>` : ""}${p.bat && p.bat.active && p.bat.notOut ? `<span class="slv-livebat" title="At the crease"></span>` : ""}</div>${ds ? `<div class="ds">${esc(ds.replace(/&amp;/g, "&"))}</div>` : ""}</td>
+        <td class="pl"><div class="nm"><span>${esc((sid && scName[sid]) || p.name)}</span>${p.captain ? `<span class="tag" title="Club captain">(c)</span>` : ""}${p.keeper ? `<span class="tag" title="Wicketkeeper">&dagger;</span>` : ""}${mine ? `<span title="In your squad" style="display:inline-flex">${icon("star", "mine")}</span>` : ""}${statusBadge(p)}</div>${ds ? `<div class="ds">${esc(ds)}</div>` : ""}</td>
         <td class="${z(bat)}">${bat || "&ndash;"}</td>
         <td class="slv-hide-sm ${z(l.fours + l.sixes)}">${p.batted ? `${l.fours}/${l.sixes}` : "&ndash;"}</td>
         <td class="${z(bonus)}">${bonus ? `+${bonus}` : "&ndash;"}</td>
