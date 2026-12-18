@@ -10,7 +10,7 @@
  *
  * Network rules: nothing is fetched for a match before its start time (so zero requests and zero
  * console errors before Round 1); summaries are polled every 30 s ONLY while a match is live;
- * finished matches are cached in localStorage (sclab_live_box_v2) and never fetched again.
+ * finished matches are cached in localStorage (sclab_live_box_v3) and never fetched again.
  * Demo: ?live_demo=1 (or SCLabLive.previewMock()) replays a real finished BBL|15 match
  * (Renegades v Stars, 10 Jan 2026) as if it were live, with a demo squad, so the screen can be
  * checked before the season starts. Nothing in the demo is saved.
@@ -23,7 +23,7 @@
   const POLL_MS = 30000;
   const MATCH_HOURS = 3.5;            // same as update_bbl.py: a T20 is "probably finished" after this
   const PRE_FETCH_MIN = 45;           // start reading a match this many minutes before the start (toss, XIs)
-  const CACHE_KEY = "sclab_live_box_v2";
+  const CACHE_KEY = "sclab_live_box_v3";
   const DEMO_EVENT = "1493267";       // BBL|15 30th match, Renegades v Stars, Docklands, 10 Jan 2026
   const DEMO_URL = "tests/fixtures/espn_bbl15_1493267.json";
 
@@ -88,6 +88,7 @@
       winner: c.winner === true || c.winner === "true",
       score: c.score || "",
       innings: (c.linescores || []).filter((l) => l.isBatting).map((l) => ({
+        limit: num(/\/[ ]*(\d+)\s*ov/i.exec(l.score || "")?.[1]) || 20,
         period: num(l.period), runs: num(l.runs), wickets: num(l.wickets), overs: l.overs != null ? String(l.overs) : "0",
         isBatting: !!l.isBatting, isCurrent: !!num(l.isCurrent), target: num(l.target), description: l.description || "",
       })),
@@ -196,10 +197,26 @@
     // ESPN flags both bowlers from the last two overs as active. Only an
     // incomplete over identifies the bowler reliably between deliveries.
     const bowling = current?.bowling.filter(w => w.balls % 6 !== 0) || [];
-    const between = /innings break|between innings|rain delay|suspended/i.test([st.detail,st.shortDetail,comp.status?.summary].join(" "));
+    const detail = [st.detail,st.shortDetail,comp.status?.summary].join(" ");
+    const interval = /innings break|between innings/i.test(detail);
+    const completed = new Set();
+    for (const team of teams) for (const line of team.innings) {
+      // ESPN can keep isCurrent and the last pair active after the final ball.
+      if (state === "post" || line.period < period || num(line.overs) >= line.limit ||
+          line.wickets >= 10 || (line.target > 0 && line.runs >= line.target) ||
+          /^(complete|all out|target reached)$/i.test(line.description) ||
+          (interval && line.period === 1)) {
+        completed.add(team.espnId);
+        line.isCurrent = false;
+      }
+    }
+    const between = interval || completed.has(battingTeam) || /rain delay|suspended/i.test(detail);
     for (const p of Object.values(players)) {
       const bat = p.bat;
-      const result = bat?.dismissed ? "Out" : bat?.retired ? "Retired hurt" : bat?.notOut ? "Not out" : "";
+      const finished = completed.has(p.team);
+      if (finished && bat) bat.active = false;
+      const result = bat?.dismissed ? "Out" : bat?.retired ? "Retired hurt" : bat?.notOut ? "Not out" :
+        finished && p.xi && !p.batted ? "Didn't bat" : "";
       p.status = result;
       if (state !== "in" || !p.xi || !battingTeam || between) continue;
       if (p.team === battingTeam) {

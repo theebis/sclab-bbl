@@ -162,3 +162,31 @@ test("a blank dismissal card cannot override a wicket, even with stale active fl
   assert.equal(L.statLine({pl:p[2]}),"25* (27)");
   assert.deepEqual([1,2,3,4,5].map(i=>p[i].status),["Out","Batting","Yet to bat","Bowling","Fielding"]);
 });
+
+test("innings completion overrides live flags and carries unused batters into the chase", () => {
+  const status={period:1,battingTeamId:1,type:{state:"in"}};
+  const line={period:1,isBatting:true,isCurrent:1,overs:19.5,runs:155,wickets:5};
+  const feed={header:{competitions:[{status,competitors:[{id:1,linescores:[line]}]}]},
+    rosters:[{team:{id:1},roster:[{athlete:{id:1}},{athlete:{id:2},active:true,
+      linescores:[{period:1,statistics:{categories:[{stats:[{name:"batted",value:1}]}]}}]}]},
+      {team:{id:2},roster:[{athlete:{id:3}}]}]};
+  const read=()=>L.parseSummary(feed);
+  assert.equal(read().players[1].status,"Yet to bat");
+  line.overs=20;
+  const end=read();
+  assert.equal(end.players[1].status,"Didn't bat");
+  assert.equal(end.players[2].status,"Not out");
+  assert.equal(end.players[2].bat.active,false);
+  assert.equal(end.teams[0].innings[0].isCurrent,false);
+  assert.equal(end.players[3].status,"");
+  line.overs=16;
+  line.score="155/5 (16/16 ov)";
+  assert.equal(read().players[1].status,"Didn't bat");
+  line.score="";
+  line.wickets=10;
+  assert.equal(read().players[1].status,"Didn't bat");
+  status.period=2;
+  status.battingTeamId=2;
+  assert.equal(read().players[1].status,"Fielding / Didn't bat");
+  assert.equal(read().players[3].status,"Yet to bat");
+});
