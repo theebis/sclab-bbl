@@ -197,3 +197,25 @@ test("innings completion overrides live flags and carries unused batters into th
   assert.equal(bowler.status,"Bowling");
   assert.equal(bowler.bat.dismissed,true);
 });
+
+test("feed counts a caught and bowled once and deduplicates replayed balls", () => {
+  const bowler = {athlete:{id:"2"}, balls:1, wickets:1, conceded:0};
+  const delivery = {id:10, period:1, over:{overs:0.1}, scoreValue:0,
+    batsman:{athlete:{id:"1"}, totalRuns:0, faced:1}, bowler,
+    dismissal:{dismissal:true, type:"caught", fielder:bowler}};
+  const rows = L.buildFeed([delivery, delivery]);
+  assert.equal(rows.length, 1);
+  assert.deepEqual(rows[0].changes[0].parts, {wickets:20, dots:1, catches:10});
+  assert.equal(rows[0].changes[0].total, 31);
+});
+
+test("feed shows lost strike rate points and milestone gains in newest-first order", () => {
+  const ball = (runs, faced, scoreValue) => ({period:1, over:{overs:faced}, scoreValue,
+    batsman:{athlete:{id:"1"}, totalRuns:runs, faced},
+    bowler:{athlete:{id:"2"}, balls:1, conceded:1}});
+  const rows = L.buildFeed([ball(49,30,1), ball(49,31,0), ball(50,32,1)]);
+  assert.deepEqual(rows[0].changes[0].parts, {runs:1, runs_bonus:10});
+  assert.equal(rows[0].changes[0].total, 80);
+  assert.equal(rows[1].changes[0].parts.sr_bonus, -5);
+  assert.equal(rows[1].changes[0].delta, -5);
+});

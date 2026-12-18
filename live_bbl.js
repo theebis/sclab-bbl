@@ -362,7 +362,50 @@
     return parts.join(" · ") || "—";
   }
 
-  const core = { statLine, summaryLine, totals, normName, parseSummary, dotCorrections, scorePlayer, matchPlayers, clockState, squadTotal, creditRunOutFallback,
+  // Replay deliveries in order so threshold changes include losses as well as gains.
+  function buildFeed(items) {
+    const lines = new Map(), seen = new Set(), rows = [];
+    for (const x of items) {
+      const a = x.batsman, b = x.bowler, o = x.over;
+      if (!a?.athlete?.id || !b?.athlete?.id || !o || (x.id != null && seen.has(x.id))) continue;
+      seen.add(x.id);
+      const before = new Map();
+      function touch(player) {
+        const id = String(player.athlete.id);
+        if (!lines.has(id)) lines.set(id, emptyLine());
+        const line = lines.get(id);
+        if (!before.has(id)) before.set(id, { name: player.athlete.displayName, score: scorePlayer(line) });
+        return line;
+      }
+      Object.assign(touch(a), {runs:a.totalRuns, balls:a.faced, fours:a.fours, sixes:a.sixes});
+      const bowl = touch(b);
+      Object.assign(bowl, {bowlBalls:b.balls, wickets:b.wickets, maidens:b.maidens, conceded:b.conceded});
+      if (o.wide) bowl.wides++;
+      if (o.noBall) bowl.noballs++;
+      if (!o.wide && !o.noBall && x.scoreValue === 0) bowl.dots++;
+      const d = x.dismissal;
+      if (d?.dismissal) {
+        const f = d.fielder?.athlete?.id ? d.fielder : null;
+        if (/caught/i.test(d.type) && (f || /bowled/i.test(d.type))) touch(f || b).catches++;
+        else if (f && /stump/i.test(d.type)) touch(f).stumpings++;
+        else if (f && /run.?out/i.test(d.type)) touch(f).runouts++;
+        if (d.batsman?.athlete?.id) touch(d.batsman);
+      }
+      const changes = [];
+      for (const [id, old] of before) {
+        const now = scorePlayer(lines.get(id)), parts = {};
+        for (const [key, value] of Object.entries(now.parts)) {
+          if (value !== old.score.parts[key]) parts[key] = value - old.score.parts[key];
+        }
+        if (Object.keys(parts).length) changes.push({id, name:old.name, delta:now.total-old.score.total, total:now.total, parts});
+      }
+      rows.push({period:x.period, over:o.overs, text:x.shortText || "", wicket:!!d?.dismissal,
+        ids:[...before.keys()], changes});
+    }
+    return rows.reverse();
+  }
+
+  const core = { buildFeed, statLine, summaryLine, totals, normName, parseSummary, dotCorrections, scorePlayer, matchPlayers, clockState, squadTotal, creditRunOutFallback,
                  SUMMARY_URL, DEMO_EVENT };
 
   if (typeof module !== "undefined" && module.exports) { module.exports = core; return; }
@@ -760,6 +803,15 @@
 .slv-mteam.trail .scr { color: var(--ink-2); }
 .slv-mid { display: flex; flex-direction: column; align-items: center; gap: 9px; padding-bottom: 8px; text-align: center; font: 400 13.5px/1.2 var(--ui); color: var(--ink-3); max-width: 220px; }
 .slv-result { font: 400 14.5px/1.4 var(--ui); color: var(--ink); padding: 13px 0; border-bottom: 1px solid var(--line); }
+.slv-feed { max-height: 350px; overflow: auto; font: 13px/1.5 var(--ui); font-variant-numeric: tabular-nums; }
+.slv-ball { display:grid; grid-template-columns:44px 1fr; gap:8px; padding:9px; border-bottom:1px solid var(--line); }
+.slv-ball.owned { background:rgba(80,130,255,.09); box-shadow:inset 2px 0 #719eff; }
+.slv-ball>span { font-size:11px; color:var(--ink-2); }
+.slv-ball>span strong { font-size:14px; }
+.slv-change { display:flex; justify-content:space-between; gap:8px; color:var(--ink-2); font-size:12px; }
+.slv-change>span:last-child { white-space:nowrap; }
+.slv-bonus { color:#ffcb75; font-weight:600; }
+.slv-wicket { color:#ff8875; }
 .slv-tabs-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; padding: 24px 0 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 .slv-tabs { display: inline-flex; border: 1px solid var(--line); overflow: hidden; }
 .slv-tab { display: inline-flex; align-items: center; gap: 9px; padding: 9px 15px; font: 500 13.5px/1 var(--ui); color: var(--ink-2); transition: color 120ms ease, background-color 120ms ease; }
@@ -997,6 +1049,44 @@
   }
 
   let teamTab = {}; // fixture id -> espn team id shown
+  let feedPeriod = 0, feedMine = false;
+  const loadingFeed = new Set();
+  const partNames = {runs:"Runs", sr_bonus:"Strike rate", runs_bonus:"Run milestone",
+    wickets:"Wicket", wickets_bonus:"Wicket bonus", maidens:"Maiden", dots:"Dot ball",
+    extras:"Extras", economy_bonus:"Economy", catches:"Catch", runouts:"Run-out", stumpings:"Stumping"};
+
+  function feedHtml(f, m, yours, scIdOf) {
+    const eid = f.espn_event_id;
+    if (!demo && m.state === "post" && !pbpItems[eid] && !loadingFeed.has(eid)) {
+      loadingFeed.add(eid);
+      readPbp(eid, true).then(() => {
+        loadingFeed.delete(eid);
+        if (!pbpItems[eid]) pbpItems[eid] = [];
+        if (visible() && String(selectedFx) === String(f.id)) render();
+      });
+    }
+    const rows = buildFeed(pbpItems[eid] || []);
+    const mine = id => yours.has(scIdOf[id]);
+    const signed = n => (n > 0 ? "+" : "") + n;
+    const tab = (key, label, on) => `<button type="button" class="slv-tab ${on?"on":""}" data-slv-feed="${key}" aria-pressed="${on}">${label}</button>`;
+    const list = rows.filter(r => (!feedPeriod || r.period === feedPeriod) && (!feedMine || r.ids.some(mine)));
+    const content = list.map(r => {
+      const changes = r.changes.map(c => {
+        const parts = Object.entries(c.parts).map(([k,v]) =>
+          `<span class="${k.endsWith("_bonus") || k==="maidens" ? "slv-bonus":""}">${partNames[k] || k} ${signed(v)}</span>`).join(" &middot; ");
+        return `<div class="slv-change"><span>${esc(c.name || m.players[c.id]?.name || c.id)} &middot; ${parts}</span>
+          <span><b style="color:${c.delta<0?"#ff8875":"#52dbad"}">${signed(c.delta)}</b> &rarr; ${c.total} SC</span></div>`;
+      }).join("");
+      return `<div class="slv-ball ${r.ids.some(mine)?"owned":""}"><span>INN ${esc(r.period)}<br><strong>${esc(r.over)}</strong></span>
+        <div><strong class="${r.wicket?"slv-wicket":""}">${esc(r.text)}</strong>${changes || '<div class="slv-card-note">No points change</div>'}</div></div>`;
+    }).join("");
+    return `<div class="slv-tabs-row"><div><div class="slv-card-title">Score feed</div>
+      <div class="slv-card-note">Newest first &middot; Estimated change &rarr; match total</div></div>
+      <div class="slv-tabs">${tab(0,"All",!feedPeriod)}${tab(1,"1st",feedPeriod===1)}${tab(2,"2nd",feedPeriod===2)}${tab("mine","My players",feedMine)}</div></div>
+      <div class="slv-feed" tabindex="0" role="region" aria-label="Ball by ball score feed">${content ||
+        `<div class="slv-pre">${loadingFeed.has(eid)?"Loading deliveries...":rows.length?"No deliveries match these filters.":"Ball-by-ball updates unavailable."}</div>`}</div>`;
+  }
+
   function matchCardHtml(data, f, yours) {
     if (!f) return `<div class="slv-card"><div class="slv-pre">No matches this round.</div></div>`;
     const st = fxState(f);
@@ -1046,6 +1136,7 @@
       <div class="slv-tabs-row"><div><div class="slv-card-title" title="Match points before captain bonuses">SuperCoach points</div>${m.dotsExact?"":'<div class="slv-card-note">Provisional dot balls</div>'}</div><div class="slv-tabs" role="tablist">${tabs}</div></div>
 
       ${breakdownTable(data, m, cur, yours, scIdOf)}
+      ${feedHtml(f, m, yours, scIdOf)}
     </div>`;
   }
 
@@ -1080,6 +1171,8 @@
       ? `<span class="slv-status"><span class="live-dot"></span><b>${liveN} live</b><span>refreshes every 30 s</span></span>`
       : next ? `<span class="slv-status">Next<b class="idle">${esc(next.home)} v ${esc(next.away)}</b><span class="num">${esc(countdown(new Date(next.start).getTime() - nowMs()))}</span></span>`
       : `<span class="slv-status">Round ${r} complete</span>`;
+    const oldFeed = el.querySelector(".slv-feed");
+    const bottomGap = oldFeed?.scrollTop ? oldFeed.scrollHeight - oldFeed.scrollTop : null;
     const previousLeft = el.querySelector(".slv-ticker")?.scrollLeft;
     el.innerHTML = `<div class="bbl-page slv">
       <div class="slv-head"><h1 class="h1">Live</h1>
@@ -1092,6 +1185,8 @@
         ${matchCardHtml(data, sel, yours)}
       </div>
     </div>`;
+    const feed = el.querySelector(".slv-feed");
+    if (feed && bottomGap) feed.scrollTop = feed.scrollHeight - bottomGap;
     const strip = el.querySelector(".slv-ticker");
     const active = strip.querySelector(".sel");
     if (previousLeft != null) strip.scrollLeft = previousLeft;
@@ -1105,6 +1200,15 @@
     const el = document.getElementById("liveViewRoot");
     if (!el || !el.contains(e.target)) return;
     const fx = e.target.closest("[data-slv-fx]");
+    const filter = e.target.closest("[data-slv-feed]");
+    if (filter || fx) {
+      const feed = el.querySelector(".slv-feed");
+      if (feed) feed.scrollTop = 0;
+      if (fx) feedPeriod = 0;
+      else if (filter.dataset.slvFeed === "mine") feedMine = !feedMine;
+      else feedPeriod = Number(filter.dataset.slvFeed);
+      if (filter) { render(); return; }
+    }
     if (fx) { selectedFx = fx.dataset.slvFx; render(); return; }
     const tb = e.target.closest("[data-slv-team]");
     if (tb) { teamTab[tb.dataset.slvTfx] = tb.dataset.slvTeam; render(); return; }
