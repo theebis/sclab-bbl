@@ -405,7 +405,13 @@
     return rows.reverse();
   }
 
-  const core = { buildFeed, statLine, summaryLine, totals, normName, parseSummary, dotCorrections, scorePlayer, matchPlayers, clockState, squadTotal, creditRunOutFallback,
+  function topScorers(rows) {
+    return rows.filter(r => r.played)
+      .sort((a,b) => b.pts - a.pts || a.p.name.localeCompare(b.p.name))
+      .slice(0, 10);
+  }
+
+  const core = { topScorers, buildFeed, statLine, summaryLine, totals, normName, parseSummary, dotCorrections, scorePlayer, matchPlayers, clockState, squadTotal, creditRunOutFallback,
                  SUMMARY_URL, DEMO_EVENT };
 
   if (typeof module !== "undefined" && module.exports) { module.exports = core; return; }
@@ -748,6 +754,14 @@
 .slv-status.is-batting { color:#78ffbd; background:#10432e }
 .slv-status.is-bowling { color:#8de3ff; background:#103e54 }
 .slv-status.is-yet { color:#ffda8d; background:#44341a }
+.slv-side { display:grid; min-width:0; gap:14px; grid-template-columns:minmax(0,1fr); }
+.slv-leaders .slv-leader { width:100%; display:grid; grid-template-columns:18px 26px minmax(0,1fr) auto 38px; gap:7px; align-items:center; padding:6px 0; border-bottom:1px solid var(--line); color:var(--ink-2); font:12px var(--ui); text-align:right; font-variant-numeric:tabular-nums; }
+.slv-leader .bbl-avatar { width:26px; height:26px; }
+.slv-leader .slv-name { text-align:left; min-width:0; color:var(--ink); font-size:13px; }
+.slv-leader strong { color:var(--ink); font-size:16px; }
+.slv-leader.owned { background:var(--mine-2); }
+.slv-leader small { color:#89b6ff; font-size:10px; }
+.slv-leader:hover { background:var(--hov); }
 .slv-grid { display: grid; grid-template-columns: clamp(410px,31%,468px) minmax(0, 1fr); gap: 14px; align-items: start; }
 .slv-card {
   min-width: 0; background: var(--surface) var(--panel-grain) repeat;
@@ -974,6 +988,22 @@
       ${tools.game(r,x)}${tools.points(r,x)}</div>`;
   }
 
+  function leadersHtml(data, lines, yours) {
+    const leaders = topScorers(data.players.map(p => playerRound(data, p, lines[p.id])));
+    const rows = leaders.map(({p, pts, bits}, i) => {
+      const games = bits.filter(b => b.pl || b.official).length;
+      const mine = yours.has(p.id);
+      return `<button type="button" class="slv-leader ${mine?"owned":""}" data-pid="${p.id}">
+        <span>${i+1}</span>${root.SCLabTools.avatar(p)}
+        <span class="slv-name"><span class="n">${esc(p.name)}</span>${mine?'<small>YOURS</small>':""}</span>
+        <span>${games} ${games===1?"game":"games"}</span><strong>${fmtInt(pts)}</strong></button>`;
+    }).join("");
+    return `<section class="slv-card slv-leaders" aria-label="Highest scorers this week">
+      <div class="slv-card-head"><div><div class="slv-card-title">Highest scorers this week</div>
+      <div class="slv-card-note">Live round totals &middot; No captain multiplier</div></div></div>
+      ${rows || '<div class="slv-pre">No scores yet this round.</div>'}</section>`;
+  }
+
   function squadCardHtml(data, info, lines) {
     if (!info.field.length) {
       return `<div class="slv-card"><div class="slv-card-head"><div><div class="slv-card-title">Your squad</div><div class="slv-card-note">Best 11 of 12, captain doubles</div></div></div>
@@ -1181,7 +1211,8 @@
       ${demo ? `<div class="slv-demo"><b>Demo replay</b><span>Renegades v Stars, 10 Jan 2026 (BBL|15), with a demo squad. Nothing is saved.</span><button type="button" class="btn sm" data-slv-exitdemo>Exit</button></div>` : ""}
       ${tickerHtml(data, fxs, yoursByTeam)}
       <div class="slv-grid">
-        ${squadCardHtml(data, info, lines)}
+        <div class="slv-side">${squadCardHtml(data, info, lines)}
+          ${leadersHtml(data, lines, yours)}</div>
         ${matchCardHtml(data, sel, yours)}
       </div>
     </div>`;

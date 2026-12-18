@@ -219,3 +219,11 @@ test("feed shows lost strike rate points and milestone gains in newest-first ord
   assert.equal(rows[1].changes[0].parts.sr_bonus, -5);
   assert.equal(rows[1].changes[0].delta, -5);
 });
+
+test("weekly leaders rank ten played players by raw points, ignoring captain and forecast", () => {
+  const rows = Array.from({length:12}, (_,i) => ({p:{name:String(i)}, played:true, pts:i}));
+  rows.push({p:{name:"Rauf"}, played:true, pts:213},
+    {p:{name:"Short"}, played:true, pts:195, captain:true, heading:400},
+    {p:{name:"Waiting"}, played:false, pts:999});
+  assert.deepEqual(L.topScorers(rows).map(r => r.pts), [213,195,11,10,9,8,7,6,5,4]);
+});
