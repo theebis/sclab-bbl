@@ -224,7 +224,6 @@
       } else {
         const bowlingNow = bowling.length === 1 && bowling[0].id === p.id;
         p.status = bowlingNow ? "Bowling" : "Fielding";
-        if (result) p.status += " / " + result;
       }
     }
     return {
@@ -905,10 +904,8 @@
 
   function statusBadge(pl) {
     if (!pl?.status) return "";
-    return pl.status.split(" / ").map(label => {
-      const kind = label.split(" ")[0].toLowerCase();
-      return `<span class="slv-status is-${kind}">${esc(label)}</span>`;
-    }).join("");
+    const kind = pl.status.split(" ")[0].toLowerCase();
+    return `<span class="slv-status is-${kind}">${esc(pl.status)}</span>`;
   }
 
   function squadRowHtml(data, info, r, opts) {
@@ -942,7 +939,7 @@
     const dropped = field.every((r) => r.played || r.done) ? T.dropped : null;
     const baseline = info.demo ? null : root.SCLabTools.frozenTotal();
     const before = baseline ?? projBefore.total;
-    const activity = r => r.bits.some(b => b.st === "in" && /^(Batting|Bowling)/.test(b.pl?.status)) ? 2 : Number(r.liveNow);
+    const activity = r => r.bits.some(b => b.st === "in" && b.pl?.status === "Batting") ? 2 : Number(r.liveNow);
     const order = (a,b) => activity(b)-activity(a) || b.pts-a.pts;
     field.sort(order);
     bench.sort(order);

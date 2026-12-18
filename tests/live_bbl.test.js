@@ -187,6 +187,13 @@ test("innings completion overrides live flags and carries unused batters into th
   assert.equal(read().players[1].status,"Didn't bat");
   status.period=2;
   status.battingTeamId=2;
-  assert.equal(read().players[1].status,"Fielding / Didn't bat");
+  assert.equal(read().players[1].status,"Fielding");
   assert.equal(read().players[3].status,"Yet to bat");
+  const player=feed.rosters[0].roster[1];
+  player.linescores[0].statistics.categories[0].stats.push({name:"outs",value:1});
+  assert.equal(read().players[2].status,"Fielding");
+  player.linescores.push({period:2,statistics:{categories:[{stats:[{name:"balls",value:2}]}]}});
+  const bowler=read().players[2];
+  assert.equal(bowler.status,"Bowling");
+  assert.equal(bowler.bat.dismissed,true);
 });
